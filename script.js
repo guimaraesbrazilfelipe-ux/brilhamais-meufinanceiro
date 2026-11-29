@@ -26,7 +26,7 @@ const STORAGE_KEY = "brilhaCash.v1";
 const LEGACY_STORAGE_KEY = "meuFinanceiro.v1";
 
 const COLORS = [
-    "#9475ff", "#45d6a0", "#61a5ff", "#ff7485",
+    "#14b8a6", "#45d6a0", "#61a5ff", "#ff7485",
     "#f7bd62", "#46c7d9", "#ed86d1", "#a4c66b",
     "#b4a0ff", "#e99b70", "#6ca4ec", "#9ca9bd"
 ];
@@ -948,8 +948,56 @@ function renderSummary() {
         savingsProgressBar.style.width = `${clampedPct}%`;
     }
 
+    // Comparador "Vs. Mês Anterior" nos 4 cards principais
+    const [curYr, curMo] = m.split("-").map(Number);
+    const prevDateObj = new Date(curYr, curMo - 2, 1, 12);
+    const prevM = `${prevDateObj.getFullYear()}-${String(prevDateObj.getMonth() + 1).padStart(2, "0")}`;
+    const prevSum = getMonthlySummary(prevM);
+
+    function applyDeltaPill(elId, curVal, prevVal, { invertGood = false, isPercentPoints = false } = {}) {
+        const el = $(elId);
+        if (!el) return;
+        el.className = "summary-delta-pill";
+        if (curVal === 0 && prevVal === 0) {
+            el.textContent = "• Sem histórico anterior";
+            el.classList.add("delta-neutral");
+            return;
+        }
+        if (isPercentPoints) {
+            const diff = curVal - prevVal;
+            const sign = diff > 0 ? "+" : "";
+            const arrow = diff > 0 ? "▲" : (diff < 0 ? "▼" : "•");
+            el.textContent = `${arrow} ${sign}${diff.toFixed(1).replace(".", ",")} p.p. vs. mês ant.`;
+            el.classList.add(diff > 0.1 ? "delta-good" : (diff < -0.1 ? "delta-bad" : "delta-neutral"));
+            return;
+        }
+        if (prevVal === 0) {
+            el.textContent = curVal > 0 ? "▲ Novo neste mês" : "▼ Novo neste mês";
+            el.classList.add(invertGood ? (curVal > 0 ? "delta-bad" : "delta-good") : (curVal > 0 ? "delta-good" : "delta-bad"));
+            return;
+        }
+        const pct = ((curVal - prevVal) / Math.abs(prevVal)) * 100;
+        const arrow = pct > 0.5 ? "▲" : (pct < -0.5 ? "▼" : "•");
+        const sign = pct > 0 ? "+" : "";
+        el.textContent = `${arrow} ${sign}${pct.toFixed(1).replace(".", ",")}% vs. mês ant.`;
+        const isPositiveChange = pct > 0.5;
+        const isNegativeChange = pct < -0.5;
+        if (!isPositiveChange && !isNegativeChange) {
+            el.classList.add("delta-neutral");
+        } else {
+            const good = invertGood ? isNegativeChange : isPositiveChange;
+            el.classList.add(good ? "delta-good" : "delta-bad");
+        }
+    }
+
+    applyDeltaPill("#deltaMonthBalance", summary.balance, prevSum.balance);
+    applyDeltaPill("#deltaMonthIncome", summary.income, prevSum.income);
+    applyDeltaPill("#deltaMonthExpenses", summary.expenses, prevSum.expenses, { invertGood: true });
+    applyDeltaPill("#deltaSavingsRate", summary.savingsRate, prevSum.savingsRate, { isPercentPoints: true });
+
     renderContextualInsight(summary, m);
     renderDashboardBudgetBreakdown(summary, m);
+    if (typeof renderOverviewExtraWidgets === "function") renderOverviewExtraWidgets();
 }
 
 function renderContextualInsight(summary, m, periodOptions = null) {
@@ -1411,8 +1459,8 @@ function renderMonthlyChart() {
     incomeGrad.addColorStop(1, "rgba(5, 150, 105, 0.45)");
 
     const expenseGrad = ctx.createLinearGradient(0, 0, 0, 260);
-    expenseGrad.addColorStop(0, "rgba(167, 139, 250, 0.95)");
-    expenseGrad.addColorStop(1, "rgba(109, 40, 217, 0.45)");
+    expenseGrad.addColorStop(0, "rgba(251, 113, 133, 0.95)");
+    expenseGrad.addColorStop(1, "rgba(225, 29, 72, 0.45)");
 
     const trendGrad = ctx.createLinearGradient(0, 0, 0, 260);
     trendGrad.addColorStop(0, "rgba(56, 189, 248, 0.22)");
@@ -1455,7 +1503,7 @@ function renderMonthlyChart() {
                     label: "Despesas",
                     data: expenseValues,
                     backgroundColor: expenseGrad,
-                    borderColor: "#a78bfa",
+                    borderColor: "#fb7185",
                     borderWidth: 1,
                     borderRadius: 8,
                     maxBarThickness: 26,
@@ -1485,7 +1533,7 @@ function renderMonthlyChart() {
                     backgroundColor: "rgba(15, 23, 42, 0.96)",
                     titleColor: "#f8fafc",
                     bodyColor: "#cbd5e1",
-                    borderColor: "rgba(124, 93, 250, 0.45)",
+                    borderColor: "rgba(16, 185, 129, 0.45)",
                     borderWidth: 1,
                     padding: 12,
                     cornerRadius: 12,
@@ -1782,7 +1830,7 @@ function renderCategoryChart() {
     const total = values.reduce((sum, value) => sum + value, 0);
 
     const MODERN_COLORS = [
-        "#8b5cf6", "#10b981", "#38bdf8", "#f59e0b",
+        "#0ea5e9", "#10b981", "#38bdf8", "#f59e0b",
         "#f43f5e", "#ec4899", "#06b6d4", "#eab308"
     ];
 
@@ -1804,7 +1852,7 @@ function renderCategoryChart() {
             // Anel interno sutil estilo fintech
             ctx.beginPath();
             ctx.arc(cx, cy, innerR, 0, Math.PI * 2);
-            ctx.strokeStyle = "rgba(124, 93, 250, 0.25)";
+            ctx.strokeStyle = "rgba(16, 185, 129, 0.25)";
             ctx.lineWidth = 1.5;
             ctx.stroke();
 
@@ -1832,7 +1880,7 @@ function renderCategoryChart() {
                 backgroundColor: isEmptyCat
                     ? ["rgba(148, 163, 184, 0.14)"]
                     : labels.map((_, index) => MODERN_COLORS[index % MODERN_COLORS.length]),
-                borderColor: isEmptyCat ? "rgba(124, 93, 250, 0.35)" : "#0f172a",
+                borderColor: isEmptyCat ? "rgba(16, 185, 129, 0.35)" : "#0f172a",
                 borderWidth: isEmptyCat ? 2 : 3,
                 hoverOffset: isEmptyCat ? 0 : 10,
                 borderRadius: isEmptyCat ? 0 : 4
@@ -1849,7 +1897,7 @@ function renderCategoryChart() {
                     backgroundColor: "rgba(15, 23, 42, 0.96)",
                     titleColor: "#f8fafc",
                     bodyColor: "#cbd5e1",
-                    borderColor: "rgba(124, 93, 250, 0.45)",
+                    borderColor: "rgba(16, 185, 129, 0.45)",
                     borderWidth: 1,
                     padding: 12,
                     cornerRadius: 12,
@@ -8039,8 +8087,10 @@ function setupSidebarToggle() {
         }
     } catch (err) {}
 
-    // Registra clique em todos os botões de toggle (topo e rodapé)
+    // Registra clique em todos os botões de toggle (topo e rodapé) — com guarda contra duplo bind
     document.querySelectorAll(".sidebar-toggle-btn").forEach(btn => {
+        if (btn._sidebarToggleBound) return;
+        btn._sidebarToggleBound = true;
         btn.addEventListener("click", (e) => {
             e.preventDefault();
             e.stopPropagation();
@@ -8050,7 +8100,8 @@ function setupSidebarToggle() {
 
     // Se a barra estiver colapsada, clicar no sifrão da marca expande o menu suavemente
     const brand = document.querySelector(".sidebar .brand");
-    if (brand) {
+    if (brand && !brand._sidebarBrandBound) {
+        brand._sidebarBrandBound = true;
         brand.addEventListener("click", (e) => {
             if (isCollapsed()) {
                 e.preventDefault();
@@ -8059,15 +8110,18 @@ function setupSidebarToggle() {
         });
     }
 
-    document.addEventListener("keydown", (e) => {
-        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "b" && !e.altKey && !e.shiftKey) {
-            const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : "";
-            if (activeTag !== "input" && activeTag !== "textarea") {
-                e.preventDefault();
-                setSidebarCollapsed(!isCollapsed());
+    if (!window._sidebarShortcutBound) {
+        window._sidebarShortcutBound = true;
+        document.addEventListener("keydown", (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "b" && !e.altKey && !e.shiftKey) {
+                const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : "";
+                if (activeTag !== "input" && activeTag !== "textarea") {
+                    e.preventDefault();
+                    setSidebarCollapsed(!isCollapsed());
+                }
             }
-        }
-    });
+        });
+    }
 }
 
 function setupModernValidation() {
@@ -10711,6 +10765,7 @@ function init() {
     setupTransactionsPage();
     setupReports();
     setupIndexChartControls();
+    setupDashboardCustomization();
     setupRepeatPlanning();
     if (typeof setupCustomGoals === "function") setupCustomGoals();
     setupDemoBanner();
@@ -12182,6 +12237,349 @@ function setupWelcomeTutorial() {
 
     if (shouldShow) {
         goToStep(0);
+    }
+}
+
+function renderOverviewExtraWidgets() {
+    renderGhostExpensesWidget();
+    renderNextAchievementWidget();
+    renderUpcoming7DaysWidget();
+    renderTop3CategoriesWidget();
+}
+
+function renderGhostExpensesWidget() {
+    const el = $("#ghostExpensesCard");
+    if (!el) return;
+
+    const m = selectedMonth();
+    const smallExpenses = (data.transactions || []).filter(t =>
+        t.type === "despesa" &&
+        !t.recurringBillId &&
+        String(t.date || "").startsWith(m) &&
+        Number(t.amount || 0) > 0 &&
+        Number(t.amount || 0) <= 60
+    );
+
+    const totalSmall = smallExpenses.reduce((s, t) => s + Number(t.amount || 0), 0);
+    const annualProj = totalSmall * 12;
+
+    const catMap = {};
+    smallExpenses.forEach(t => {
+        const key = t.category || "Outros";
+        catMap[key] = (catMap[key] || 0) + Number(t.amount || 0);
+    });
+    const topSmallCats = Object.entries(catMap).sort((a, b) => b[1] - a[1]).slice(0, 2);
+
+    el.innerHTML = `
+        <article class="panel overview-mini-widget">
+            <div class="mini-widget-header">
+                <div class="mini-widget-title-group">
+                    <span class="mini-widget-icon">👻</span>
+                    <div>
+                        <h3>Gastos Fantasma</h3>
+                        <p>Pequenas despesas (≤ ${money(60)}) no mês</p>
+                    </div>
+                </div>
+                <span class="status-pill">${smallExpenses.length} registro${smallExpenses.length !== 1 ? "s" : ""}</span>
+            </div>
+            <div class="mini-widget-kpi-row">
+                <div>
+                    <span class="mini-kpi-label">Total acumulado no mês</span>
+                    <strong class="mini-kpi-value sensitive-value" style="color: ${totalSmall > 0 ? "#fb7185" : "#34d399"};">${money(totalSmall)}</strong>
+                </div>
+                <div>
+                    <span class="mini-kpi-label">Projeção anual (12x)</span>
+                    <strong class="mini-kpi-value sensitive-value">${money(annualProj)}</strong>
+                </div>
+            </div>
+            <div class="mini-widget-footer-note">
+                ${topSmallCats.length > 0
+                    ? `Maiores focos: <strong>${topSmallCats.map(([c, v]) => `${escapeHTML(c)} (${money(v)})`).join(" • ")}</strong>`
+                    : "Nenhum gasto fantasma detectado neste mês. Excelente controle!"}
+            </div>
+        </article>
+    `;
+}
+
+function renderNextAchievementWidget() {
+    const el = $("#nextAchievementCard");
+    if (!el) return;
+
+    const ach = window.MFAchievements;
+    if (!ach) {
+        el.innerHTML = "";
+        return;
+    }
+
+    const state = ach.getState();
+    const levelInfo = ach.getLevel(state.totalXP || 0);
+    const streak = ach.getStreak();
+    const locked = (ach.definitions || []).filter(d => !(state.unlocked && state.unlocked[d.id]));
+    const nextDef = locked.find(d => d.tier === "common") || locked[0] || null;
+    const totalCount = (ach.definitions || []).length;
+    const unlockedCount = Object.keys(state.unlocked || {}).length;
+
+    el.innerHTML = `
+        <article class="panel overview-mini-widget">
+            <div class="mini-widget-header">
+                <div class="mini-widget-title-group">
+                    <span class="mini-widget-icon">🏆</span>
+                    <div>
+                        <h3>Nível ${levelInfo.level} • ${escapeHTML(levelInfo.title)}</h3>
+                        <p>${unlockedCount}/${totalCount} conquistas • 🔥 ${streak} ${streak === 1 ? "dia seguido" : "dias seguidos"}</p>
+                    </div>
+                </div>
+                <a href="conquistas.html" class="text-button">Ver todas →</a>
+            </div>
+            ${nextDef ? `
+                <div class="next-ach-box">
+                    <span class="next-ach-emoji">${nextDef.icon}</span>
+                    <div class="next-ach-info">
+                        <strong>Próximo marco: ${escapeHTML(nextDef.title)} (+${nextDef.xp} XP)</strong>
+                        <span>${escapeHTML(nextDef.desc)}</span>
+                    </div>
+                </div>
+            ` : `
+                <div class="next-ach-box">
+                    <span class="next-ach-emoji">👑</span>
+                    <div class="next-ach-info">
+                        <strong>Todas as conquistas desbloqueadas!</strong>
+                        <span>Você dominou 100% dos desafios do BrilhaCash.</span>
+                    </div>
+                </div>
+            `}
+        </article>
+    `;
+}
+
+function renderUpcoming7DaysWidget() {
+    const el = $("#upcoming7DaysCard");
+    if (!el) return;
+
+    const todayStr = todayISO();
+    const tToday = new Date(todayStr + "T12:00:00");
+    const mStr = todayStr.slice(0, 7);
+    const items = [];
+
+    (data.recurringBills || []).forEach(b => {
+        const occs = getBillOccurrencesInMonth(b, mStr);
+        occs.forEach(dStr => {
+            if (isBillOccurrencePaid(b, dStr)) return;
+            const dObj = new Date(dStr + "T12:00:00");
+            const diffDays = Math.ceil((dObj - tToday) / 86400000);
+            if (diffDays >= 0 && diffDays <= 7) {
+                items.push({
+                    title: b.name,
+                    date: dStr,
+                    diffDays,
+                    amount: getBillAmount(b, mStr),
+                    icon: "📄"
+                });
+            }
+        });
+    });
+
+    (data.customGoals || []).forEach(g => {
+        if (!g.targetDate) return;
+        const pct = (Number(g.currentAmount || 0) / Math.max(1, Number(g.targetAmount || 1))) * 100;
+        if (pct >= 100) return;
+        const dObj = new Date(g.targetDate + "T12:00:00");
+        const diffDays = Math.ceil((dObj - tToday) / 86400000);
+        if (diffDays >= 0 && diffDays <= 7) {
+            items.push({
+                title: `Meta: ${g.title}`,
+                date: g.targetDate,
+                diffDays,
+                amount: Math.max(0, Number(g.targetAmount || 0) - Number(g.currentAmount || 0)),
+                icon: g.icon || "🎯"
+            });
+        }
+    });
+
+    items.sort((a, b) => a.diffDays - b.diffDays);
+    const totalDue = items.reduce((s, it) => s + Number(it.amount || 0), 0);
+
+    el.innerHTML = `
+        <article class="panel overview-mini-widget">
+            <div class="mini-widget-header">
+                <div class="mini-widget-title-group">
+                    <span class="mini-widget-icon">⏳</span>
+                    <div>
+                        <h3>Próximos 7 Dias</h3>
+                        <p>Total a vencer / metas na semana: <strong class="sensitive-value">${money(totalDue)}</strong></p>
+                    </div>
+                </div>
+                <a href="agenda.html" class="text-button">Agenda →</a>
+            </div>
+            ${items.length > 0 ? `
+                <div class="upcoming-7-list">
+                    ${items.slice(0, 3).map(it => `
+                        <div class="upcoming-7-row">
+                            <span>${it.icon} <strong>${escapeHTML(it.title)}</strong> <small>(${it.diffDays === 0 ? "Hoje" : `em ${it.diffDays}d`})</small></span>
+                            <strong class="sensitive-value">${money(it.amount)}</strong>
+                        </div>
+                    `).join("")}
+                </div>
+            ` : `
+                <div class="mini-widget-footer-note">🎉 Nenhuma conta pendente ou meta vencendo nos próximos 7 dias!</div>
+            `}
+        </article>
+    `;
+}
+
+function renderTop3CategoriesWidget() {
+    const el = $("#top3CategoriesCard");
+    if (!el) return;
+
+    const mStr = selectedMonth();
+    const catTotals = {};
+
+    (data.transactions || [])
+        .filter(t => t.type === "despesa" && !t.recurringBillId && String(t.date || "").startsWith(mStr))
+        .forEach(t => {
+            const cat = t.category || "Outros";
+            catTotals[cat] = (catTotals[cat] || 0) + Number(t.amount || 0);
+        });
+
+    (data.recurringBills || []).forEach(b => {
+        getBillOccurrencesInMonth(b, mStr).forEach(d => {
+            if (isBillOccurrencePaid(b, d)) {
+                const cat = b.category || "Assinaturas";
+                catTotals[cat] = (catTotals[cat] || 0) + getBillAmount(b, mStr);
+            }
+        });
+    });
+
+    const sorted = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
+    const totalAll = sorted.reduce((s, [, v]) => s + v, 0);
+    const top3 = sorted.slice(0, 3);
+    const barColors = ["#10b981", "#0ea5e9", "#f59e0b"];
+
+    el.innerHTML = `
+        <article class="panel overview-mini-widget">
+            <div class="mini-widget-header">
+                <div class="mini-widget-title-group">
+                    <span class="mini-widget-icon">🔥</span>
+                    <div>
+                        <h3>Top 3 Categorias</h3>
+                        <p>Maiores pesos no orçamento de ${monthLabel(mStr)}</p>
+                    </div>
+                </div>
+                <a href="relatorios.html" class="text-button">Detalhes →</a>
+            </div>
+            ${top3.length > 0 ? `
+                <div class="top3-cats-list">
+                    ${top3.map(([cat, val], idx) => {
+                        const pct = totalAll > 0 ? (val / totalAll) * 100 : 0;
+                        const col = barColors[idx % barColors.length];
+                        return `
+                            <div class="category-legend-item">
+                                <div class="category-legend-row">
+                                    <span class="category-legend-left">
+                                        <span class="category-legend-dot" style="background:${col};"></span>
+                                        <span>${idx + 1}. ${escapeHTML(cat)}</span>
+                                    </span>
+                                    <span class="category-legend-right">
+                                        <span class="sensitive-value">${money(val)}</span>
+                                        <span class="category-legend-pct">${formatPercent(pct)}</span>
+                                    </span>
+                                </div>
+                                <div class="category-legend-bar-track">
+                                    <div class="category-legend-bar-fill" style="width:${Math.min(100, pct).toFixed(1)}%; background:${col};"></div>
+                                </div>
+                            </div>
+                        `;
+                    }).join("")}
+                </div>
+            ` : `
+                <div class="mini-widget-footer-note">Lance suas primeiras despesas para visualizar o ranking das 3 principais categorias.</div>
+            `}
+        </article>
+    `;
+}
+
+function setupDashboardCustomization() {
+    const btn = $("#btnCustomizeDashboard");
+    const modal = $("#customizeDashboardModal");
+    const closeBtn = $("#btnCloseCustomizeDash");
+    const saveBtn = $("#btnSaveCustomizeDash");
+    const resetBtn = $("#btnResetCustomizeDash");
+    const listEl = $("#customizeDashList");
+
+    const LAYOUT_KEY = "brilhaCash_dashboardLayout";
+    const defaultLayout = {
+        summaryCards: true,
+        thermometerRadar: true,
+        ghostAndNextAch: true,
+        upcomingAndTop3: true,
+        chartsSection: true,
+        recentTransactions: true,
+        recurringBills: true,
+        sharedFinances: true
+    };
+
+    function getLayout() {
+        try {
+            const raw = localStorage.getItem(LAYOUT_KEY);
+            if (raw) return { ...defaultLayout, ...JSON.parse(raw) };
+        } catch (e) {}
+        return { ...defaultLayout };
+    }
+
+    function applyLayout(layout) {
+        document.querySelectorAll("[data-dash-section]").forEach(sec => {
+            const key = sec.dataset.dashSection;
+            if (key in layout) {
+                sec.classList.toggle("hidden", !layout[key]);
+            }
+        });
+        if (listEl) {
+            listEl.querySelectorAll("input[data-section]").forEach(inp => {
+                const key = inp.dataset.section;
+                inp.checked = layout[key] !== false;
+            });
+        }
+    }
+
+    applyLayout(getLayout());
+
+    if (!btn || !modal) return;
+
+    function openModal() {
+        applyLayout(getLayout());
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeModal() {
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+    }
+
+    btn.addEventListener("click", openModal);
+    if (closeBtn) closeBtn.addEventListener("click", closeModal);
+    if (saveBtn) saveBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+    });
+
+    if (listEl) {
+        listEl.addEventListener("change", (e) => {
+            const inp = e.target.closest("input[data-section]");
+            if (!inp) return;
+            const layout = getLayout();
+            layout[inp.dataset.section] = inp.checked;
+            try { localStorage.setItem(LAYOUT_KEY, JSON.stringify(layout)); } catch (err) {}
+            applyLayout(layout);
+        });
+    }
+
+    if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+            try { localStorage.setItem(LAYOUT_KEY, JSON.stringify(defaultLayout)); } catch (err) {}
+            applyLayout(defaultLayout);
+            showToast("Layout padrão da Visão Geral restaurado!");
+        });
     }
 }
 
