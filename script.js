@@ -7580,10 +7580,42 @@ function validBackup(imported) {
             value <= 100000000
         );
 
+    const validRecurring = importedData.recurringBills === undefined || (
+        Array.isArray(importedData.recurringBills) &&
+        importedData.recurringBills.every((b) =>
+            b &&
+            typeof b.id === "string" &&
+            typeof b.name === "string" &&
+            b.name.trim().length > 0 &&
+            b.name.length <= 100 &&
+            Number.isFinite(b.amount) &&
+            b.amount > 0 &&
+            b.amount <= 100000000
+        )
+    );
+
+    const validCustomGoals = importedData.customGoals === undefined || (
+        Array.isArray(importedData.customGoals) &&
+        importedData.customGoals.every((g) =>
+            g &&
+            typeof g.id === "string" &&
+            typeof g.title === "string" &&
+            g.title.trim().length > 0 &&
+            g.title.length <= 100 &&
+            Number.isFinite(g.targetAmount) &&
+            g.targetAmount > 0 &&
+            g.targetAmount <= 100000000 &&
+            Number.isFinite(g.currentAmount ?? 0) &&
+            (g.currentAmount ?? 0) >= 0
+        )
+    );
+
     return validTransactions &&
         validMap(importedData.salaries) &&
         validMap(importedData.budgets) &&
-        validMap(importedData.goals);
+        validMap(importedData.goals) &&
+        validRecurring &&
+        validCustomGoals;
 }
 
 async function importBackup(file) {
@@ -10550,6 +10582,26 @@ function init() {
     };
 
     window.MFSecurity = MFSecurity;
+
+    // Bloqueio automático por inatividade (10 minutos) quando o PIN está ativado
+    (function setupInactivityAutoLock() {
+        let timer = null;
+        const TIMEOUT_MS = 10 * 60 * 1000;
+        const resetTimer = () => {
+            if (!MFSecurity.isLockEnabled()) return;
+            clearTimeout(timer);
+            timer = setTimeout(() => {
+                if (MFSecurity.isLockEnabled() && sessionStorage.getItem("meuFinanceiro_unlocked_this_session") === "true") {
+                    sessionStorage.removeItem("meuFinanceiro_unlocked_this_session");
+                    MFSecurity.checkAppLock();
+                }
+            }, TIMEOUT_MS);
+        };
+        ["mousemove", "keydown", "click", "touchstart"].forEach(ev => {
+            document.addEventListener(ev, resetTimer, { passive: true });
+        });
+        resetTimer();
+    })();
 
     function setupSecurityPanelUI() {
         const toggleSwitch = document.getElementById("toggleAppLockSwitch");

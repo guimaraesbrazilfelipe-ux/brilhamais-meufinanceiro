@@ -29,6 +29,27 @@
 
                 <div id="authAlertBox" class="auth-alert hidden"></div>
 
+                <!-- Login Social (Google e Apple) para Entrar e Criar conta -->
+                <div class="auth-oauth-group">
+                    <button type="button" class="auth-oauth-btn auth-oauth-google" id="btnOAuthGoogle">
+                        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+                            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+                            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+                            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+                        </svg>
+                        <span>Continuar com Google</span>
+                    </button>
+                    <button type="button" class="auth-oauth-btn auth-oauth-apple" id="btnOAuthApple">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01ZM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25Z"/>
+                        </svg>
+                        <span>Continuar com Apple</span>
+                    </button>
+                </div>
+
+                <div class="auth-divider" aria-hidden="true"><span>ou</span></div>
+
                 <!-- Formulário de Login -->
                 <form id="authSignInForm" class="auth-form" novalidate>
                     <div class="field">
@@ -351,20 +372,69 @@
             }
         });
 
-        // Esqueci a senha
+        // Login Social (Google e Apple)
+        async function handleOAuthClick(provider, btnEl) {
+            clearAlert();
+            const isSignUpActive = formSignUp && !formSignUp.classList.contains("hidden");
+            const consentEl = document.getElementById("authSignUpConsent");
+            if (isSignUpActive && consentEl && !consentEl.checked) {
+                showAlert("Para criar sua conta, concorde com a Política de Privacidade e os Termos de Uso.");
+                consentEl.focus();
+                return;
+            }
+            if (!window.MFAuth || typeof window.MFAuth.signInWithOAuth !== "function") {
+                showAlert("Serviço de autenticação indisponível no momento.");
+                return;
+            }
+            const originalHtml = btnEl ? btnEl.innerHTML : "";
+            try {
+                if (btnEl) {
+                    btnEl.disabled = true;
+                    btnEl.innerHTML = `<span class="auth-spinner"></span> Conectando...`;
+                }
+                await window.MFAuth.signInWithOAuth(provider);
+            } catch (err) {
+                console.warn("Falha OAuth:", err && err.message);
+                const raw = String((err && err.message) || "").toLowerCase();
+                const msg = (raw.includes("provider") || raw.includes("unsupported") || raw.includes("not enabled"))
+                    ? `Login com ${provider === "google" ? "Google" : "Apple"} ainda não está ativado no painel do Supabase. Use e-mail e senha.`
+                    : "Não foi possível conectar com o provedor selecionado. Tente novamente.";
+                showAlert(msg);
+                if (btnEl) {
+                    btnEl.disabled = false;
+                    btnEl.innerHTML = originalHtml;
+                }
+            }
+        }
+
+        const btnOAuthGoogle = document.getElementById("btnOAuthGoogle");
+        const btnOAuthApple = document.getElementById("btnOAuthApple");
+        if (btnOAuthGoogle) btnOAuthGoogle.addEventListener("click", () => handleOAuthClick("google", btnOAuthGoogle));
+        if (btnOAuthApple) btnOAuthApple.addEventListener("click", () => handleOAuthClick("apple", btnOAuthApple));
+
+        // Esqueci a senha (com cooldown de 60s contra disparo repetido)
         const forgotBtn = document.getElementById("authForgotPwdBtn");
+        let lastResetAt = 0;
         if (forgotBtn) {
             forgotBtn.addEventListener("click", async () => {
+                const now = Date.now();
+                if (now - lastResetAt < 60000) {
+                    const secs = Math.ceil((60000 - (now - lastResetAt)) / 1000);
+                    showAlert(`Aguarde ${secs}s antes de solicitar outro e-mail de recuperação.`);
+                    return;
+                }
                 const email = document.getElementById("authSignInEmail").value.trim();
                 if (!email) {
-                    showAlert("Digite seu email no campo acima para recuperar a senha.");
+                    showAlert("Digite seu e-mail no campo acima para recuperar a senha.");
                     return;
                 }
                 try {
                     await window.MFAuth.resetPassword(email);
-                    showAlert("Email de recuperação enviado! Verifique sua caixa de entrada.", true);
+                    lastResetAt = Date.now();
+                    showAlert("Se o e-mail estiver cadastrado, enviaremos as instruções de recuperação.", true);
                 } catch (err) {
-                    showAlert(err.message || "Erro ao solicitar recuperação.");
+                    console.warn("Falha reset senha:", err && err.message);
+                    showAlert("Não foi possível solicitar a recuperação agora. Tente novamente.");
                 }
             });
         }

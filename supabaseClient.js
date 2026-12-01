@@ -189,44 +189,20 @@ let supabaseClient = null;
 let currentUser = null;
 let isSyncing = false;
 
-// 1. Carregar configurações salvas
+// 1. Carregar configurações fixas e seguras do projeto
 function loadSupabaseConfig() {
     try {
-        const saved = localStorage.getItem(SUPABASE_CONFIG_KEY);
-        if (saved) {
-            const parsed = JSON.parse(saved);
-            if (parsed && parsed.url && parsed.anonKey) {
-                supabaseConfig = parsed;
-                return;
-            }
-        }
-    } catch (e) {
-        console.warn("Erro ao carregar configurações do Supabase:", e);
-    }
-    // Padrão do projeto
+        localStorage.removeItem(SUPABASE_CONFIG_KEY);
+    } catch (e) {}
     supabaseConfig = {
         url: DEFAULT_SUPABASE_URL,
         anonKey: DEFAULT_SUPABASE_ANON_KEY
     };
 }
 
-// 2. Salvar configurações
-function saveSupabaseConfig(url, anonKey) {
-    supabaseConfig = {
-        url: (url || "").trim(),
-        anonKey: (anonKey || "").trim()
-    };
-    try {
-        localStorage.setItem(SUPABASE_CONFIG_KEY, JSON.stringify(supabaseConfig));
-    } catch (e) {}
-    if (window.MFActivityLogger) {
-        window.MFActivityLogger.log(
-            "settings",
-            "SUPABASE_CONFIG_SAVED",
-            "Conexão Supabase configurada",
-            `URL do projeto Supabase atualizada para ${supabaseConfig.url || "padrão"}`
-        );
-    }
+// 2. Proteção contra redirecionamento de endpoint via localStorage
+function saveSupabaseConfig() {
+    loadSupabaseConfig();
     initSupabase();
 }
 
@@ -388,6 +364,23 @@ async function authResetPassword(email) {
     if (!supabaseClient) throw new Error("Supabase não está configurado.");
     const { data, error } = await supabaseClient.auth.resetPasswordForEmail(email.trim(), {
         redirectTo: window.location.origin + window.location.pathname
+    });
+    if (error) throw error;
+    return data;
+}
+
+async function authSignInWithOAuth(provider) {
+    if (!supabaseClient) throw new Error("Supabase não está configurado.");
+    const allowed = ["google", "apple"];
+    if (!allowed.includes(provider)) {
+        throw new Error("Provedor de autenticação inválido.");
+    }
+    const redirectTo = window.location.origin && window.location.origin !== "null"
+        ? window.location.origin + window.location.pathname
+        : undefined;
+    const { data, error } = await supabaseClient.auth.signInWithOAuth({
+        provider,
+        options: redirectTo ? { redirectTo } : undefined
     });
     if (error) throw error;
     return data;
@@ -779,6 +772,7 @@ window.MFAuth = {
     getClient: () => supabaseClient,
     signUp: authSignUp,
     signIn: authSignIn,
+    signInWithOAuth: authSignInWithOAuth,
     signOut: authSignOut,
     resetPassword: authResetPassword,
     getSession: getCurrentSession,
