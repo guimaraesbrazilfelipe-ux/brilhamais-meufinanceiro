@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#101827">
+    <meta name="theme-color" content="#d97706">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -15,7 +15,7 @@
     <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <link rel="manifest" href="manifest.json">
-    <link rel="stylesheet" href="style1.css?v=36">
+    <link rel="stylesheet" href="style1.css?v=37">
     <script>
         try {
             if (localStorage.getItem("brilhaCash_sidebarCollapsed") === "true" || localStorage.getItem("meuFinanceiro_sidebarCollapsed") === "true") {
@@ -220,7 +220,7 @@
                         <strong class="recurring-progress-pct" id="recurringProgressPct">0% concluído</strong>
                     </div>
                     <div class="progress-track" style="height: 8px; border-radius: 99px; background: rgba(255,255,255,0.06); overflow: hidden; margin-top: 8px;">
-                        <div class="progress-fill" id="recurringProgressBar" style="width: 0%; height: 100%; background: linear-gradient(90deg, #7c5dfa, #7c3aed); border-radius: 99px; transition: width 0.4s ease;"></div>
+                        <div class="progress-fill" id="recurringProgressBar" style="width: 0%; height: 100%; background: linear-gradient(90deg, #d97706, #b45309); border-radius: 99px; transition: width 0.4s ease;"></div>
                     </div>
                 </div>
 
@@ -757,7 +757,7 @@
             </p>
 
             <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px;">
-                <textarea id="boletoBarcodeText" rows="3" placeholder="Ex: 34191.79001 01043.510047 91020.150008 4 99990000015000" style="width: 100%; border-radius: 10px; background: rgba(255,255,255,0.04); border: 1px solid rgba(124, 93, 250, 0.3); padding: 12px; color: #f8fafc; font-size: 13.5px; font-family: monospace; resize: vertical;"></textarea>
+                <textarea id="boletoBarcodeText" rows="3" placeholder="Ex: 34191.79001 01043.510047 91020.150008 4 99990000015000" style="width: 100%; border-radius: 10px; background: rgba(255,255,255,0.04); border: 1px solid rgba(245, 158, 11, 0.3); padding: 12px; color: #f8fafc; font-size: 13.5px; font-family: monospace; resize: vertical;"></textarea>
                 <button type="button" class="button button-primary" id="btnExecuteBoletoDecode" style="width: 100%;">🔍 Identificar Boleto</button>
             </div>
 

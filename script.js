@@ -26,7 +26,7 @@ const STORAGE_KEY = "brilhaCash.v1";
 const LEGACY_STORAGE_KEY = "meuFinanceiro.v1";
 
 const COLORS = [
-    "#9475ff", "#45d6a0", "#61a5ff", "#ff7485",
+    "#f59e0b", "#45d6a0", "#61a5ff", "#ff7485",
     "#f7bd62", "#46c7d9", "#ed86d1", "#a4c66b",
     "#b4a0ff", "#e99b70", "#6ca4ec", "#9ca9bd"
 ];
@@ -1167,7 +1167,7 @@ function renderDashboardBudgetBreakdown(summary, m) {
     const compromisedPct = income > 0 ? (totalExpenses / income) * 100 : (totalExpenses > 0 ? 100 : 0);
     const clampedCompromised = Math.min(100, Math.max(0, compromisedPct));
 
-    let progressColor = "#7c5dfa";
+    let progressColor = "#d97706";
     let statusBadgeText = "Orçamento saudável";
     let badgeClass = "badge-success";
     if (compromisedPct >= 100) {
@@ -1459,12 +1459,12 @@ function renderMonthlyChart() {
     incomeGrad.addColorStop(1, "rgba(5, 150, 105, 0.45)");
 
     const expenseGrad = ctx.createLinearGradient(0, 0, 0, 260);
-    expenseGrad.addColorStop(0, "rgba(167, 139, 250, 0.95)");
-    expenseGrad.addColorStop(1, "rgba(109, 40, 217, 0.45)");
+    expenseGrad.addColorStop(0, "rgba(251, 191, 36, 0.95)");
+    expenseGrad.addColorStop(1, "rgba(180, 83, 9, 0.45)");
 
     const trendGrad = ctx.createLinearGradient(0, 0, 0, 260);
-    trendGrad.addColorStop(0, "rgba(192, 132, 252, 0.22)");
-    trendGrad.addColorStop(1, "rgba(192, 132, 252, 0.0)");
+    trendGrad.addColorStop(0, "rgba(252, 211, 77, 0.22)");
+    trendGrad.addColorStop(1, "rgba(252, 211, 77, 0.0)");
 
     monthlyChart = new Chart(canvas, {
         type: "bar",
@@ -1475,15 +1475,15 @@ function renderMonthlyChart() {
                     type: "line",
                     label: "Saldo Líquido",
                     data: balanceTrendValues,
-                    borderColor: "#c084fc",
+                    borderColor: "#fcd34d",
                     backgroundColor: trendGrad,
                     borderWidth: 2.5,
                     tension: 0.42,
                     fill: true,
                     pointRadius: activeMode === "this_month_daily" ? 2 : 4,
                     pointHoverRadius: 6,
-                    pointBackgroundColor: "#8b5cf6",
-                    pointBorderColor: "#f3e8ff",
+                    pointBackgroundColor: "#d97706",
+                    pointBorderColor: "#fef3c7",
                     pointBorderWidth: 1.5,
                     order: 0
                 },
@@ -1503,7 +1503,7 @@ function renderMonthlyChart() {
                     label: "Despesas",
                     data: expenseValues,
                     backgroundColor: expenseGrad,
-                    borderColor: "#a78bfa",
+                    borderColor: "#fbbf24",
                     borderWidth: 1,
                     borderRadius: 8,
                     maxBarThickness: 26,
@@ -1533,7 +1533,7 @@ function renderMonthlyChart() {
                     backgroundColor: "rgba(15, 23, 42, 0.96)",
                     titleColor: "#f8fafc",
                     bodyColor: "#cbd5e1",
-                    borderColor: "rgba(124, 93, 250, 0.45)",
+                    borderColor: "rgba(245, 158, 11, 0.45)",
                     borderWidth: 1,
                     padding: 12,
                     cornerRadius: 12,
@@ -1830,7 +1830,7 @@ function renderCategoryChart() {
     const total = values.reduce((sum, value) => sum + value, 0);
 
     const MODERN_COLORS = [
-        "#8b5cf6", "#7c5dfa", "#c084fc", "#f59e0b",
+        "#d97706", "#d97706", "#fcd34d", "#f59e0b",
         "#f43f5e", "#ec4899", "#06b6d4", "#eab308"
     ];
 
@@ -1852,7 +1852,7 @@ function renderCategoryChart() {
             // Anel interno sutil estilo fintech
             ctx.beginPath();
             ctx.arc(cx, cy, innerR, 0, Math.PI * 2);
-            ctx.strokeStyle = "rgba(124, 93, 250, 0.25)";
+            ctx.strokeStyle = "rgba(245, 158, 11, 0.25)";
             ctx.lineWidth = 1.5;
             ctx.stroke();
 
@@ -1880,7 +1880,7 @@ function renderCategoryChart() {
                 backgroundColor: isEmptyCat
                     ? ["rgba(148, 163, 184, 0.14)"]
                     : labels.map((_, index) => MODERN_COLORS[index % MODERN_COLORS.length]),
-                borderColor: isEmptyCat ? "rgba(124, 93, 250, 0.35)" : "#0f172a",
+                borderColor: isEmptyCat ? "rgba(245, 158, 11, 0.35)" : "#0f172a",
                 borderWidth: isEmptyCat ? 2 : 3,
                 hoverOffset: isEmptyCat ? 0 : 10,
                 borderRadius: isEmptyCat ? 0 : 4
@@ -1897,7 +1897,7 @@ function renderCategoryChart() {
                     backgroundColor: "rgba(15, 23, 42, 0.96)",
                     titleColor: "#f8fafc",
                     bodyColor: "#cbd5e1",
-                    borderColor: "rgba(124, 93, 250, 0.45)",
+                    borderColor: "rgba(245, 158, 11, 0.45)",
                     borderWidth: 1,
                     padding: 12,
                     cornerRadius: 12,
@@ -5332,7 +5332,7 @@ function renderGoogleWeekView(container) {
                 const icon = CATEGORY_ICONS[evt.category] || "📦";
                 const card = document.createElement("div");
                 card.className = "gcal-week-event-card";
-                card.style.borderLeftColor = evt.type === "income" ? "#7c5dfa" : (evt.type === "paid" ? "#3b82f6" : (evt.type === "pending" ? "#f59e0b" : "#ef4444"));
+                card.style.borderLeftColor = evt.type === "income" ? "#d97706" : (evt.type === "paid" ? "#3b82f6" : (evt.type === "pending" ? "#f59e0b" : "#ef4444"));
 
                 card.innerHTML = `
                     <div style="display: flex; align-items: center; justify-content: space-between; gap: 4px;">
@@ -5419,7 +5419,7 @@ function renderGoogleDayView(container) {
                 const icon = CATEGORY_ICONS[e.category] || "📦";
                 const isInc = e.type === "income";
                 return `
-                    <div class="gcal-schedule-card" style="border-left-color: ${isInc ? "#7c5dfa" : (e.type === "paid" ? "#3b82f6" : (e.type === "pending" ? "#f59e0b" : "#ef4444"))};" data-id="${e.id}">
+                    <div class="gcal-schedule-card" style="border-left-color: ${isInc ? "#d97706" : (e.type === "paid" ? "#3b82f6" : (e.type === "pending" ? "#f59e0b" : "#ef4444"))};" data-id="${e.id}">
                         <div class="gcal-schedule-info">
                             <span class="gcal-schedule-icon">${icon}</span>
                             <div>
@@ -5521,7 +5521,7 @@ function renderGoogleScheduleView(container, currentM) {
                     const icon = CATEGORY_ICONS[e.category] || "📦";
                     const isInc = e.type === "income";
                     return `
-                        <div class="gcal-schedule-card" style="border-left-color: ${isInc ? "#7c5dfa" : (e.type === "paid" ? "#3b82f6" : (e.type === "pending" ? "#f59e0b" : "#ef4444"))};">
+                        <div class="gcal-schedule-card" style="border-left-color: ${isInc ? "#d97706" : (e.type === "paid" ? "#3b82f6" : (e.type === "pending" ? "#f59e0b" : "#ef4444"))};">
                             <div class="gcal-schedule-info">
                                 <span class="gcal-schedule-icon">${icon}</span>
                                 <div>
@@ -5997,7 +5997,7 @@ function openGcalDetailModal(evt) {
     const deleteBtn = $("#gcalDetailDeleteBtn");
 
     const isInc = evt.type === "income";
-    const color = isInc ? "#7c5dfa" : (evt.type === "paid" ? "#3b82f6" : (evt.type === "pending" ? "#f59e0b" : "#ef4444"));
+    const color = isInc ? "#d97706" : (evt.type === "paid" ? "#3b82f6" : (evt.type === "pending" ? "#f59e0b" : "#ef4444"));
 
     if (colorBar) colorBar.style.background = color;
     if (iconEl) iconEl.textContent = CATEGORY_ICONS[evt.category] || "📦";
@@ -6267,7 +6267,7 @@ function renderHistoricalReports() {
             incomeBreakdownContainer.innerHTML = entries.map(([cat, amt], idx) => {
                 const icon = CATEGORY_ICONS[cat] || "💰";
                 const pct = totalInc > 0 ? (amt / totalInc) * 100 : 0;
-                const color = ["#7c5dfa", "#7c3aed", "#34d399", "#a5b4fc", "#047857"][idx % 5];
+                const color = ["#d97706", "#b45309", "#34d399", "#fde68a", "#047857"][idx % 5];
                 return `
                     <div class="breakdown-item">
                         <div class="breakdown-info">
@@ -8689,11 +8689,11 @@ function init() {
                     authBtn.textContent = "🚪 Desconectar deste aparelho";
                     authBtn.className = "button button-danger";
                 }
-                if (statusDot) statusDot.style.background = "#7c5dfa";
+                if (statusDot) statusDot.style.background = "#d97706";
                 if (badgeText) badgeText.textContent = "Aparelho Conectado";
                 if (statusLabel) {
                     statusLabel.textContent = `● Sessão persistente ativa para ${email}`;
-                    statusLabel.style.color = "#7c5dfa";
+                    statusLabel.style.color = "#d97706";
                 }
             } else {
                 if (sessionUser) sessionUser.textContent = "Modo Local / Desconectado";
@@ -12608,7 +12608,7 @@ function renderTop3CategoriesWidget() {
     const sorted = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
     const totalAll = sorted.reduce((s, [, v]) => s + v, 0);
     const top3 = sorted.slice(0, 3);
-    const barColors = ["#7c5dfa", "#8b5cf6", "#f59e0b"];
+    const barColors = ["#d97706", "#d97706", "#f59e0b"];
 
     el.innerHTML = `
         <article class="panel overview-mini-widget">
