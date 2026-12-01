@@ -17,17 +17,6 @@
                 <button type="button" class="auth-modal-close" id="authModalCloseBtn" aria-label="Fechar janela">✕</button>
 
                 <div class="auth-modal-header">
-                    <div class="auth-brand-badge">
-                        <span class="auth-brand-icon">⚡</span>
-                        <span>BrilhaCash Nuvem</span>
-                    </div>
-
-                    <!-- Selo de Identificação do Dispositivo -->
-                    <div class="auth-device-pill" id="authDevicePill">
-                        <span id="authDeviceIcon">💻</span>
-                        <span id="authDeviceLabel">Dispositivo identificado</span>
-                    </div>
-
                     <h2 id="authModalTitle">Acesse sua conta</h2>
                     <p id="authModalSubtitle">Sincronize suas finanças e mantenha-se conectado neste aparelho.</p>
                 </div>
@@ -195,15 +184,6 @@
 
         const formSignIn = document.getElementById("authSignInForm");
         const formSignUp = document.getElementById("authSignUpForm");
-
-        // Atualiza a identificação do dispositivo no cabeçalho do modal
-        const devIcon = document.getElementById("authDeviceIcon");
-        const devLabel = document.getElementById("authDeviceLabel");
-        if (window.MFDevice) {
-            const info = window.MFDevice.getInfo();
-            if (devIcon) devIcon.textContent = info.icon || "💻";
-            if (devLabel) devLabel.textContent = `Aparelho: ${info.label}`;
-        }
 
         function showAlert(msg, isSuccess = false) {
             if (!alertBox) return;
