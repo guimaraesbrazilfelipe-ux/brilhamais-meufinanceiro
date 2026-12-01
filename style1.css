@@ -9767,10 +9767,18 @@ body.privacy-mode .breakdown-val {
     border-radius: 18px;
     width: 100%;
     max-width: 440px;
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
     padding: 30px 28px 26px;
     position: relative;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.05);
     animation: modalSlideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.auth-modal-card::-webkit-scrollbar {
+    display: none;
 }
 
 @keyframes modalSlideUp {
