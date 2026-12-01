@@ -390,9 +390,14 @@
             } catch (err) {
                 console.warn("Falha OAuth:", err && err.message);
                 const raw = String((err && err.message) || "").toLowerCase();
-                const msg = (raw.includes("provider") || raw.includes("unsupported") || raw.includes("not enabled"))
-                    ? "Login com Google ainda não está ativado no painel do Supabase. Use e-mail e senha."
-                    : "Não foi possível conectar com o Google. Tente novamente.";
+                let msg = "Não foi possível conectar com o Google. Tente novamente.";
+                if (raw.includes("provider") || raw.includes("unsupported") || raw.includes("not enabled")) {
+                    msg = "Login com Google ainda não está ativado no painel do Supabase. Use e-mail e senha.";
+                } else if (raw.includes("supabase") || raw.includes("sdk") || raw.includes("configurado")) {
+                    msg = "Conexão com o servidor ainda está carregando ou em cache antigo. Recarregue com Ctrl+F5.";
+                } else if (raw.includes("redirect")) {
+                    msg = "URL do site não autorizada em Redirect URLs no painel do Supabase.";
+                }
                 showAlert(msg);
                 if (btnEl) {
                     btnEl.disabled = false;

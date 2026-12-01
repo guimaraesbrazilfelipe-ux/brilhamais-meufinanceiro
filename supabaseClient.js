@@ -370,7 +370,8 @@ async function authResetPassword(email) {
 }
 
 async function authSignInWithOAuth(provider) {
-    if (!supabaseClient) throw new Error("Supabase não está configurado.");
+    if (!supabaseClient) initSupabase();
+    if (!supabaseClient) throw new Error("SDK do Supabase não carregado.");
     if (provider !== "google") {
         throw new Error("Provedor de autenticação inválido.");
     }
