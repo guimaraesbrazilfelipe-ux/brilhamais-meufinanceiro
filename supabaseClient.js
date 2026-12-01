@@ -405,15 +405,8 @@ async function getCurrentSession() {
             console.warn("Aviso ao verificar sessão ativa no Supabase:", e);
         }
     }
-    const devSession = getDeviceSession();
-    if (devSession && devSession.userId) {
-        currentUser = {
-            id: devSession.userId,
-            email: devSession.email,
-            user_metadata: devSession.userMetadata || {}
-        };
-        return { user: currentUser, isDeviceSession: true };
-    }
+    clearDeviceSession();
+    currentUser = null;
     return null;
 }
 

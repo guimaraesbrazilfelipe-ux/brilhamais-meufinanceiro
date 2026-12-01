@@ -63,11 +63,11 @@
                     </div>
                     <div class="field">
                         <label for="authSignUpPassword">Criar senha</label>
-                        <input type="password" id="authSignUpPassword" placeholder="Mínimo de 6 caracteres" required minlength="6" autocomplete="new-password">
+                        <input type="password" id="authSignUpPassword" placeholder="Mín. 8 caracteres (letras e números)" required minlength="8" autocomplete="new-password">
                     </div>
                     <div class="field">
                         <label for="authSignUpPasswordConfirm">Confirmar senha</label>
-                        <input type="password" id="authSignUpPasswordConfirm" placeholder="Repita sua senha" required minlength="6" autocomplete="new-password">
+                        <input type="password" id="authSignUpPasswordConfirm" placeholder="Repita sua senha" required minlength="8" autocomplete="new-password">
                     </div>
 
                     <div class="auth-remember-row">
@@ -259,12 +259,15 @@
                     window.showToast("Login realizado com sucesso!");
                 }
             } catch (err) {
-                console.error("Erro de login:", err);
-                const msg = err.message.includes("Invalid login credentials")
-                    ? "Email ou senha incorretos."
-                    : (err.message.includes("Email not confirmed")
-                        ? "Email não confirmado. Verifique sua caixa de entrada."
-                        : (err.message || "Erro ao entrar na conta."));
+                console.warn("Falha de login:", err && err.message);
+                const raw = String((err && err.message) || "");
+                const msg = raw.includes("Invalid login credentials")
+                    ? "E-mail ou senha incorretos."
+                    : (raw.includes("Email not confirmed")
+                        ? "E-mail não confirmado. Verifique sua caixa de entrada."
+                        : (raw.includes("rate limit") || raw.includes("Too many")
+                            ? "Muitas tentativas. Aguarde alguns instantes e tente novamente."
+                            : "Não foi possível entrar na conta. Tente novamente."));
                 showAlert(msg);
             } finally {
                 btn.disabled = false;
@@ -294,8 +297,13 @@
                 return;
             }
 
-            if (pwd.length < 6) {
-                showAlert("A senha deve ter pelo menos 6 caracteres.");
+            if (pwd.length < 8 || !/[a-zA-Z]/.test(pwd) || !/[0-9]/.test(pwd)) {
+                showAlert("A senha deve ter pelo menos 8 caracteres, incluindo letras e números.");
+                return;
+            }
+
+            if (["12345678", "123456789", "password1", "qwerty123"].includes(pwd.toLowerCase())) {
+                showAlert("Escolha uma senha mais segura.");
                 return;
             }
 
@@ -329,8 +337,14 @@
                     }
                 }
             } catch (err) {
-                console.error("Erro de cadastro:", err);
-                showAlert(err.message || "Não foi possível criar a conta.");
+                console.warn("Falha no cadastro:", err && err.message);
+                const raw = String((err && err.message) || "");
+                const msg = raw.includes("already registered") || raw.includes("User already")
+                    ? "Este e-mail já está cadastrado. Tente entrar na sua conta."
+                    : (raw.includes("rate limit") || raw.includes("Too many")
+                        ? "Muitas tentativas. Aguarde alguns instantes e tente novamente."
+                        : "Não foi possível criar a conta. Verifique os dados e tente novamente.");
+                showAlert(msg);
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = `<span>Criar minha conta</span>`;

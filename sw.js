@@ -9,7 +9,7 @@
  * ==============================================================================
  */
 
-const CACHE_NAME = "brilhacash-v28";
+const CACHE_NAME = "brilhacash-v29";
 
 const PRECACHE_ASSETS = [
     "./",
@@ -39,8 +39,8 @@ const PRECACHE_ASSETS = [
 ];
 
 const EXTERNAL_ASSETS = [
-    "https://cdn.jsdelivr.net/npm/chart.js",
-    "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
+    "https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js",
+    "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"
 ];
 
 // 1. Instalação: Cacheia os arquivos do núcleo do aplicativo (Shell)
