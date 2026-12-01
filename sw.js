@@ -9,7 +9,7 @@
  * ==============================================================================
  */
 
-const CACHE_NAME = "brilhacash-v35";
+const CACHE_NAME = "brilhacash-v36";
 
 const PRECACHE_ASSETS = [
     "./",

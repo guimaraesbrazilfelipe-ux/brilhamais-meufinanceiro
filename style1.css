@@ -532,10 +532,12 @@ a {
 
     html.sidebar-collapsed .desktop-navigation .nav-link,
     body.sidebar-collapsed .desktop-navigation .nav-link {
+        width: calc(var(--ni) + 2px) !important;
         padding: 0;
         margin: 0;
         gap: 0;
         position: relative;
+        align-self: flex-start;
     }
 
     html.sidebar-collapsed .desktop-navigation .nav-link:hover {
@@ -573,8 +575,10 @@ a {
 
     html.sidebar-collapsed .bottom-toggle-btn,
     body.sidebar-collapsed .bottom-toggle-btn {
+        width: calc(var(--ni) + 2px) !important;
         padding: 0;
         margin: 0;
+        justify-content: center !important;
         background: rgba(124, 93, 250, 0.16);
         border: 1px solid rgba(124, 93, 250, 0.4);
         color: #c4b5fd;
