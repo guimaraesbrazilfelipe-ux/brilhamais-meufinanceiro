@@ -9,7 +9,7 @@
  * ==============================================================================
  */
 
-const CACHE_NAME = "brilhacash-v33";
+const CACHE_NAME = "brilhacash-v34";
 
 const PRECACHE_ASSETS = [
     "./",
@@ -38,17 +38,11 @@ const PRECACHE_ASSETS = [
     "icons/favicon.png"
 ];
 
-const EXTERNAL_ASSETS = [
-    "https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js",
-    "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"
-];
-
-// 1. Instalação: Cacheia os arquivos do núcleo do aplicativo (Shell)
+// 1. Instalação: Cacheia os arquivos locais do aplicativo (Shell)
 self.addEventListener("install", (event) => {
     event.waitUntil(
         caches.open(CACHE_NAME).then(async (cache) => {
             await cache.addAll(PRECACHE_ASSETS);
-            await Promise.allSettled(EXTERNAL_ASSETS.map((url) => cache.add(url)));
         }).then(() => {
             return self.skipWaiting();
         })
@@ -89,9 +83,13 @@ self.addEventListener("fetch", (event) => {
         return;
     }
 
-    // Regra 2: Supabase e Autenticação (Network-Only estrito)
-    // Impede absolutamente qualquer cache de dados de usuário, tokens ou sessões
-    if (url.hostname.includes("supabase.co") || url.pathname.includes("/auth/") || url.pathname.includes("/rest/")) {
+    // Regra 2: Requisições externas (CDNs com SRI, Supabase, Google OAuth) ficam direto com o navegador
+    if (url.origin !== self.location.origin) {
+        return;
+    }
+
+    // Regra 3: Autenticação e APIs locais (Network-Only estrito)
+    if (url.pathname.includes("/auth/") || url.pathname.includes("/rest/")) {
         event.respondWith(fetch(request));
         return;
     }
@@ -127,9 +125,9 @@ self.addEventListener("fetch", (event) => {
         return;
     }
 
-    // Regra 4: Assets Estáticos (CSS, JS, Imagens, Fontes e CDNs) -> Stale-While-Revalidate
+    // Regra 4: Assets Estáticos locais (CSS, JS, Imagens, Fontes) -> Stale-While-Revalidate
     event.respondWith(
-        caches.match(request).then((cachedResponse) => {
+        caches.match(request, { ignoreSearch: true }).then((cachedResponse) => {
             const fetchPromise = fetch(request).then((networkResponse) => {
                 if (networkResponse && networkResponse.status === 200) {
                     const copy = networkResponse.clone();
