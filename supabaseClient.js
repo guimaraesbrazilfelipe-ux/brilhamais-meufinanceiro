@@ -94,8 +94,7 @@ function detectDeviceInfo() {
         type,
         icon,
         label: fullLabel,
-        shortLabel,
-        userAgent: ua
+        shortLabel
     };
 }
 

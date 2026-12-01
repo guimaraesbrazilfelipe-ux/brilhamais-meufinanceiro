@@ -12581,9 +12581,52 @@ function setupDashboardCustomization() {
             showToast("Layout padrão da Visão Geral restaurado!");
         });
     }
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.classList.contains("is-open")) {
+            closeModal();
+        }
+    });
 }
 
-document.addEventListener("DOMContentLoaded", init);
+// ============================================================
+// AVISO TRANSPARENTE DE PRIVACIDADE & ARMAZENAMENTO LOCAL
+// ============================================================
+function initPrivacyNoticeBanner() {
+    const ACK_KEY = "brilhaCash_privacyNoticeAck";
+    try {
+        if (localStorage.getItem(ACK_KEY) === "true") return;
+    } catch (e) {}
+
+    if (document.getElementById("privacyNoticeBanner")) return;
+
+    const banner = document.createElement("aside");
+    banner.id = "privacyNoticeBanner";
+    banner.className = "privacy-notice-banner";
+    banner.setAttribute("role", "region");
+    banner.setAttribute("aria-label", "Aviso de privacidade e armazenamento local");
+    banner.innerHTML = `
+        <div class="privacy-notice-text">
+            <strong>Privacidade &amp; Armazenamento:</strong> O BrilhaCash não usa cookies de rastreamento ou anúncios. Usamos apenas armazenamento local essencial para salvar suas finanças no navegador.
+            <a href="legal.html#cookies">Política de Cookies</a> • <a href="legal.html#privacidade">Privacidade</a>
+        </div>
+        <button type="button" class="button button-primary privacy-notice-btn" id="privacyNoticeAckBtn">Entendi</button>
+    `;
+    document.body.appendChild(banner);
+
+    const ackBtn = document.getElementById("privacyNoticeAckBtn");
+    if (ackBtn) {
+        ackBtn.addEventListener("click", () => {
+            try { localStorage.setItem(ACK_KEY, "true"); } catch (e) {}
+            banner.remove();
+        });
+    }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    init();
+    initPrivacyNoticeBanner();
+});
 
 // Métodos auxiliares globais
 window.renderAll = renderAll;

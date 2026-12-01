@@ -15,7 +15,7 @@
     <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <link rel="manifest" href="manifest.json">
-    <link rel="stylesheet" href="style1.css">
+    <link rel="stylesheet" href="style1.css?v=27">
     <script>
         try {
             if (localStorage.getItem("brilhaCash_sidebarCollapsed") === "true" || localStorage.getItem("meuFinanceiro_sidebarCollapsed") === "true") {
@@ -30,6 +30,7 @@
     <script src="script.js" defer></script>
 </head>
 <body>
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
     <div class="app">
         <aside class="sidebar">
             <div class="sidebar-header">
@@ -81,7 +82,7 @@
             </div>
         </aside>
 
-        <main class="main-content">
+        <main class="main-content" id="main-content" tabindex="-1">
             <div id="demoDataBanner" class="demo-data-banner" role="alert">
                 <div class="demo-banner-content">
                     <span>🧪 <strong>Modo Demonstração:</strong> Você está visualizando dados de simulação/exemplo. Seus números reais ainda não foram inseridos.</span>
@@ -797,34 +798,34 @@
                 <!-- Cartão Informativo de Privacidade e Armazenamento Local-First -->
                 <article class="settings-info-card">
                     <div class="settings-info-card-header">
-                        <div class="info-icon">🔒</div>
+                        <div class="info-icon" aria-hidden="true">🔒</div>
                         <div>
-                            <h3>Privacidade Total & Armazenamento Local-First</h3>
+                            <h3>Privacidade, Armazenamento Local &amp; Nuvem Opcional</h3>
                             <p>Entenda onde suas finanças são guardadas e como manter seus dados protegidos</p>
                         </div>
                     </div>
                     <div class="settings-faq-grid">
                         <div class="settings-faq-item">
                             <h4>💾 Armazenamento local permanente (localStorage)</h4>
-                            <p>Seus dados ficam gravados diretamente no armazenamento permanente do seu navegador. Eles <strong>não se perdem</strong> ao fechar a aba, reiniciar o navegador ou desligar o aparelho.</p>
+                            <p>Por padrão, seus dados ficam gravados no armazenamento permanente do seu navegador. Eles <strong>não se perdem</strong> ao fechar a aba ou reiniciar o aparelho.</p>
                         </div>
                         <div class="settings-faq-item">
-                            <h4>🛡️ Zero servidores externos e 100% privado</h4>
-                            <p>Nenhuma informação sua, extrato ou valor é transmitido para servidores na internet. Seus dados financeiros pertencem única e exclusivamente a você.</p>
+                            <h4>☁️ Nuvem opcional (BrilhaCash Nuvem)</h4>
+                            <p>No modo local, nada sai do seu aparelho. Se você optar por criar uma conta, seus registros são sincronizados via Supabase com isolamento por usuário (RLS).</p>
                         </div>
                         <div class="settings-faq-item">
-                            <h4>📲 Sincronização entre dispositivos</h4>
-                            <p>Por ser 100% local e sem nuvem, seus dados não sincronizam automaticamente entre aparelhos (ex.: do PC para o celular). Para migrar seus dados, utilize a ferramenta de <strong>Backup JSON</strong> acima.</p>
+                            <h4>🛡️ Zero rastreadores de anúncios</h4>
+                            <p>Não usamos cookies de publicidade, Google Analytics ou pixels de rastreamento. Leia todos os detalhes na <a href="legal.html#privacidade" class="legal-inline-link">Política de Privacidade</a>.</p>
                         </div>
                         <div class="settings-faq-item">
-                            <h4>📁 Exportação e recuperação a qualquer momento</h4>
-                            <p>Exporte cópias regulares em <strong>Excel (CSV)</strong> para planilhas ou guarde um arquivo <strong>JSON</strong> para restaurar suas informações em qualquer novo navegador com 1 clique.</p>
+                            <h4>📁 Exportação e exclusão a qualquer momento</h4>
+                            <p>Exporte cópias em <strong>Excel (CSV)</strong> ou <strong>JSON</strong> acima para portabilidade, ou use <strong>Limpar tudo</strong> para apagar os dados locais quando quiser.</p>
                         </div>
                     </div>
                     <div class="settings-privacy-badges">
-                        <span class="privacy-badge">✓ 100% Local-First</span>
-                        <span class="privacy-badge">✓ Sem envio para servidores</span>
-                        <span class="privacy-badge">✓ Armazenamento permanente no navegador</span>
+                        <span class="privacy-badge">✓ Padrão Local-First</span>
+                        <span class="privacy-badge">✓ Nuvem 100% opcional</span>
+                        <span class="privacy-badge">✓ Sem cookies de rastreamento</span>
                         <span class="privacy-badge">✓ Backup livre em JSON e CSV</span>
                     </div>
                 </article>
@@ -833,6 +834,12 @@
             <footer class="main-footer">
                 <p>BrilhaCash © <span id="currentYear"></span></p>
                 <p>Organize hoje. Conquiste amanhã. ✨</p>
+                <p class="footer-legal-links">
+                    <a href="legal.html#privacidade">Privacidade</a> •
+                    <a href="legal.html#termos">Termos de Uso</a> •
+                    <a href="legal.html#cookies">Cookies</a> •
+                    <a href="legal.html#empresa">Responsável</a>
+                </p>
             </footer>
         </main>
     </div>

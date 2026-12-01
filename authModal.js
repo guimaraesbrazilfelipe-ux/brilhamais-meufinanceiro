@@ -12,7 +12,7 @@
         if (document.getElementById("authModal")) return;
 
         const modalHtml = `
-        <div id="authModal" class="auth-modal-backdrop hidden" aria-hidden="true" role="dialog" aria-modal="true">
+        <div id="authModal" class="auth-modal-backdrop hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
             <div class="auth-modal-card">
                 <button type="button" class="auth-modal-close" id="authModalCloseBtn" aria-label="Fechar janela">✕</button>
 
@@ -85,6 +85,13 @@
                         <label class="auth-checkbox-label" for="authSignUpRemember">
                             <input type="checkbox" id="authSignUpRemember" checked>
                             <span>Lembrar e manter conectado neste dispositivo</span>
+                        </label>
+                    </div>
+
+                    <div class="auth-remember-row auth-consent-row">
+                        <label class="auth-checkbox-label" for="authSignUpConsent">
+                            <input type="checkbox" id="authSignUpConsent" required>
+                            <span>Li e concordo com a <a href="legal.html#privacidade" target="_blank" rel="noopener noreferrer" class="auth-legal-link">Política de Privacidade</a> e os <a href="legal.html#termos" target="_blank" rel="noopener noreferrer" class="auth-legal-link">Termos de Uso</a>.</span>
                         </label>
                     </div>
 
@@ -293,10 +300,17 @@
             const pwd = document.getElementById("authSignUpPassword").value;
             const pwdConfirm = document.getElementById("authSignUpPasswordConfirm").value;
             const remember = document.getElementById("authSignUpRemember") ? document.getElementById("authSignUpRemember").checked : true;
+            const consentEl = document.getElementById("authSignUpConsent");
             const btn = document.getElementById("btnSubmitSignUp");
 
             if (!email || !pwd) {
                 showAlert("Preencha todos os campos.");
+                return;
+            }
+
+            if (consentEl && !consentEl.checked) {
+                showAlert("Para criar sua conta, concorde com a Política de Privacidade e os Termos de Uso.");
+                consentEl.focus();
                 return;
             }
 

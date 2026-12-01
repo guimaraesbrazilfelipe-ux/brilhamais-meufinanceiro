@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
@@ -15,7 +15,7 @@
     <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <link rel="manifest" href="manifest.json">
-    <link rel="stylesheet" href="style1.css">
+    <link rel="stylesheet" href="style1.css?v=27">
     <script>
         try {
             if (localStorage.getItem("brilhaCash_sidebarCollapsed") === "true" || localStorage.getItem("meuFinanceiro_sidebarCollapsed") === "true") {
@@ -31,6 +31,7 @@
     <script src="script.js" defer></script>
 </head>
 <body>
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
     <div class="app">
         <aside class="sidebar">
             <div class="sidebar-header">
@@ -82,7 +83,7 @@
             </div>
         </aside>
 
-        <main class="main-content">
+        <main class="main-content" id="main-content" tabindex="-1">
             <div id="demoDataBanner" class="demo-data-banner" role="alert">
                 <div class="demo-banner-content">
                     <span>🧪 <strong>Modo Demonstração:</strong> Você está visualizando dados de simulação/exemplo. Seus números reais ainda não foram inseridos.</span>
@@ -397,7 +398,7 @@
                         </div>
                     </div>
                     <div class="chart-container">
-                        <canvas id="monthlyChart" aria-label="Gráfico de receitas e despesas mensais"></canvas>
+                        <canvas id="monthlyChart" role="img" aria-label="Gráfico de receitas e despesas mensais"></canvas>
                     </div>
                 </article>
 
@@ -409,7 +410,7 @@
                         </div>
                     </div>
                     <div class="chart-container doughnut-container">
-                        <canvas id="categoryChart" aria-label="Gráfico de despesas por categoria"></canvas>
+                        <canvas id="categoryChart" role="img" aria-label="Gráfico de despesas por categoria"></canvas>
                     </div>
                     <div id="categoryLegend" class="category-legend"></div>
                 </article>
@@ -451,6 +452,12 @@
             <footer class="main-footer">
                 <p>BrilhaCash © <span id="currentYear"></span></p>
                 <p>Organize hoje. Conquiste amanhã. ✨</p>
+                <p class="footer-legal-links">
+                    <a href="legal.html#privacidade">Privacidade</a> •
+                    <a href="legal.html#termos">Termos de Uso</a> •
+                    <a href="legal.html#cookies">Cookies</a> •
+                    <a href="legal.html#empresa">Responsável</a>
+                </p>
             </footer>
         </main>
     </div>
