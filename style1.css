@@ -13477,12 +13477,6 @@ body.privacy-mode .breakdown-val {
     border: 1px solid rgba(255, 255, 255, 0.25);
 }
 
-.auth-oauth-apple {
-    background: #0b0f19;
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-}
-
 .auth-divider {
     display: flex;
     align-items: center;

@@ -371,8 +371,7 @@ async function authResetPassword(email) {
 
 async function authSignInWithOAuth(provider) {
     if (!supabaseClient) throw new Error("Supabase não está configurado.");
-    const allowed = ["google", "apple"];
-    if (!allowed.includes(provider)) {
+    if (provider !== "google") {
         throw new Error("Provedor de autenticação inválido.");
     }
     const redirectTo = window.location.origin && window.location.origin !== "null"

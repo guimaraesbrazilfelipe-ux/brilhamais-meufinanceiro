@@ -29,7 +29,7 @@
 
                 <div id="authAlertBox" class="auth-alert hidden"></div>
 
-                <!-- Login Social (Google e Apple) para Entrar e Criar conta -->
+                <!-- Login Social (Google) para Entrar e Criar conta -->
                 <div class="auth-oauth-group">
                     <button type="button" class="auth-oauth-btn auth-oauth-google" id="btnOAuthGoogle">
                         <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
@@ -39,12 +39,6 @@
                             <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
                         </svg>
                         <span>Continuar com Google</span>
-                    </button>
-                    <button type="button" class="auth-oauth-btn auth-oauth-apple" id="btnOAuthApple">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                            <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01ZM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25Z"/>
-                        </svg>
-                        <span>Continuar com Apple</span>
                     </button>
                 </div>
 
@@ -372,7 +366,7 @@
             }
         });
 
-        // Login Social (Google e Apple)
+        // Login Social (Google)
         async function handleOAuthClick(provider, btnEl) {
             clearAlert();
             const isSignUpActive = formSignUp && !formSignUp.classList.contains("hidden");
@@ -397,8 +391,8 @@
                 console.warn("Falha OAuth:", err && err.message);
                 const raw = String((err && err.message) || "").toLowerCase();
                 const msg = (raw.includes("provider") || raw.includes("unsupported") || raw.includes("not enabled"))
-                    ? `Login com ${provider === "google" ? "Google" : "Apple"} ainda não está ativado no painel do Supabase. Use e-mail e senha.`
-                    : "Não foi possível conectar com o provedor selecionado. Tente novamente.";
+                    ? "Login com Google ainda não está ativado no painel do Supabase. Use e-mail e senha."
+                    : "Não foi possível conectar com o Google. Tente novamente.";
                 showAlert(msg);
                 if (btnEl) {
                     btnEl.disabled = false;
@@ -408,9 +402,7 @@
         }
 
         const btnOAuthGoogle = document.getElementById("btnOAuthGoogle");
-        const btnOAuthApple = document.getElementById("btnOAuthApple");
         if (btnOAuthGoogle) btnOAuthGoogle.addEventListener("click", () => handleOAuthClick("google", btnOAuthGoogle));
-        if (btnOAuthApple) btnOAuthApple.addEventListener("click", () => handleOAuthClick("apple", btnOAuthApple));
 
         // Esqueci a senha (com cooldown de 60s contra disparo repetido)
         const forgotBtn = document.getElementById("authForgotPwdBtn");
