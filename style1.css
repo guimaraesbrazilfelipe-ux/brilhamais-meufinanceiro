@@ -472,7 +472,7 @@ a {
     html.sidebar-collapsed .sidebar,
     body.sidebar-collapsed .sidebar {
         width: 72px !important;
-        overflow: hidden !important;
+        overflow: visible !important;
     }
 
     html.sidebar-collapsed .main-content,
@@ -482,7 +482,6 @@ a {
 
     html.sidebar-collapsed .sidebar-header,
     body.sidebar-collapsed .sidebar-header {
-        margin-bottom: 10px;
         flex-shrink: 0;
     }
 
@@ -513,20 +512,14 @@ a {
     html.sidebar-collapsed .sidebar > .menu-label,
     body.sidebar-collapsed .sidebar > .menu-label {
         opacity: 0;
-        max-height: 0;
-        margin: 0;
-        padding: 0;
-        overflow: hidden;
+        visibility: hidden;
         pointer-events: none;
     }
 
     html.sidebar-collapsed .desktop-navigation,
     body.sidebar-collapsed .desktop-navigation {
-        gap: clamp(2px, 0.5vh, 4px);
         flex: 1 1 auto;
-        overflow-y: auto;
-        overflow-x: hidden;
-        scrollbar-width: none;
+        overflow: visible !important;
         min-height: 0;
     }
 
@@ -538,10 +531,11 @@ a {
         gap: 0;
         position: relative;
         align-self: flex-start;
+        overflow: visible !important;
     }
 
     html.sidebar-collapsed .desktop-navigation .nav-link:hover {
-        transform: scale(1.08);
+        transform: none;
         background: #003838;
     }
 
@@ -584,6 +578,7 @@ a {
         color: #E8FFFB;
         box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
         position: relative;
+        overflow: visible !important;
     }
 
     html.sidebar-collapsed .bottom-toggle-btn:hover,
@@ -618,20 +613,20 @@ a {
     html.sidebar-collapsed .bottom-toggle-btn:hover::after {
         content: "Expandir menu lateral (Ctrl+B)";
         position: absolute;
-        left: calc(100% + 12px);
+        left: calc(100% + 14px);
         top: 50%;
         transform: translateY(-50%);
-        background: #131316;
-        color: #ffffff;
+        background: #002626;
+        color: #E8FFFB;
         font-size: 12px;
         font-weight: 600;
         white-space: nowrap;
         padding: 6px 12px;
         border-radius: 8px;
-        border: 1px solid rgba(0, 179, 166, 0.4);
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(52, 220, 199, 0.55);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
         pointer-events: none;
-        z-index: 1000;
+        z-index: 2000;
         animation: tooltipFadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
@@ -639,33 +634,33 @@ a {
     html.sidebar-collapsed .desktop-navigation .nav-link:hover::after {
         content: attr(data-tooltip);
         position: absolute;
-        left: calc(100% + 12px);
+        left: calc(100% + 14px);
         top: 50%;
         transform: translateY(-50%);
-        background: #131316;
-        color: #ffffff;
+        background: #002626;
+        color: #E8FFFB;
         font-size: 12px;
         font-weight: 600;
         white-space: nowrap;
         padding: 6px 12px;
         border-radius: 8px;
-        border: 1px solid rgba(0, 179, 166, 0.4);
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(52, 220, 199, 0.55);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
         pointer-events: none;
-        z-index: 1000;
+        z-index: 2000;
         animation: tooltipFadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     html.sidebar-collapsed .desktop-navigation .nav-link:hover::before {
         content: "";
         position: absolute;
-        left: calc(100% + 6px);
+        left: calc(100% + 8px);
         top: 50%;
         transform: translateY(-50%);
         border-width: 5px 6px 5px 0;
         border-style: solid;
-        border-color: transparent #131316 transparent transparent;
-        z-index: 1001;
+        border-color: transparent #002626 transparent transparent;
+        z-index: 2001;
         pointer-events: none;
     }
 
