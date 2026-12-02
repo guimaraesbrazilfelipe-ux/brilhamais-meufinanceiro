@@ -9,7 +9,7 @@
  * ==============================================================================
  */
 
-const CACHE_NAME = "brilhacash-v37";
+const CACHE_NAME = "brilhacash-v38";
 
 const PRECACHE_ASSETS = [
     "./",
@@ -125,22 +125,20 @@ self.addEventListener("fetch", (event) => {
         return;
     }
 
-    // Regra 4: Assets Estáticos locais (CSS, JS, Imagens, Fontes) -> Stale-While-Revalidate
+    // Regra 4: Assets Estáticos locais (CSS, JS, Imagens, Fontes) -> Network-First (sempre busca atualização online, fallback para cache offline)
     event.respondWith(
-        caches.match(request, { ignoreSearch: true }).then((cachedResponse) => {
-            const fetchPromise = fetch(request).then((networkResponse) => {
+        fetch(request)
+            .then((networkResponse) => {
                 if (networkResponse && networkResponse.status === 200) {
                     const copy = networkResponse.clone();
                     caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
                 }
                 return networkResponse;
-            }).catch(() => {
+            })
+            .catch(async () => {
+                const cachedResponse = await caches.match(request, { ignoreSearch: true });
                 return cachedResponse || Response.error();
-            });
-
-            // Retorna imediatamente do cache se existir, ou aguarda o fetch de rede
-            return cachedResponse || fetchPromise;
-        })
+            })
     );
 });
 
