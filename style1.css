@@ -13569,11 +13569,11 @@ html.sidebar-collapsed .privacy-notice-banner {
    tipografia, superfícies e acabamento dos componentes.
    ============================================================ */
 body {
-    background-color: #002324;
+    background-color: #001213;
     background-image:
-        radial-gradient(ellipse 80% 45% at 55% -10%, rgba(52, 220, 199, 0.22), transparent 68%),
-        radial-gradient(ellipse 50% 35% at 95% 15%, rgba(0, 179, 166, 0.16), transparent 68%),
-        linear-gradient(160deg, #001d1e 0%, #003737 48%, #004D4D 100%);
+        radial-gradient(ellipse 80% 45% at 55% -10%, rgba(52, 220, 199, 0.14), transparent 68%),
+        radial-gradient(ellipse 50% 35% at 95% 15%, rgba(0, 179, 166, 0.1), transparent 68%),
+        linear-gradient(160deg, #000e0f 0%, #001a1b 50%, #002828 100%);
     background-attachment: fixed;
     color: #E8FFFB;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
@@ -14249,6 +14249,23 @@ textarea:focus {
 .category-option.selected {
     background: linear-gradient(135deg, rgba(0, 179, 166, 0.36), rgba(0, 126, 122, 0.42)) !important;
     border: 1.5px solid #34DCC7 !important;
+}
+
+/* Gavetas de filtro compactas (sem descrições extras e sem cortar/sobrepor) */
+.filter-select-options {
+    top: calc(100% + 8px) !important;
+    bottom: auto !important;
+    right: 0 !important;
+    left: auto !important;
+    min-width: 220px !important;
+    width: max-content !important;
+    z-index: 1200 !important;
+    background: #002626 !important;
+}
+
+.filter-select-options .split-option-desc,
+.split-drawer .split-option-desc {
+    display: none !important;
 }
 
 
