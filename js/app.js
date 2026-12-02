@@ -862,10 +862,13 @@ async function importBackup(file) {
             throw new Error("O arquivo não possui um formato válido.");
         }
 
-        const confirmed = confirm(
-            "Importar este backup substituirá os dados atuais. " +
-            "Exporte um backup atual antes de continuar. Deseja prosseguir?"
-        );
+        const confirmed = await showConfirmDialog({
+            title: "Importar backup?",
+            message: "Importar este backup substituirá os dados atuais. Exporte um backup atual antes de continuar.",
+            confirmLabel: "Importar backup",
+            cancelLabel: "Cancelar",
+            danger: true
+        });
 
         if (!confirmed) return;
 
@@ -3439,6 +3442,10 @@ function setupAutomationModals() {
 
     const processFile = (file) => {
         if (!file) return;
+        if (file.size > 5 * 1024 * 1024) {
+            if (typeof showToast === "function") showToast("O arquivo excede o limite máximo de 5 MB.");
+            return;
+        }
         const reader = new FileReader();
         reader.onload = (e) => {
             const content = e.target.result;
@@ -4377,19 +4384,36 @@ function setupWelcomeTutorial() {
         window.scrollTo(0, 0);
     }
 
+    function sanitizeSameOriginReturnUrl(rawUrl) {
+        if (!rawUrl || typeof rawUrl !== "string") return null;
+        const trimmed = rawUrl.trim();
+        if (!trimmed || trimmed.startsWith("//") || /^javascript:/i.test(trimmed) || /^data:/i.test(trimmed)) {
+            return null;
+        }
+        try {
+            const parsed = new URL(trimmed, window.location.href);
+            if (parsed.origin !== window.location.origin) return null;
+            if (!["http:", "https:", "file:"].includes(parsed.protocol)) return null;
+            return parsed.href;
+        } catch (e) {
+            return null;
+        }
+    }
+    window.sanitizeSameOriginReturnUrl = sanitizeSameOriginReturnUrl;
+
     function closeAndEnterApp() {
         localStorage.setItem("meuFinanceiro.tutorialCompleted", "true");
 
         const rawReturn = urlParams.get("returnUrl") || sessionStorage.getItem("meuFinanceiro.tutorialReturnUrl");
         sessionStorage.removeItem("meuFinanceiro.tutorialReturnUrl");
 
-        const isAnotherPage = rawReturn &&
-            rawReturn !== "index.html" &&
-            !rawReturn.endsWith("/index.html") &&
-            rawReturn !== "/";
+        const safeReturn = sanitizeSameOriginReturnUrl(rawReturn);
+        const isAnotherPage = safeReturn &&
+            !safeReturn.endsWith("/index.html") &&
+            safeReturn !== window.location.origin + "/";
 
         if (isAnotherPage) {
-            window.location.href = rawReturn;
+            window.location.href = safeReturn;
             return;
         }
 

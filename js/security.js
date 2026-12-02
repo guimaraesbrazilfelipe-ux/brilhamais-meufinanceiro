@@ -3,20 +3,45 @@
     /* ============================================================
        SEGURANÇA & PIN COM HASH SHA-256 E BLOQUEIO DE TENTATIVAS
        ============================================================ */
-    async function hashPinWithSalt(pin, salt) {
+    async function hashPinLegacy(pin, salt) {
         const enc = new TextEncoder();
         const data = enc.encode(`${salt}:${pin}`);
         if (window.crypto && window.crypto.subtle) {
             const buf = await window.crypto.subtle.digest("SHA-256", data);
             return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
         }
-        // Fallback determinístico caso crypto.subtle não esteja disponível (ex.: file://)
         let h = 2166136261;
         for (let i = 0; i < data.length; i++) {
             h ^= data[i];
             h = Math.imul(h, 16777619);
         }
         return "fnv_" + (h >>> 0).toString(16);
+    }
+
+    async function hashPinWithSalt(pin, salt) {
+        const enc = new TextEncoder();
+        if (window.crypto && window.crypto.subtle && typeof window.crypto.subtle.importKey === "function") {
+            const baseKey = await window.crypto.subtle.importKey(
+                "raw",
+                enc.encode(String(pin)),
+                "PBKDF2",
+                false,
+                ["deriveBits"]
+            );
+            const bits = await window.crypto.subtle.deriveBits(
+                {
+                    name: "PBKDF2",
+                    salt: enc.encode(String(salt)),
+                    iterations: 100000,
+                    hash: "SHA-256"
+                },
+                baseKey,
+                256
+            );
+            const hex = Array.from(new Uint8Array(bits)).map(b => b.toString(16).padStart(2, "0")).join("");
+            return "pbkdf2_" + hex;
+        }
+        return hashPinLegacy(pin, salt);
     }
 
     function generatePinSalt() {
@@ -57,8 +82,16 @@
             const savedHash = localStorage.getItem("meuFinanceiro_app_lock_pin_hash");
             const savedSalt = localStorage.getItem("meuFinanceiro_app_lock_pin_salt");
             if (savedHash && savedSalt) {
-                const candidate = await hashPinWithSalt(clean, savedSalt);
-                return candidate === savedHash;
+                if (savedHash.startsWith("pbkdf2_")) {
+                    const candidate = await hashPinWithSalt(clean, savedSalt);
+                    return candidate === savedHash;
+                }
+                const legacyCandidate = await hashPinLegacy(clean, savedSalt);
+                if (legacyCandidate === savedHash) {
+                    await this.setLockEnabled(true, clean);
+                    return true;
+                }
+                return false;
             }
             // Migração única de PIN legado em texto puro, se existir
             const legacyPin = localStorage.getItem("meuFinanceiro_app_lock_pin");

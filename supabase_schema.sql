@@ -261,3 +261,26 @@ $$;
 
 REVOKE ALL ON FUNCTION public.delete_own_account() FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.delete_own_account() TO authenticated;
+
+-- ------------------------------------------------------------------------------
+-- 10. PROTEÇÃO CONTRA ABUSO DE TAMANHO (CHECK CONSTRAINTS ANTI-DOS)
+-- ------------------------------------------------------------------------------
+DO $$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'chk_tx_lengths') THEN
+        ALTER TABLE public.transactions ADD CONSTRAINT chk_tx_lengths
+            CHECK (char_length(description) <= 120 AND char_length(category) <= 60 AND char_length(wallet) <= 30 AND (notes IS NULL OR char_length(notes) <= 500));
+    END IF;
+    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'chk_bills_lengths') THEN
+        ALTER TABLE public.recurring_bills ADD CONSTRAINT chk_bills_lengths
+            CHECK (char_length(name) <= 120 AND char_length(category) <= 60 AND char_length(frequency) <= 30);
+    END IF;
+    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'chk_goals_lengths') THEN
+        ALTER TABLE public.custom_goals ADD CONSTRAINT chk_goals_lengths
+            CHECK (char_length(title) <= 120 AND (purpose IS NULL OR char_length(purpose) <= 80) AND (icon IS NULL OR char_length(icon) <= 16));
+    END IF;
+    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'chk_logs_lengths') THEN
+        ALTER TABLE public.activity_logs ADD CONSTRAINT chk_logs_lengths
+            CHECK (char_length(action) <= 80 AND char_length(category) <= 40 AND (description IS NULL OR char_length(description) <= 400) AND octet_length(details::text) <= 8192);
+    END IF;
+END $$;

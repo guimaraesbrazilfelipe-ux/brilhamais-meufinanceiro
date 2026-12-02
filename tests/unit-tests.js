@@ -94,6 +94,15 @@
         assertTrue(!!document.getElementById("walletBalancesSection"), "walletBalancesSection ausente em index.html");
     });
 
+    test("sanitizeSameOriginReturnUrl bloqueia Open Redirect e javascript:", () => {
+        assertTrue(typeof window.sanitizeSameOriginReturnUrl === "function", "sanitizeSameOriginReturnUrl ausente");
+        assertEqual(window.sanitizeSameOriginReturnUrl("https://evil.com/phishing"), null);
+        assertEqual(window.sanitizeSameOriginReturnUrl("//evil.com/phishing"), null);
+        assertEqual(window.sanitizeSameOriginReturnUrl("javascript:alert(1)"), null);
+        assertEqual(window.sanitizeSameOriginReturnUrl("data:text/html,<script>1</script>"), null);
+        assertTrue(!!window.sanitizeSameOriginReturnUrl("lancamentos.html"), "Deveria permitir caminho relativo local");
+    });
+
     const failed = results.filter(r => !r.pass);
     return JSON.stringify({
         total: results.length,

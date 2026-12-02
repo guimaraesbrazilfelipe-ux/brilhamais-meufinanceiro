@@ -1474,7 +1474,7 @@ function renderHistoricalReports() {
         const entries = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
 
         if (!entries.length) {
-            breakdownContainer.innerHTML = `<p style="font-size: 13px; color: var(--muted); margin: 0;">Nenhuma despesa registrada para ${periodLabel}.</p>`;
+            breakdownContainer.innerHTML = `<p style="font-size: 13px; color: var(--muted); margin: 0;">Nenhuma despesa registrada para ${escapeHTML(periodLabel)}.</p>`;
         } else {
             breakdownContainer.innerHTML = entries.map(([cat, amt], idx) => {
                 const icon = CATEGORY_ICONS[cat] || "📦";
@@ -1513,7 +1513,7 @@ function renderHistoricalReports() {
         const entries = Object.entries(incomeTotals).sort((a, b) => b[1] - a[1]);
 
         if (!entries.length) {
-            incomeBreakdownContainer.innerHTML = `<p style="font-size: 13px; color: var(--muted); margin: 0;">Nenhuma receita registrada para ${periodLabel}.</p>`;
+            incomeBreakdownContainer.innerHTML = `<p style="font-size: 13px; color: var(--muted); margin: 0;">Nenhuma receita registrada para ${escapeHTML(periodLabel)}.</p>`;
         } else {
             incomeBreakdownContainer.innerHTML = entries.map(([cat, amt], idx) => {
                 const icon = CATEGORY_ICONS[cat] || "💰";
