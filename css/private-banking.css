@@ -648,12 +648,68 @@ select option {
 /* ==============================================================================
    OTIMIZAÇÃO DE PERFORMANCE & RESPONSIVIDADE (MOBILE / LAPTOP / DESKTOP)
    ============================================================================== */
+.transaction-item {
+    contain: style;
+}
+
 .panel,
-.transaction-item,
-.custom-goal-card,
-.wallet-mini-card,
-.cat-budget-item {
-    contain: layout style;
+.planning-card,
+.custom-goal-form,
+.recurring-form {
+    overflow: visible !important;
+}
+
+.custom-datepicker:focus-within,
+.split-picker:focus-within,
+.category-picker:focus-within,
+.filter-select:focus-within,
+.custom-timepicker:focus-within {
+    position: relative;
+    z-index: 3000 !important;
+}
+
+.datepicker-dropdown,
+.split-drawer,
+.category-drawer,
+.filter-select-options,
+.timepicker-dropdown {
+    z-index: 9999 !important;
+}
+
+.dp-btn-view,
+.dp-nav-btn,
+.dp-close-btn,
+.dp-shortcut-btn,
+.split-option,
+.filter-select-option,
+.category-option {
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    color: var(--pb-text) !important;
+}
+
+.dp-btn-view:hover,
+.dp-nav-btn:hover,
+.dp-close-btn:hover,
+.dp-shortcut-btn:hover,
+.split-option:hover,
+.filter-select-option:hover,
+.category-option:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-color: rgba(212, 175, 106, 0.35) !important;
+}
+
+.dp-day.selected,
+.dp-day.is-selected,
+.dp-month-btn.selected {
+    background: var(--pb-gold-grad) !important;
+    color: #1A1204 !important;
+    font-weight: 700 !important;
+}
+
+.dp-day.today {
+    border: 1px solid var(--pb-gold) !important;
+    color: var(--pb-gold-light) !important;
 }
 
 @media (min-width: 769px) and (max-width: 1200px) {

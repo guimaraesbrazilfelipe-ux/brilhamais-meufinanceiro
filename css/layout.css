@@ -121,7 +121,7 @@
     html.sidebar-collapsed .bottom-toggle-btn:hover,
     body.sidebar-collapsed .bottom-toggle-btn:hover {
         background: rgba(255, 255, 255, 0.3);
-        border-color: rgba(52, 220, 199, 0.7);
+        border-color: rgba(212, 175, 106, 0.7);
         color: #ffffff;
         transform: none;
     }
@@ -160,7 +160,7 @@
         white-space: nowrap;
         padding: 6px 12px;
         border-radius: 8px;
-        border: 1px solid rgba(52, 220, 199, 0.55);
+        border: 1px solid rgba(212, 175, 106, 0.55);
         box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
         pointer-events: none;
         z-index: 2000;
@@ -181,7 +181,7 @@
         white-space: nowrap;
         padding: 6px 12px;
         border-radius: 8px;
-        border: 1px solid rgba(52, 220, 199, 0.55);
+        border: 1px solid rgba(212, 175, 106, 0.55);
         box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
         pointer-events: none;
         z-index: 2000;
@@ -312,14 +312,14 @@ h1 {
     white-space: nowrap;
     background: var(--purple);
     color: #fff;
-    box-shadow: 0 4px 14px rgba(52, 220, 199, .28);
+    box-shadow: 0 4px 14px rgba(212, 175, 106, .28);
     transition: all .2s ease;
 }
 
 .btn-new-transaction:hover {
     transform: translateY(-2px);
     filter: brightness(1.1);
-    box-shadow: 0 6px 20px rgba(52, 220, 199, .42);
+    box-shadow: 0 6px 20px rgba(212, 175, 106, .42);
 }
 
 .btn-new-transaction:active {
@@ -473,7 +473,7 @@ h1 {
 .summary-card:has(#historyPeriodBalance):hover,
 .summary-card:has(#savingsRate):hover,
 .summary-card:has(#historySavingsRate):hover {
-    border-color: rgba(52, 220, 199, 0.55);
+    border-color: rgba(212, 175, 106, 0.55);
     box-shadow: 0 8px 24px rgba(255, 255, 255, 0.25);
     transform: translateY(-3px);
 }
@@ -528,7 +528,7 @@ h1 {
 .summary-card.card-yellow:hover,
 .summary-card:has(.yellow):hover,
 .summary-card:has(.amber):hover {
-    border-color: rgba(52, 220, 199, 0.55);
+    border-color: rgba(212, 175, 106, 0.55);
     box-shadow: 0 8px 24px rgba(255, 255, 255, 0.25);
     transform: translateY(-3px);
 }
