@@ -14197,5 +14197,16 @@ textarea:focus {
     text-shadow: 0 0 18px rgba(250, 204, 21, 0.35);
 }
 
+/* 7. Botão Entrar -> borda roxa grossa vibrante */
+.auth-trigger-btn {
+    border: 2.5px solid rgba(168, 85, 247, 0.85) !important;
+    box-shadow: inset 0 1px 0 rgba(216, 180, 254, 0.18), 0 0 14px rgba(168, 85, 247, 0.28) !important;
+}
+
+.auth-trigger-btn:hover {
+    border-color: #c084fc !important;
+    box-shadow: inset 0 1px 0 rgba(216, 180, 254, 0.28), 0 0 18px rgba(168, 85, 247, 0.45) !important;
+}
+
 
 
