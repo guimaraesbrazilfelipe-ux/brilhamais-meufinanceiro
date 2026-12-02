@@ -78,6 +78,20 @@
         assertTrue(window.MFSecurity && typeof window.MFSecurity.isLockEnabled === "function", "MFSecurity ausente");
     });
 
+    test("addMonthsToISO avança meses sem estourar fim de mês", () => {
+        assertEqual(addMonthsToISO("2026-01-31", 1), "2026-02-28");
+        assertEqual(addMonthsToISO("2026-11-15", 2), "2027-01-15");
+    });
+
+    test("getWalletInfo e mobileBottomNav existem", () => {
+        assertEqual(getWalletInfo("cartao").icon, "💳");
+        assertEqual(getWalletInfo("inexistente").id, "conta");
+        const bNav = document.getElementById("mobileBottomNav");
+        assertTrue(!!bNav, "mobileBottomNav ausente");
+        assertEqual(bNav.querySelectorAll(".mobile-bottom-link").length, 5);
+        assertTrue(!!document.getElementById("walletBalancesSection"), "walletBalancesSection ausente em index.html");
+    });
+
     const failed = results.filter(r => !r.pass);
     return JSON.stringify({
         total: results.length,

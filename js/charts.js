@@ -90,7 +90,56 @@
 
     renderContextualInsight(summary, m);
     renderDashboardBudgetBreakdown(summary, m);
+    if (typeof renderWalletBalances === "function") renderWalletBalances(m);
     if (typeof renderOverviewExtraWidgets === "function") renderOverviewExtraWidgets();
+}
+
+function renderWalletBalances(monthStr) {
+    const container = $("#walletBalancesSection");
+    if (!container) return;
+
+    const m = monthStr || selectedMonth();
+    const txs = transactionsForMonth(m);
+    const wallets = (typeof WALLET_OPTIONS !== "undefined") ? WALLET_OPTIONS : [
+        { id: "conta", label: "Conta Corrente", icon: "🏦" },
+        { id: "cartao", label: "Cartão de Crédito", icon: "💳" },
+        { id: "dinheiro", label: "Dinheiro / Pix", icon: "💵" },
+        { id: "reserva", label: "Reserva / Invest.", icon: "💎" }
+    ];
+
+    const totals = {};
+    wallets.forEach(w => { totals[w.id] = { income: 0, expense: 0 }; });
+    txs.forEach(t => {
+        const wid = totals[t.wallet] ? t.wallet : "conta";
+        if (t.type === "receita") totals[wid].income += Number(t.amount || 0);
+        else totals[wid].expense += Number(t.amount || 0);
+    });
+
+    container.innerHTML = `
+        <div class="panel wallet-balances-panel">
+            <div class="panel-heading">
+                <div>
+                    <h2>🏦 Movimentação por Carteira (${monthLabel(m)})</h2>
+                    <p>Distribuição de entradas e saídas por conta, cartão, dinheiro ou reserva no mês.</p>
+                </div>
+            </div>
+            <div class="wallet-cards-grid">
+                ${wallets.map(w => {
+                    const st = totals[w.id];
+                    const net = st.income - st.expense;
+                    return `
+                        <div class="wallet-mini-card">
+                            <div class="wallet-mini-head">
+                                <span>${w.icon} ${escapeHTML(w.label)}</span>
+                            </div>
+                            <strong class="wallet-mini-net ${net < 0 ? "text-danger" : ""}">${money(net)}</strong>
+                            <span class="wallet-mini-sub">+${money(st.income)} • -${money(st.expense)}</span>
+                        </div>
+                    `;
+                }).join("")}
+            </div>
+        </div>
+    `;
 }
 
 function renderContextualInsight(summary, m, periodOptions = null) {

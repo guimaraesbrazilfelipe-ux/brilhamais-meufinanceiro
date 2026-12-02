@@ -11,6 +11,9 @@
     if ($("#customCategory")) $("#customCategory").value = "";
     if ($("#splitType")) $("#splitType").value = "individual";
     syncSplitPicker("individual");
+    if ($("#wallet")) $("#wallet").value = "conta";
+    if ($("#installments")) $("#installments").value = "1";
+    if ($("#installmentsField")) $("#installmentsField").classList.remove("hidden");
 
     const typeLabel = $("#typeLabel");
     if (typeLabel) typeLabel.textContent = "Despesa";
@@ -94,6 +97,9 @@ function editTransaction(id) {
     if ($("#notes")) $("#notes").value = transaction.notes || "";
     if ($("#splitType")) $("#splitType").value = transaction.splitType || "individual";
     syncSplitPicker(transaction.splitType || "individual");
+    if ($("#wallet")) $("#wallet").value = transaction.wallet || "conta";
+    if ($("#installments")) $("#installments").value = "1";
+    if ($("#installmentsField")) $("#installmentsField").classList.add("hidden");
 
     const formTitle = $("#formTitle");
     if (formTitle) formTitle.textContent = "Editar lançamento";
@@ -248,6 +254,8 @@ function handleTransactionSubmit(event) {
     const date = $("#transactionDate").value;
     const notes = $("#notes").value.trim();
     const splitType = $("#splitType") ? $("#splitType").value : "individual";
+    const wallet = $("#wallet") ? $("#wallet").value : "conta";
+    const installments = Math.max(1, Math.min(48, parseInt($("#installments")?.value || "1", 10) || 1));
 
     if (!["receita", "despesa"].includes(type)) {
         showToast("Selecione um tipo válido.");
@@ -308,8 +316,31 @@ function handleTransactionSubmit(event) {
             category,
             date,
             notes,
-            splitType: splitType || "individual"
+            splitType: splitType || "individual",
+            wallet: wallet || "conta",
+            updatedAt: new Date().toISOString()
         };
+    } else if (installments > 1) {
+        const groupId = createId();
+        const nowIso = new Date().toISOString();
+        for (let idx = 0; idx < installments; idx++) {
+            const instDate = typeof addMonthsToISO === "function" ? addMonthsToISO(date, idx) : date;
+            data.transactions.push({
+                id: createId(),
+                type,
+                description: `${description} (${idx + 1}/${installments})`,
+                amount,
+                category,
+                date: instDate,
+                notes,
+                splitType: splitType || "individual",
+                wallet: wallet || "conta",
+                installmentGroupId: groupId,
+                installmentIndex: idx + 1,
+                installmentTotal: installments,
+                updatedAt: nowIso
+            });
+        }
     } else {
         data.transactions.push({
             id: createId(),
@@ -319,7 +350,9 @@ function handleTransactionSubmit(event) {
             category,
             date,
             notes,
-            splitType: splitType || "individual"
+            splitType: splitType || "individual",
+            wallet: wallet || "conta",
+            updatedAt: new Date().toISOString()
         });
     }
 
@@ -348,12 +381,12 @@ function handleTransactionSubmit(event) {
         }
     }
 
-    if (!id && window.MFNotifications && typeof window.window.MFNotifications.onTransactionCreated === "function") {
-        window.window.MFNotifications.onTransactionCreated({ type, description, amount, category, date });
+    if (!id && window.MFNotifications && typeof window.MFNotifications.onTransactionCreated === "function") {
+        window.MFNotifications.onTransactionCreated({ type, description, amount, category, date });
     }
 
-    if (window.MFAchievements && typeof window.window.MFAchievements.check === "function") {
-        window.window.MFAchievements.check();
+    if (window.MFAchievements && typeof window.MFAchievements.check === "function") {
+        window.MFAchievements.check();
     }
 
     sessionStorage.setItem("meuFinanceiro.date", date);
@@ -2836,6 +2869,7 @@ function init() {
     setupIndexChartControls();
     setupDashboardCustomization();
     setupRepeatPlanning();
+    if (typeof setupCategoryBudgets === "function") setupCategoryBudgets();
     if (typeof setupCustomGoals === "function") setupCustomGoals();
     setupDemoBanner();
     setupWelcomeTutorial();

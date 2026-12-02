@@ -85,5 +85,21 @@
         }
       ]
     }
+  ],
+  "screenshots": [
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "BrilhaCash — Gestão Financeira Pessoal"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "BrilhaCash — Painel Financeiro"
+    }
   ]
 }

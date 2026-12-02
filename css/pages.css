@@ -7971,3 +7971,96 @@ textarea:focus {
 
 
 
+
+/* ==============================================================================
+   CARTEIRAS / CONTAS & ORÇAMENTO POR CATEGORIA
+   ============================================================================== */
+.wallet-balances-section {
+    margin-bottom: 22px;
+}
+
+.wallet-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.wallet-mini-card {
+    background: rgba(5, 22, 24, 0.55);
+    border: 1px solid rgba(0, 179, 166, 0.22);
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.wallet-mini-head {
+    font-size: 13px;
+    color: rgba(232, 255, 251, 0.85);
+    font-weight: 600;
+}
+
+.wallet-mini-net {
+    font-size: 1.15rem;
+    color: #ffffff;
+}
+
+.wallet-mini-sub {
+    font-size: 12px;
+    color: rgba(232, 255, 251, 0.65);
+}
+
+.category-budgets-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.cat-budget-item {
+    background: rgba(5, 22, 24, 0.48);
+    border: 1px solid rgba(0, 179, 166, 0.18);
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cat-budget-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.cat-budget-name {
+    font-weight: 600;
+    color: #f8fafc;
+}
+
+.cat-budget-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cat-budget-values {
+    font-size: 13px;
+    color: rgba(232, 255, 251, 0.8);
+}
+
+.cat-budget-fill.ok {
+    background: var(--green, #45d6a0);
+}
+
+.cat-budget-fill.warn {
+    background: var(--amber, #f7bd62);
+}
+
+.cat-budget-fill.danger {
+    background: var(--red, #ff7485);
+}

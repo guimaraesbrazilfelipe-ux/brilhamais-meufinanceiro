@@ -173,6 +173,28 @@ const CATEGORY_OPTIONS = [
     ...INCOME_CATEGORIES.map((c) => c.name)
 ];
 
+const WALLET_OPTIONS = [
+    { id: "conta", label: "Conta Corrente", icon: "🏦" },
+    { id: "cartao", label: "Cartão de Crédito", icon: "💳" },
+    { id: "dinheiro", label: "Dinheiro / Pix", icon: "💵" },
+    { id: "reserva", label: "Reserva / Invest.", icon: "💎" }
+];
+
+function getWalletInfo(walletId) {
+    return WALLET_OPTIONS.find(w => w.id === walletId) || WALLET_OPTIONS[0];
+}
+
+function addMonthsToISO(isoDate, monthsToAdd) {
+    if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return isoDate;
+    const [y, m, d] = isoDate.split("-").map(Number);
+    const targetMonthIndex = (m - 1) + monthsToAdd;
+    const targetYear = y + Math.floor(targetMonthIndex / 12);
+    const targetMonth = ((targetMonthIndex % 12) + 12) % 12;
+    const lastDay = new Date(targetYear, targetMonth + 1, 0).getDate();
+    const clampedDay = Math.min(d, lastDay);
+    return `${targetYear}-${String(targetMonth + 1).padStart(2, "0")}-${String(clampedDay).padStart(2, "0")}`;
+}
+
 function todayISO() {
     const now = new Date();
     const local = new Date(

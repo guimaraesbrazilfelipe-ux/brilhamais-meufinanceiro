@@ -63,6 +63,7 @@ function defaultData() {
             thirteenthAmount: 0
         },
         budgets: {},
+        categoryBudgets: {},
         goals: {},
         customGoals: [],
         recurringBills: [],
@@ -112,6 +113,7 @@ function loadData() {
                 thirteenthAmount: Number(data.salaryConfig?.thirteenthAmount || 0)
             },
             budgets: data.budgets || {},
+            categoryBudgets: (data.categoryBudgets && typeof data.categoryBudgets === "object") ? data.categoryBudgets : {},
             goals: data.goals || {},
             customGoals: Array.isArray(data.customGoals) ? data.customGoals.map(g => ({
                 ...g,

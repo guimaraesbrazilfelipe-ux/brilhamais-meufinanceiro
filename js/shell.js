@@ -109,4 +109,24 @@
             <p class="sidebar-footer">SEU DINHEIRO, SUAS REGRAS.</p>
         </div>
     `;
+
+    // Barra de navegação inferior fixa exclusiva para mobile (<= 768px)
+    if (!document.getElementById("mobileBottomNav")) {
+        const bottomItems = [
+            { href: "index.html", label: "Início", icon: NAV_ITEMS[0].icon },
+            { href: "lancamentos.html", label: "Lançar", icon: NAV_ITEMS[1].icon },
+            { href: "contas-fixas.html", label: "Contas", icon: NAV_ITEMS[2].icon },
+            { href: "agenda.html", label: "Agenda", icon: NAV_ITEMS[3].icon },
+            { href: "planejamento.html", label: "Planos", icon: NAV_ITEMS[6].icon }
+        ];
+        const bNav = document.createElement("nav");
+        bNav.id = "mobileBottomNav";
+        bNav.className = "mobile-bottom-nav";
+        bNav.setAttribute("aria-label", "Navegação rápida mobile");
+        bNav.innerHTML = bottomItems.map((it) => {
+            const activeCls = normalized === it.href ? " active" : "";
+            return `<a href="${it.href}" class="mobile-bottom-link${activeCls}"><span class="mobile-bottom-icon" aria-hidden="true">${it.icon}</span><span class="mobile-bottom-label">${it.label}</span></a>`;
+        }).join("");
+        document.body.appendChild(bNav);
+    }
 })();

@@ -599,6 +599,10 @@ async function pullCloudDataToLocal() {
                     category: t.category,
                     date: t.date,
                     splitType: t.split_type || "individual",
+                    wallet: t.wallet || "conta",
+                    installmentGroupId: t.installment_group_id || null,
+                    installmentIndex: t.installment_index || null,
+                    installmentTotal: t.installment_total || null,
                     notes: t.notes || "",
                     updatedAt: t.updated_at || t.created_at || ""
                 }));
@@ -646,11 +650,15 @@ async function pullCloudDataToLocal() {
             if (Array.isArray(plans)) {
                 window.data.salaries = {};
                 window.data.budgets = {};
+                window.data.categoryBudgets = {};
                 window.data.goals = {};
                 plans.forEach(p => {
                     if (p.salary_override) window.data.salaries[p.month_year] = Number(p.salary_override);
                     if (p.budget_limit) window.data.budgets[p.month_year] = Number(p.budget_limit);
                     if (p.savings_goal) window.data.goals[p.month_year] = Number(p.savings_goal);
+                    if (p.category_budgets && typeof p.category_budgets === "object" && Object.keys(p.category_budgets).length > 0) {
+                        window.data.categoryBudgets[p.month_year] = p.category_budgets;
+                    }
                 });
             }
 
@@ -791,6 +799,10 @@ async function pushAllLocalDataToCloud(userId, localData) {
                     category: t.category,
                     date: t.date,
                     split_type: t.splitType || "individual",
+                    wallet: t.wallet || "conta",
+                    installment_group_id: t.installmentGroupId || null,
+                    installment_index: t.installmentIndex || null,
+                    installment_total: t.installmentTotal || null,
                     notes: t.notes || null
                 }));
             if (txRows.length > 0) {
@@ -858,11 +870,12 @@ async function pushAllLocalDataToCloud(userId, localData) {
             await supabaseClient.from("recurring_bills").delete().eq("user_id", userId);
         }
 
-        // 5. monthly_plans (salaries, budgets, goals)
+        // 5. monthly_plans (salaries, budgets, categoryBudgets, goals)
         const salaries = (localData.salaries && typeof localData.salaries === "object") ? localData.salaries : {};
         const budgets = (localData.budgets && typeof localData.budgets === "object") ? localData.budgets : {};
+        const catBudgets = (localData.categoryBudgets && typeof localData.categoryBudgets === "object") ? localData.categoryBudgets : {};
         const goals = (localData.goals && typeof localData.goals === "object") ? localData.goals : {};
-        const planMonths = new Set([...Object.keys(salaries), ...Object.keys(budgets), ...Object.keys(goals)]);
+        const planMonths = new Set([...Object.keys(salaries), ...Object.keys(budgets), ...Object.keys(catBudgets), ...Object.keys(goals)]);
         const planRows = [];
         planMonths.forEach(monthYear => {
             if (!/^\d{4}-\d{2}$/.test(monthYear)) return;
@@ -871,6 +884,7 @@ async function pushAllLocalDataToCloud(userId, localData) {
                 month_year: monthYear,
                 salary_override: salaries[monthYear] !== undefined ? Number(salaries[monthYear]) : null,
                 budget_limit: budgets[monthYear] !== undefined ? Number(budgets[monthYear]) : null,
+                category_budgets: catBudgets[monthYear] && typeof catBudgets[monthYear] === "object" ? catBudgets[monthYear] : {},
                 savings_goal: goals[monthYear] !== undefined ? Number(goals[monthYear]) : null,
                 updated_at: new Date().toISOString()
             });

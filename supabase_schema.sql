@@ -50,12 +50,20 @@ CREATE TABLE IF NOT EXISTS public.transactions (
     category TEXT NOT NULL,
     date DATE NOT NULL,
     split_type TEXT NOT NULL DEFAULT 'individual' CHECK (split_type IN ('individual', 'shared_50', 'partner')),
+    wallet TEXT NOT NULL DEFAULT 'conta',
+    installment_group_id TEXT,
+    installment_index SMALLINT,
+    installment_total SMALLINT,
     notes TEXT,
     created_at TIMESTAMPTZ DEFAULT NOW(),
     updated_at TIMESTAMPTZ DEFAULT NOW()
 );
 
 ALTER TABLE public.transactions ADD COLUMN IF NOT EXISTS split_type TEXT NOT NULL DEFAULT 'individual';
+ALTER TABLE public.transactions ADD COLUMN IF NOT EXISTS wallet TEXT NOT NULL DEFAULT 'conta';
+ALTER TABLE public.transactions ADD COLUMN IF NOT EXISTS installment_group_id TEXT;
+ALTER TABLE public.transactions ADD COLUMN IF NOT EXISTS installment_index SMALLINT;
+ALTER TABLE public.transactions ADD COLUMN IF NOT EXISTS installment_total SMALLINT;
 DO $$
 BEGIN
     IF NOT EXISTS (
@@ -118,10 +126,13 @@ CREATE TABLE IF NOT EXISTS public.monthly_plans (
     salary_override NUMERIC(12,2) CHECK (salary_override IS NULL OR salary_override >= 0),
     budget_limit NUMERIC(12,2) CHECK (budget_limit IS NULL OR budget_limit >= 0),
     savings_goal NUMERIC(12,2) CHECK (savings_goal IS NULL OR savings_goal >= 0),
+    category_budgets JSONB DEFAULT '{}'::jsonb,
     created_at TIMESTAMPTZ DEFAULT NOW(),
     updated_at TIMESTAMPTZ DEFAULT NOW(),
     CONSTRAINT uq_user_month_plan UNIQUE (user_id, month_year)
 );
+
+ALTER TABLE public.monthly_plans ADD COLUMN IF NOT EXISTS category_budgets JSONB DEFAULT '{}'::jsonb;
 
 CREATE INDEX IF NOT EXISTS idx_monthly_plans_user_month ON public.monthly_plans(user_id, month_year);
 

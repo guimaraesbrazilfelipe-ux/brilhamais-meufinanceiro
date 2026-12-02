@@ -180,6 +180,101 @@ function renderPlanning() {
     if ($("#repeatBudgetVal")) $("#repeatBudgetVal").textContent = money(budget);
     if ($("#repeatGoalVal")) $("#repeatGoalVal").textContent = money(Number(data.goals[month] || 0));
     if ($("#repeatYearBtnLabel")) $("#repeatYearBtnLabel").textContent = curYear;
+
+    if (typeof renderCategoryBudgets === "function") {
+        renderCategoryBudgets(month);
+    }
+}
+
+function renderCategoryBudgets(monthStr) {
+    const listEl = $("#categoryBudgetsList");
+    const countPill = $("#categoryBudgetsCountPill");
+    if (!listEl) return;
+
+    const m = monthStr || selectedMonth();
+    const catMap = (data.categoryBudgets && data.categoryBudgets[m]) ? data.categoryBudgets[m] : {};
+    const entries = Object.entries(catMap).filter(([, limit]) => Number(limit) > 0);
+
+    if (countPill) {
+        countPill.textContent = entries.length === 1 ? "1 categoria" : `${entries.length} categorias`;
+    }
+
+    if (entries.length === 0) {
+        listEl.innerHTML = `<p class="empty-state">Nenhum teto por categoria definido para ${monthLabel(m)}.</p>`;
+        return;
+    }
+
+    const monthTxs = transactionsForMonth(m).filter(t => t.type === "despesa");
+    const spentByCat = {};
+    monthTxs.forEach(t => {
+        spentByCat[t.category] = (spentByCat[t.category] || 0) + Number(t.amount || 0);
+    });
+
+    listEl.innerHTML = entries.map(([cat, rawLimit]) => {
+        const limit = Number(rawLimit);
+        const spent = Number(spentByCat[cat] || 0);
+        const pct = limit > 0 ? (spent / limit) * 100 : 0;
+        const barPct = Math.min(100, pct);
+        const isOver = spent > limit;
+        const isWarn = !isOver && pct >= 80;
+        const fillClass = isOver ? "danger" : (isWarn ? "warn" : "ok");
+        const icon = (typeof CATEGORY_ICONS !== "undefined" && CATEGORY_ICONS[cat]) ? CATEGORY_ICONS[cat] : "📦";
+
+        return `
+            <div class="cat-budget-item">
+                <div class="cat-budget-top">
+                    <span class="cat-budget-name">${icon} ${escapeHTML(cat)}</span>
+                    <div class="cat-budget-meta">
+                        <span class="cat-budget-values">${money(spent)} / ${money(limit)} (${formatPercent(pct)})</span>
+                        <button type="button" class="button button-secondary button-sm cat-budget-del-btn" data-cat="${escapeHTML(cat)}" aria-label="Remover limite de ${escapeHTML(cat)}">✕</button>
+                    </div>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill cat-budget-fill ${fillClass}" style="width: ${barPct}%;"></div>
+                </div>
+            </div>
+        `;
+    }).join("");
+}
+
+function setupCategoryBudgets() {
+    const form = $("#categoryBudgetForm");
+    const listEl = $("#categoryBudgetsList");
+
+    if (form) {
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const cat = $("#catBudgetSelect")?.value;
+            const amt = Number($("#catBudgetAmount")?.value || 0);
+            if (!cat || !Number.isFinite(amt) || amt <= 0) {
+                showToast("Informe uma categoria e um limite válido.");
+                return;
+            }
+            const m = selectedMonth();
+            if (!data.categoryBudgets || typeof data.categoryBudgets !== "object") data.categoryBudgets = {};
+            if (!data.categoryBudgets[m] || typeof data.categoryBudgets[m] !== "object") data.categoryBudgets[m] = {};
+            data.categoryBudgets[m][cat] = amt;
+            if (!saveData()) return;
+            if ($("#catBudgetAmount")) $("#catBudgetAmount").value = "";
+            renderCategoryBudgets(m);
+            showToast(`Teto de ${cat} salvo: ${money(amt)}!`);
+        });
+    }
+
+    if (listEl) {
+        listEl.addEventListener("click", (e) => {
+            const btn = e.target.closest(".cat-budget-del-btn");
+            if (!btn) return;
+            const cat = btn.dataset.cat;
+            const m = selectedMonth();
+            if (data.categoryBudgets && data.categoryBudgets[m] && cat in data.categoryBudgets[m]) {
+                delete data.categoryBudgets[m][cat];
+                saveData();
+                renderCategoryBudgets(m);
+                showToast(`Limite de ${cat} removido.`);
+            }
+        });
+    }
 }
 
 function setupRepeatPlanning() {
