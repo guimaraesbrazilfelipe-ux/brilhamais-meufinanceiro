@@ -477,10 +477,19 @@
         if (btnLogout) {
             btnLogout.addEventListener("click", async () => {
                 dropdown.classList.add("hidden");
-                if (window.MFAuth) {
-                    await window.MFAuth.signOut();
+                if (profileBtn) profileBtn.setAttribute("aria-expanded", "false");
+                try {
+                    if (window.MFAuth) {
+                        await window.MFAuth.signOut();
+                    }
+                    updateAuthUi(null, null);
+                    updateSyncDot("offline");
                     if (typeof window.showToast === "function") {
                         window.showToast("Você saiu da conta.");
+                    }
+                } catch (err) {
+                    if (typeof window.showToast === "function") {
+                        window.showToast("Erro ao sair da conta. Tente novamente.");
                     }
                 }
             });
@@ -489,12 +498,19 @@
         if (btnSyncNow) {
             btnSyncNow.addEventListener("click", async () => {
                 dropdown.classList.add("hidden");
-                if (window.MFAuth) {
-                    window.dispatchEvent(new CustomEvent("mf:sync-status", { detail: { status: "syncing" } }));
+                if (profileBtn) profileBtn.setAttribute("aria-expanded", "false");
+                if (!window.MFAuth) return;
+                window.dispatchEvent(new CustomEvent("mf:sync-status", { detail: { status: "syncing" } }));
+                try {
                     await window.MFAuth.pullData();
                     window.dispatchEvent(new CustomEvent("mf:sync-status", { detail: { status: "synced" } }));
                     if (typeof window.showToast === "function") {
                         window.showToast("Dados sincronizados com a nuvem!");
+                    }
+                } catch (err) {
+                    window.dispatchEvent(new CustomEvent("mf:sync-status", { detail: { status: "error" } }));
+                    if (typeof window.showToast === "function") {
+                        window.showToast((err && err.message) ? err.message : "Falha ao sincronizar com a nuvem.");
                     }
                 }
             });
@@ -504,6 +520,7 @@
         if (btnDeleteCloudAccount) {
             btnDeleteCloudAccount.addEventListener("click", async () => {
                 dropdown.classList.add("hidden");
+                if (profileBtn) profileBtn.setAttribute("aria-expanded", "false");
                 if (!window.MFAuth || typeof window.MFAuth.deleteAccount !== "function") {
                     if (typeof window.showToast === "function") {
                         window.showToast("Serviço de conta indisponível no momento.", "error");
@@ -524,6 +541,8 @@
                     "Continuar"
                 );
                 if (!firstConfirm) return;
+
+                await new Promise(r => setTimeout(r, 60));
 
                 const secondConfirm = await askConfirm(
                     "Confirmação final",

@@ -350,6 +350,7 @@ async function authSignOut() {
         }
     }
     handleUserSignedOut();
+    window.dispatchEvent(new CustomEvent("mf:auth-change", { detail: { session: null, user: null } }));
     if (window.MFActivityLogger) {
         window.MFActivityLogger.log(
             "auth",
@@ -480,7 +481,12 @@ function handleUserSignedOut() {
 
 // Puxa dados da nuvem para o aplicativo local
 async function pullCloudDataToLocal() {
-    if (!supabaseClient || !currentUser) return;
+    if (!supabaseClient) initSupabase();
+    if (!supabaseClient) throw new Error("Serviço de nuvem indisponível.");
+    if (!currentUser) {
+        await getCurrentSession();
+    }
+    if (!currentUser) throw new Error("Sessão expirada. Faça login novamente.");
 
     try {
         // 1. Configurações e Salário
@@ -684,9 +690,13 @@ async function pullCloudDataToLocal() {
             if (typeof window.saveData === "function") {
                 window.saveData(true);
             }
+            if (typeof window.renderAll === "function") {
+                window.renderAll();
+            }
         }
     } catch (err) {
         console.error("Erro ao puxar dados da nuvem:", err);
+        throw err;
     }
 }
 
