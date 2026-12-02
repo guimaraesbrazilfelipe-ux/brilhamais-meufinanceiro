@@ -13709,7 +13709,7 @@ h1, h2, h3, .brand {
     border-color: rgba(255, 255, 255, 0.18);
 }
 
-/* Inputs limpos + seletores de barra em Tropical Aqua */
+/* Inputs e seletores alinhados na paleta Tropical Aqua */
 input[type="text"],
 input[type="email"],
 input[type="password"],
@@ -13718,15 +13718,36 @@ input[type="date"],
 input[type="search"],
 select,
 textarea {
-    background-color: #0b0d13;
-    border-color: rgba(255, 255, 255, 0.09);
-    transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    background: linear-gradient(145deg, rgba(0, 77, 77, 0.55) 0%, rgba(0, 36, 37, 0.92) 100%) !important;
+    background-color: #002b2b !important;
+    border: 1px solid rgba(52, 220, 199, 0.3) !important;
+    color: #E8FFFB !important;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: rgba(166, 244, 234, 0.58) !important;
+}
+
+.form-row {
+    align-items: stretch;
+}
+
+.amount-category-row .field {
+    display: flex;
+    flex-direction: column;
+}
+
+.tx-money-decor-card {
+    margin-top: auto !important;
 }
 
 .datepicker-trigger,
 .split-picker-button,
 .category-picker-button,
 .filter-select-button {
+    min-height: 44px;
     background: linear-gradient(145deg, rgba(0, 126, 122, 0.45) 0%, rgba(0, 52, 52, 0.92) 100%) !important;
     border: 1px solid rgba(52, 220, 199, 0.32) !important;
     color: #E8FFFB !important;
