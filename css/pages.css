@@ -8064,3 +8064,10 @@ textarea:focus {
 .cat-budget-fill.danger {
     background: var(--red, #ff7485);
 }
+
+.auth-turnstile-wrap {
+    display: flex;
+    justify-content: center;
+    margin: 8px 0 4px;
+    min-height: 0;
+}

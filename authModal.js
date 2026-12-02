@@ -65,6 +65,8 @@
                         </label>
                     </div>
 
+                    <div id="authTurnstileSignIn" class="auth-turnstile-wrap"></div>
+
                     <button type="submit" class="button button-primary auth-submit-btn" id="btnSubmitSignIn">
                         <span>Entrar</span>
                     </button>
@@ -98,6 +100,8 @@
                             <span>Li e concordo com a <a href="legal.html#privacidade" target="_blank" rel="noopener noreferrer" class="auth-legal-link">Política de Privacidade</a> e os <a href="legal.html#termos" target="_blank" rel="noopener noreferrer" class="auth-legal-link">Termos de Uso</a>.</span>
                         </label>
                     </div>
+
+                    <div id="authTurnstileSignUp" class="auth-turnstile-wrap"></div>
 
                     <button type="submit" class="button button-primary auth-submit-btn" id="btnSubmitSignUp">
                         <span>Criar minha conta</span>
@@ -254,6 +258,70 @@
             }
         });
 
+        // Cloudflare Turnstile (Anti-Bot)
+        const TURNSTILE_SITE_KEY = "0x4AAAAAAGdIfwAaUNmdEAHn";
+        let turnstileSignInId = null;
+        let turnstileSignUpId = null;
+        let turnstileTokens = { signin: "", signup: "" };
+
+        function renderTurnstileWidgets() {
+            if (!window.turnstile || typeof window.turnstile.render !== "function") return;
+            const elIn = document.getElementById("authTurnstileSignIn");
+            const elUp = document.getElementById("authTurnstileSignUp");
+            if (elIn && turnstileSignInId === null) {
+                turnstileSignInId = window.turnstile.render(elIn, {
+                    sitekey: TURNSTILE_SITE_KEY,
+                    theme: "dark",
+                    callback: (t) => { turnstileTokens.signin = t || ""; },
+                    "expired-callback": () => { turnstileTokens.signin = ""; }
+                });
+            }
+            if (elUp && turnstileSignUpId === null) {
+                turnstileSignUpId = window.turnstile.render(elUp, {
+                    sitekey: TURNSTILE_SITE_KEY,
+                    theme: "dark",
+                    callback: (t) => { turnstileTokens.signup = t || ""; },
+                    "expired-callback": () => { turnstileTokens.signup = ""; }
+                });
+            }
+        }
+
+        function ensureTurnstileLoaded() {
+            if (window.turnstile) {
+                renderTurnstileWidgets();
+                return;
+            }
+            if (!document.getElementById("cf-turnstile-script")) {
+                const s = document.createElement("script");
+                s.id = "cf-turnstile-script";
+                s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+                s.async = true;
+                s.defer = true;
+                s.onload = renderTurnstileWidgets;
+                document.head.appendChild(s);
+            }
+        }
+
+        function getTurnstileToken(mode) {
+            if (!window.turnstile) return "";
+            const wid = mode === "signup" ? turnstileSignUpId : turnstileSignInId;
+            if (wid !== null && typeof window.turnstile.getResponse === "function") {
+                return window.turnstile.getResponse(wid) || turnstileTokens[mode] || "";
+            }
+            return turnstileTokens[mode] || "";
+        }
+
+        function resetTurnstileWidget(mode) {
+            turnstileTokens[mode] = "";
+            if (!window.turnstile || typeof window.turnstile.reset !== "function") return;
+            const wid = mode === "signup" ? turnstileSignUpId : turnstileSignInId;
+            if (wid !== null) {
+                try { window.turnstile.reset(wid); } catch (e) {}
+            }
+        }
+
+        ensureTurnstileLoaded();
+
         // Submit Sign In
         formSignIn.addEventListener("submit", async (e) => {
             e.preventDefault();
@@ -268,10 +336,16 @@
                 return;
             }
 
+            const captchaToken = getTurnstileToken("signin");
+            if (window.turnstile && turnstileSignInId !== null && !captchaToken) {
+                showAlert("Complete a verificação de segurança abaixo antes de entrar.");
+                return;
+            }
+
             try {
                 btn.disabled = true;
                 btn.innerHTML = `<span class="auth-spinner"></span> Entrando...`;
-                await window.MFAuth.signIn(email, pwd, remember);
+                await window.MFAuth.signIn(email, pwd, remember, captchaToken || null);
                 closeModal();
                 if (typeof window.showToast === "function") {
                     window.showToast("Login realizado com sucesso!");
@@ -283,11 +357,14 @@
                     ? "E-mail ou senha incorretos."
                     : (raw.includes("Email not confirmed")
                         ? "E-mail não confirmado. Verifique sua caixa de entrada."
-                        : (raw.includes("rate limit") || raw.includes("Too many")
-                            ? "Muitas tentativas. Aguarde alguns instantes e tente novamente."
-                            : "Não foi possível entrar na conta. Tente novamente."));
+                        : (raw.includes("captcha")
+                            ? "Verificação anti-bot expirada. Marque novamente e tente outra vez."
+                            : (raw.includes("rate limit") || raw.includes("Too many")
+                                ? "Muitas tentativas. Aguarde alguns instantes e tente novamente."
+                                : "Não foi possível entrar na conta. Tente novamente.")));
                 showAlert(msg);
             } finally {
+                resetTurnstileWidget("signin");
                 btn.disabled = false;
                 btn.innerHTML = `<span>Entrar</span>`;
             }
@@ -330,10 +407,16 @@
                 return;
             }
 
+            const captchaToken = getTurnstileToken("signup");
+            if (window.turnstile && turnstileSignUpId !== null && !captchaToken) {
+                showAlert("Complete a verificação de segurança abaixo antes de cadastrar.");
+                return;
+            }
+
             try {
                 btn.disabled = true;
                 btn.innerHTML = `<span class="auth-spinner"></span> Cadastrando...`;
-                const res = await window.MFAuth.signUp(email, pwd, remember);
+                const res = await window.MFAuth.signUp(email, pwd, remember, captchaToken || null);
                 
                 if (res.session) {
                     closeModal();
@@ -362,6 +445,7 @@
                     : "Não foi possível concluir o cadastro. Verifique os dados ou tente entrar na sua conta.";
                 showAlert(msg);
             } finally {
+                resetTurnstileWidget("signup");
                 btn.disabled = false;
                 btn.innerHTML = `<span>Criar minha conta</span>`;
             }

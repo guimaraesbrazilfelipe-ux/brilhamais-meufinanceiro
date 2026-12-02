@@ -278,12 +278,16 @@ function initSupabase() {
 }
 
 // 4. Funções de Autenticação
-async function authSignUp(email, password, rememberDevice = true) {
+async function authSignUp(email, password, rememberDevice = true, captchaToken = null) {
     if (!supabaseClient) throw new Error("Supabase não está configurado.");
-    const { data, error } = await supabaseClient.auth.signUp({
+    const payload = {
         email: email.trim(),
         password
-    });
+    };
+    if (captchaToken) {
+        payload.options = { captchaToken };
+    }
+    const { data, error } = await supabaseClient.auth.signUp(payload);
     if (error) throw error;
     if (data && data.user) {
         currentUser = data.user;
@@ -302,12 +306,16 @@ async function authSignUp(email, password, rememberDevice = true) {
     return data;
 }
 
-async function authSignIn(email, password, rememberDevice = true) {
+async function authSignIn(email, password, rememberDevice = true, captchaToken = null) {
     if (!supabaseClient) throw new Error("Supabase não está configurado.");
-    const { data, error } = await supabaseClient.auth.signInWithPassword({
+    const payload = {
         email: email.trim(),
         password
-    });
+    };
+    if (captchaToken) {
+        payload.options = { captchaToken };
+    }
+    const { data, error } = await supabaseClient.auth.signInWithPassword(payload);
     if (error) throw error;
     if (data && data.user) {
         currentUser = data.user;
