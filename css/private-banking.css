@@ -501,3 +501,111 @@ body::before {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* ==============================================================================
+   UNIFICAÇÃO DE TODOS OS CAMPOS, SELECTS, DATE/TIMEPICKERS E GAVETAS
+   ============================================================================== */
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="password"],
+input[type="search"],
+input[type="date"]:not(.datepicker-native-input),
+input[type="time"],
+select:not(.filter-native-select):not(.category-native-select),
+textarea,
+.split-picker-button,
+.filter-select-button,
+.category-picker-button,
+.datepicker-trigger,
+.timepicker-trigger,
+.wallet-filter-select {
+    background: linear-gradient(165deg, rgba(22, 22, 29, 0.95) 0%, rgba(16, 16, 22, 0.98) 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 14px !important;
+    color: var(--pb-text) !important;
+    min-height: 46px;
+    padding: 11px 16px;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset !important;
+    transition: border-color 0.2s var(--ease-pb), box-shadow 0.2s var(--ease-pb), background 0.2s var(--ease-pb) !important;
+}
+
+textarea {
+    min-height: 84px;
+    resize: vertical;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--pb-text-3) !important;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):hover,
+select:hover,
+textarea:hover,
+.split-picker-button:hover,
+.filter-select-button:hover,
+.category-picker-button:hover,
+.datepicker-trigger:hover,
+.timepicker-trigger:hover {
+    border-color: rgba(212, 175, 106, 0.28) !important;
+    background: linear-gradient(165deg, rgba(26, 26, 35, 0.98) 0%, rgba(18, 18, 25, 0.98) 100%) !important;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):focus,
+select:focus,
+textarea:focus,
+.split-picker-button[aria-expanded="true"],
+.filter-select-button[aria-expanded="true"],
+.category-picker-button[aria-expanded="true"],
+.datepicker-trigger[aria-expanded="true"],
+.timepicker-trigger[aria-expanded="true"] {
+    border-color: rgba(212, 175, 106, 0.55) !important;
+    box-shadow: 0 0 0 3px rgba(212, 175, 106, 0.12), 0 1px 0 rgba(255, 255, 255, 0.04) inset !important;
+    outline: none !important;
+}
+
+select option {
+    background-color: #14141B;
+    color: #F5F3EE;
+}
+
+/* Gavetas e Popovers (Dropdowns de Categoria, Tipo, Data e Hora) */
+.split-drawer,
+.category-drawer,
+.filter-select-options,
+.datepicker-dropdown,
+.timepicker-dropdown {
+    background: linear-gradient(175deg, rgba(22, 22, 29, 0.98) 0%, rgba(12, 12, 17, 0.99) 100%) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.75), 0 1px 0 rgba(255, 255, 255, 0.05) inset !important;
+}
+
+.split-option,
+.category-option {
+    border-radius: 12px !important;
+    border: 1px solid transparent !important;
+    transition: background 0.16s var(--ease-pb), border-color 0.16s var(--ease-pb) !important;
+}
+
+.split-option:hover,
+.category-option:hover {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.split-option.selected,
+.category-option.selected {
+    background: linear-gradient(135deg, rgba(212, 175, 106, 0.14) 0%, rgba(212, 175, 106, 0.04) 100%) !important;
+    border-color: rgba(212, 175, 106, 0.35) !important;
+}
+
+.split-option-check,
+.category-chevron,
+.datepicker-chevron,
+.filter-select-chevron {
+    color: var(--pb-gold-light) !important;
+}
