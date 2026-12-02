@@ -11,11 +11,11 @@
     <meta name="description" content="Gerenciamento de contas fixas, despesas recorrentes e assinaturas mensais.">
     <title>Contas Fixas e Assinaturas | BrilhaCash</title>
 
-    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon.png?v=53">
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon.png?v=54">
     <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=53">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=54">
     <link rel="manifest" href="manifest.json">
-    <link rel="stylesheet" href="style1.css?v=53">
+    <link rel="stylesheet" href="style1.css?v=54">
     <script>
         try {
             if (localStorage.getItem("brilhaCash_sidebarCollapsed") === "true" || localStorage.getItem("meuFinanceiro_sidebarCollapsed") === "true") {
@@ -226,11 +226,45 @@
 
                 <!-- Barra de Ações e Filtros das Contas Fixas -->
                 <div class="bills-toolbar">
-                    <div class="bills-status-tabs" role="tablist" aria-label="Filtrar contas por status">
-                        <button type="button" class="bills-status-tab active" data-status-filter="all">Todas as contas</button>
-                        <button type="button" class="bills-status-tab" data-status-filter="overdue">⚠️ Vencidas</button>
-                        <button type="button" class="bills-status-tab" data-status-filter="pending">⏳ A vencer / Próximas</button>
-                        <button type="button" class="bills-status-tab" data-status-filter="paid">✓ Pagas no mês</button>
+                    <div class="filter-select split-picker" id="billsStatusFilterControl">
+                        <button type="button" class="filter-select-button split-picker-button" id="billsStatusFilterButton"
+                            aria-haspopup="listbox" aria-expanded="false" aria-controls="billsStatusFilterOptions">
+                            <span class="split-picker-button-left">
+                                <span class="split-picker-icon" id="billsStatusFilterIcon" aria-hidden="true">📋</span>
+                                <span class="split-picker-label" id="billsStatusFilterLabel">Todas as contas</span>
+                            </span>
+                            <span class="filter-select-chevron" aria-hidden="true">⌄</span>
+                        </button>
+                        <div class="filter-select-options split-drawer" id="billsStatusFilterOptions" role="listbox" aria-label="Filtrar contas por status">
+                            <button type="button" class="filter-select-option split-option bills-status-tab active selected" role="option" aria-selected="true" data-status-filter="all" data-icon="📋" data-label="Todas as contas">
+                                <div class="split-option-icon-box">📋</div>
+                                <div class="split-option-text">
+                                    <strong class="split-option-title">Todas as contas</strong>
+                                </div>
+                                <span class="split-option-check" aria-hidden="true">✓</span>
+                            </button>
+                            <button type="button" class="filter-select-option split-option bills-status-tab" role="option" aria-selected="false" data-status-filter="overdue" data-icon="⚠️" data-label="Vencidas">
+                                <div class="split-option-icon-box">⚠️</div>
+                                <div class="split-option-text">
+                                    <strong class="split-option-title">Vencidas</strong>
+                                </div>
+                                <span class="split-option-check" aria-hidden="true">✓</span>
+                            </button>
+                            <button type="button" class="filter-select-option split-option bills-status-tab" role="option" aria-selected="false" data-status-filter="pending" data-icon="⏳" data-label="A vencer / Próximas">
+                                <div class="split-option-icon-box">⏳</div>
+                                <div class="split-option-text">
+                                    <strong class="split-option-title">A vencer / Próximas</strong>
+                                </div>
+                                <span class="split-option-check" aria-hidden="true">✓</span>
+                            </button>
+                            <button type="button" class="filter-select-option split-option bills-status-tab" role="option" aria-selected="false" data-status-filter="paid" data-icon="✓" data-label="Pagas no mês">
+                                <div class="split-option-icon-box">✓</div>
+                                <div class="split-option-text">
+                                    <strong class="split-option-title">Pagas no mês</strong>
+                                </div>
+                                <span class="split-option-check" aria-hidden="true">✓</span>
+                            </button>
+                        </div>
                     </div>
                     <div class="panel-actions">
                         <button type="button" class="button button-primary" id="btnToggleNewRecurring">+ Nova conta fixa</button>

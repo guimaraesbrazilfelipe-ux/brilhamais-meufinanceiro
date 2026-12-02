@@ -12148,11 +12148,41 @@ function setupRecurringBills() {
         }
     });
 
+    const billsFilterCtrl = document.getElementById("billsStatusFilterControl");
+    const billsFilterBtn = document.getElementById("billsStatusFilterButton");
+    const billsFilterIcon = document.getElementById("billsStatusFilterIcon");
+    const billsFilterLabel = document.getElementById("billsStatusFilterLabel");
+    if (billsFilterCtrl && billsFilterBtn) {
+        billsFilterBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const opening = !billsFilterCtrl.classList.contains("open");
+            billsFilterCtrl.classList.toggle("open", opening);
+            billsFilterBtn.setAttribute("aria-expanded", String(opening));
+        });
+        document.addEventListener("click", (e) => {
+            if (!billsFilterCtrl.contains(e.target)) {
+                billsFilterCtrl.classList.remove("open");
+                billsFilterBtn.setAttribute("aria-expanded", "false");
+            }
+        });
+    }
+
     const statusTabs = document.querySelectorAll(".bills-status-tab");
     statusTabs.forEach((tab) => {
         tab.addEventListener("click", () => {
             currentRecurringStatusFilter = tab.dataset.statusFilter || "all";
-            statusTabs.forEach((t) => t.classList.toggle("active", t === tab));
+            statusTabs.forEach((t) => {
+                const isSel = t === tab;
+                t.classList.toggle("active", isSel);
+                t.classList.toggle("selected", isSel);
+                t.setAttribute("aria-selected", String(isSel));
+            });
+            if (billsFilterIcon && tab.dataset.icon) billsFilterIcon.textContent = tab.dataset.icon;
+            if (billsFilterLabel && tab.dataset.label) billsFilterLabel.textContent = tab.dataset.label;
+            if (billsFilterCtrl && billsFilterBtn) {
+                billsFilterCtrl.classList.remove("open");
+                billsFilterBtn.setAttribute("aria-expanded", "false");
+            }
             renderRecurringBills();
         });
     });
