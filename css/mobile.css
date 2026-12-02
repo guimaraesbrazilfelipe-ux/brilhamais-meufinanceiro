@@ -1,0 +1,118 @@
+/* ==============================================================================
+   BRILHACASH — OTIMIZAÇÕES MOBILE & TOUCH (<= 768px)
+   ============================================================================== */
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+button,
+a,
+input,
+select,
+textarea,
+[role="button"] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 768px) {
+    /* Evita zoom automático no iOS Safari ao focar campos (< 16px) */
+    input:not([type="checkbox"]):not([type="radio"]),
+    select,
+    textarea {
+        font-size: 16px !important;
+        min-height: 44px;
+    }
+
+    /* Alvos de toque confortáveis (>= 44px) */
+    .button,
+    .btn,
+    .button-sm,
+    .datepicker-trigger,
+    .timepicker-trigger,
+    .split-picker-trigger,
+    .category-picker-trigger,
+    .insight-btn,
+    .empty-state-cta,
+    .btn-demo-clear,
+    #saveBtn,
+    #btnToggleNewRecurring {
+        min-height: 44px !important;
+    }
+
+    /* Respiro inferior para barra de gestos (iOS / Android) */
+    .main-content {
+        padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .mobile-menu-drawer {
+        padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Previne corte/overflow interno em cards e painéis estreitos */
+    .panel,
+    .card,
+    .summary-card,
+    .notification-panel {
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .notification-panel {
+        overflow-x: hidden;
+    }
+
+    .notification-panel .notif-pref-item,
+    .notification-panel .notification-row,
+    .notification-panel .panel-header {
+        flex-wrap: wrap;
+        gap: 10px;
+        min-width: 0;
+    }
+
+    .notification-panel input[type="checkbox"] {
+        left: 0 !important;
+        right: auto !important;
+        margin: 0 !important;
+        max-width: 100%;
+    }
+
+    /* Modais adaptados para altura dinâmica de viewport mobile (teclado virtual) */
+    .modal-content,
+    .auth-modal-card,
+    .gcal-modal-card,
+    .edit-bill-modal-card,
+    .confirm-modal-card {
+        max-height: 90dvh;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .table-wrap,
+    .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .topbar {
+        gap: 10px;
+    }
+
+    .topbar h1 {
+        font-size: 1.45rem;
+        line-height: 1.2;
+    }
+
+    .summary-grid {
+        gap: 12px;
+    }
+
+    .summary-card {
+        padding: 16px;
+    }
+}
