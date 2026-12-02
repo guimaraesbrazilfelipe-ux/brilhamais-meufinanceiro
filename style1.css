@@ -14208,5 +14208,48 @@ textarea:focus {
     box-shadow: inset 0 1px 0 rgba(216, 180, 254, 0.28), 0 0 18px rgba(168, 85, 247, 0.45) !important;
 }
 
+/* 8. Padronização Tropical Aqua em TODOS os calendários, gavetas, popovers e modais */
+.datepicker-dropdown,
+.timepicker-popover,
+.split-drawer,
+.filter-select-options,
+.category-drawer,
+.auth-modal-card,
+.customize-dash-card {
+    background: linear-gradient(155deg, rgba(0, 126, 122, 0.44) 0%, rgba(0, 77, 77, 0.78) 48%, rgba(0, 34, 35, 0.98) 100%) !important;
+    border: 1.5px solid rgba(52, 220, 199, 0.36) !important;
+    box-shadow: inset 0 1px 0 rgba(166, 244, 234, 0.14), 0 22px 54px rgba(0, 16, 16, 0.85) !important;
+    backdrop-filter: blur(16px);
+}
+
+.dp-btn-view,
+.dp-nav-btn,
+.dp-close-btn,
+.dp-shortcut-btn,
+.split-option,
+.filter-select-option,
+.category-option {
+    background: rgba(0, 56, 56, 0.55) !important;
+    border-color: rgba(52, 220, 199, 0.22) !important;
+    color: #E8FFFB !important;
+}
+
+.split-option:hover,
+.filter-select-option:hover,
+.category-option:hover,
+.dp-shortcut-btn:hover,
+.dp-btn-view:hover,
+.dp-nav-btn:hover {
+    background: rgba(0, 179, 166, 0.28) !important;
+    border-color: rgba(52, 220, 199, 0.55) !important;
+}
+
+.split-option.selected,
+.filter-select-option.selected,
+.category-option.selected {
+    background: linear-gradient(135deg, rgba(0, 179, 166, 0.36), rgba(0, 126, 122, 0.42)) !important;
+    border: 1.5px solid #34DCC7 !important;
+}
+
 
 
