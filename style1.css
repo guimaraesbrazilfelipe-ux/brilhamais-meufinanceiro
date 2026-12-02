@@ -13920,5 +13920,72 @@ textarea:focus {
     text-shadow: 0 0 18px rgba(239, 68, 68, 0.35);
 }
 
+/* 4. Cards de Fluxo (.flow-kpi-item) com mesmo padrão + linhas grossas semânticas */
+.flow-kpi-item {
+    background: linear-gradient(155deg, rgba(0, 126, 122, 0.34) 0%, rgba(0, 77, 77, 0.45) 48%, rgba(0, 36, 37, 0.92) 100%) !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.flow-kpi-item::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3.5px;
+    pointer-events: none;
+}
+
+/* Despesas já pagas & Renda líquida -> VERDE VIBRANTE */
+.flow-kpi-item.paid,
+.flow-kpi-item.income {
+    border: 2.5px solid rgba(16, 185, 129, 0.8) !important;
+    box-shadow: inset 0 1px 0 rgba(110, 231, 183, 0.2), 0 0 20px rgba(16, 185, 129, 0.24), 0 12px 32px -16px rgba(0, 20, 20, 0.8) !important;
+}
+
+.flow-kpi-item.paid::before,
+.flow-kpi-item.income::before {
+    background: linear-gradient(90deg, transparent 0%, #10b981 20%, #6ee7b7 50%, #10b981 80%, transparent 100%);
+    box-shadow: 0 0 16px rgba(16, 185, 129, 0.9);
+}
+
+.flow-kpi-item.paid .flow-kpi-icon,
+.flow-kpi-item.income .flow-kpi-icon {
+    color: #34d399 !important;
+    background: rgba(16, 185, 129, 0.22) !important;
+    border: 1px solid rgba(52, 211, 153, 0.55) !important;
+    box-shadow: 0 0 14px rgba(16, 185, 129, 0.35);
+}
+
+.flow-kpi-item.paid .flow-kpi-value,
+.flow-kpi-item.income .flow-kpi-value {
+    color: #34d399 !important;
+    text-shadow: 0 0 18px rgba(16, 185, 129, 0.35);
+}
+
+/* Despesas previstas a vencer -> AMARELO VIBRANTE */
+.flow-kpi-item.pending {
+    border: 2.5px solid rgba(250, 204, 21, 0.85) !important;
+    box-shadow: inset 0 1px 0 rgba(254, 240, 138, 0.22), 0 0 20px rgba(250, 204, 21, 0.24), 0 12px 32px -16px rgba(0, 20, 20, 0.8) !important;
+}
+
+.flow-kpi-item.pending::before {
+    background: linear-gradient(90deg, transparent 0%, #eab308 20%, #fef08a 50%, #eab308 80%, transparent 100%);
+    box-shadow: 0 0 16px rgba(250, 204, 21, 0.9);
+}
+
+.flow-kpi-item.pending .flow-kpi-icon {
+    color: #facc15 !important;
+    background: rgba(250, 204, 21, 0.22) !important;
+    border: 1px solid rgba(250, 204, 21, 0.55) !important;
+    box-shadow: 0 0 14px rgba(250, 204, 21, 0.35);
+}
+
+.flow-kpi-item.pending .flow-kpi-value {
+    color: #facc15 !important;
+    text-shadow: 0 0 18px rgba(250, 204, 21, 0.35);
+}
+
 
 
