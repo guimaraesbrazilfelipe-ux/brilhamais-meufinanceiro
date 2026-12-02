@@ -452,6 +452,7 @@ function handleUserSignedOut() {
     if (typeof window.defaultData === "function") {
         window.data = window.defaultData();
         try {
+            localStorage.removeItem("brilhaCash.v1");
             localStorage.removeItem("meuFinanceiro_data");
         } catch (e) {}
         if (typeof window.renderAll === "function") {
