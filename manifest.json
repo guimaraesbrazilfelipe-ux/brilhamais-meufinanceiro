@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "BrilhaCash | Gestão Financeira Pessoal",
   "short_name": "BrilhaCash",
   "description": "Controle completo de receitas, despesas, limites mensais, contas fixas e metas com sincronização em nuvem e funcionamento offline.",
@@ -6,8 +6,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#0d131f",
-  "theme_color": "#004D4D",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
   "lang": "pt-BR",
   "categories": ["finance", "productivity"],
   "icons": [

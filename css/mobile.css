@@ -1,4 +1,4 @@
-/* ==============================================================================
+﻿/* ==============================================================================
    BRILHACASH — OTIMIZAÇÕES MOBILE & TOUCH (<= 768px)
    ============================================================================== */
 
@@ -58,10 +58,10 @@ textarea,
         z-index: 950;
         display: grid;
         grid-template-columns: repeat(5, 1fr);
-        background: rgba(8, 30, 32, 0.94);
+        background: rgba(12, 12, 15, 0.94);
         backdrop-filter: blur(16px);
         -webkit-backdrop-filter: blur(16px);
-        border-top: 1px solid rgba(0, 179, 166, 0.22);
+        border-top: 1px solid rgba(255, 255, 255, 0.22);
         padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
     }
 
@@ -81,8 +81,8 @@ textarea,
     }
 
     .mobile-bottom-link.active {
-        color: #5ef2e4;
-        background: rgba(0, 179, 166, 0.14);
+        color: #ffffff;
+        background: rgba(255, 255, 255, 0.14);
     }
 
     .mobile-bottom-icon svg {

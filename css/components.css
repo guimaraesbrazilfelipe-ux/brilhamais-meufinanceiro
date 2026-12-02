@@ -38,7 +38,7 @@
 .custom-datepicker.open .datepicker-trigger {
     border-color: var(--purple-light);
     background: #1d2d46;
-    box-shadow: 0 0 0 3px rgba(0, 179, 166, 0.18);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.18);
 }
 
 .datepicker-trigger-left {
@@ -126,7 +126,7 @@
 }
 
 .dp-btn-view:hover {
-    background: rgba(0, 179, 166, 0.15);
+    background: rgba(255, 255, 255, 0.15);
     border-color: var(--purple);
     color: var(--purple-light);
 }
@@ -157,7 +157,7 @@
 }
 
 .dp-nav-btn:hover {
-    background: rgba(0, 179, 166, 0.2);
+    background: rgba(255, 255, 255, 0.2);
     border-color: var(--purple);
     color: #fff;
 }
@@ -179,15 +179,15 @@
     border-radius: 6px;
     font-size: 11px;
     font-weight: 700;
-    background: rgba(0, 179, 166, 0.1);
+    background: rgba(255, 255, 255, 0.1);
     color: var(--purple-light);
-    border: 1px solid rgba(0, 179, 166, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.2);
     cursor: pointer;
     transition: all 0.15s ease;
 }
 
 .dp-shortcut-btn:hover {
-    background: rgba(0, 179, 166, 0.22);
+    background: rgba(255, 255, 255, 0.22);
     border-color: var(--purple);
 }
 
@@ -237,10 +237,10 @@
 }
 
 .dp-day.selected {
-    background: linear-gradient(135deg, #007E7A, #00B3A6) !important;
+    background: linear-gradient(135deg, #52525b, #e4e4e7) !important;
     color: #fff !important;
     font-weight: 800;
-    box-shadow: 0 4px 12px rgba(0, 179, 166, 0.45);
+    box-shadow: 0 4px 12px rgba(255, 255, 255, 0.45);
     transform: scale(1.05);
 }
 
@@ -293,7 +293,7 @@
 }
 
 .dp-month-btn:hover {
-    background: rgba(0, 179, 166, 0.15);
+    background: rgba(255, 255, 255, 0.15);
     border-color: var(--purple);
     color: #fff;
     transform: translateY(-1px);
@@ -304,7 +304,7 @@
     border-color: var(--purple);
     color: #fff;
     font-weight: 800;
-    box-shadow: 0 3px 10px rgba(0, 179, 166, 0.35);
+    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.35);
 }
 
 /* Mobile Modal Bottom Sheet / Central Dialog */
@@ -344,10 +344,10 @@
         right: auto !important;
         width: min(340px, 92vw) !important;
         background: #141f33 !important;
-        border: 1px solid rgba(0, 179, 166, 0.45) !important;
+        border: 1px solid rgba(255, 255, 255, 0.45) !important;
         border-radius: 20px !important;
         padding: 18px 16px !important;
-        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(0, 179, 166, 0.25) !important;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(255, 255, 255, 0.25) !important;
         z-index: 100002 !important; /* Sempre acima do backdrop (100001) */
         transform: translate3d(-50%, -46%, 0) scale(0.96) !important;
         opacity: 0 !important;
@@ -401,7 +401,7 @@
     }
 
     .dp-view-chevron {
-        color: #34DCC7 !important;
+        color: #ffffff !important;
     }
 
     .dp-nav-btn {
@@ -412,8 +412,8 @@
 
     .dp-nav-btn:hover,
     .dp-nav-btn:active {
-        background: rgba(0, 179, 166, 0.3) !important;
-        border-color: #007E7A !important;
+        background: rgba(255, 255, 255, 0.3) !important;
+        border-color: #52525b !important;
     }
 
     .dp-day {
@@ -424,15 +424,15 @@
     }
 
     .dp-day.selected {
-        background: #007E7A !important;
+        background: #52525b !important;
         color: #ffffff !important;
         font-weight: 800 !important;
-        box-shadow: 0 4px 14px rgba(0, 179, 166, 0.5) !important;
+        box-shadow: 0 4px 14px rgba(255, 255, 255, 0.5) !important;
     }
 
     .dp-day.today:not(.selected) {
-        border: 1.5px solid #34DCC7 !important;
-        color: #34DCC7 !important;
+        border: 1.5px solid #ffffff !important;
+        color: #ffffff !important;
         font-weight: 700 !important;
     }
 
@@ -447,9 +447,9 @@
     }
 
     .dp-shortcut-btn {
-        color: #E8FFFB !important;
-        background: rgba(0, 179, 166, 0.15) !important;
-        border: 1px solid rgba(0, 179, 166, 0.3) !important;
+        color: #f4f4f5 !important;
+        background: rgba(255, 255, 255, 0.15) !important;
+        border: 1px solid rgba(255, 255, 255, 0.3) !important;
         font-size: 12px !important;
         font-weight: 700 !important;
         padding: 7px 10px !important;
@@ -508,7 +508,7 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 .custom-monthpicker.open .monthpicker-trigger {
     border-color: var(--purple-light);
     background: #1d2d46;
-    box-shadow: 0 0 0 3px rgba(0, 179, 166, 0.18);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.18);
 }
 
 .monthpicker-trigger-left {
@@ -599,7 +599,7 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 }
 
 .mp-nav-btn:hover {
-    background: rgba(0, 179, 166, 0.2);
+    background: rgba(255, 255, 255, 0.2);
     border-color: var(--purple);
     color: #fff;
 }
@@ -620,9 +620,9 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
     border-radius: 6px;
     font-size: 11px;
     font-weight: 600;
-    background: rgba(0, 179, 166, 0.1);
+    background: rgba(255, 255, 255, 0.1);
     color: var(--purple-light);
-    border: 1px solid rgba(0, 179, 166, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.2);
     cursor: pointer;
     transition: all 0.15s ease;
     white-space: nowrap;
@@ -630,7 +630,7 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 }
 
 .mp-shortcut-btn:hover {
-    background: rgba(0, 179, 166, 0.22);
+    background: rgba(255, 255, 255, 0.22);
     border-color: var(--purple);
 }
 
@@ -654,7 +654,7 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 }
 
 .mp-month-btn:hover {
-    background: rgba(0, 179, 166, 0.15);
+    background: rgba(255, 255, 255, 0.15);
     border-color: var(--purple);
     color: #fff;
     transform: translateY(-1px);
@@ -665,11 +665,11 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 }
 
 .mp-month-btn.selected {
-    background: linear-gradient(135deg, #007E7A, #00B3A6) !important;
+    background: linear-gradient(135deg, #52525b, #e4e4e7) !important;
     border-color: var(--purple) !important;
     color: #fff !important;
     font-weight: 800;
-    box-shadow: 0 4px 12px rgba(0, 179, 166, 0.45);
+    box-shadow: 0 4px 12px rgba(255, 255, 255, 0.45);
     transform: scale(1.03);
 }
 
@@ -1068,7 +1068,7 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 
     .mobile-navigation .nav-link:hover,
     .mobile-navigation .nav-link.active {
-        background: #003838;
+        background: #3f3f46;
         color: var(--purple-light);
         font-weight: 700;
     }
@@ -1321,8 +1321,8 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
         height: 88px;
         box-sizing: border-box;
         border-radius: 14px;
-        background: linear-gradient(135deg, rgba(0, 179, 166, 0.08), rgba(0, 179, 166, 0.09));
-        border: 1px solid rgba(0, 179, 166, 0.24);
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.09));
+        border: 1px solid rgba(255, 255, 255, 0.24);
         box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 20px rgba(0, 0, 0, 0.22);
         overflow: hidden;
         pointer-events: none;
@@ -1346,10 +1346,10 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
         place-items: center;
         background: radial-gradient(circle at 30% 25%, #2f5e55 0%, #163238 60%, #0f1b2b 100%);
         border: 1px solid rgba(52, 211, 153, 0.5);
-        color: #E8FFFB;
+        color: #f4f4f5;
         font-size: 16px;
         font-weight: 800;
-        box-shadow: 0 0 18px rgba(0, 179, 166, 0.25);
+        box-shadow: 0 0 18px rgba(255, 255, 255, 0.25);
         animation: txDecorFloat 3.4s ease-in-out infinite;
     }
 
@@ -1374,7 +1374,7 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
         font-size: 11.5px;
         font-weight: 800;
         letter-spacing: 0.4px;
-        color: #E8FFFB;
+        color: #f4f4f5;
         text-transform: uppercase;
     }
 
@@ -1875,7 +1875,7 @@ input:not([type="hidden"]):not([type="file"]):not([type="checkbox"]):not([type="
 textarea:focus {
     border-color: var(--purple);
     background: #1a2740;
-    box-shadow: 0 0 0 3px #00B3A620, 0 5px 16px #0002;
+    box-shadow: 0 0 0 3px #e4e4e720, 0 5px 16px #0002;
 }
 
 input:not([type="hidden"]):not([type="file"]):not([type="checkbox"]):not([type="radio"])::placeholder,
@@ -2012,13 +2012,13 @@ body::-webkit-scrollbar,
 
 body.privacy-mode .privacy-btn {
     border-color: rgba(52, 220, 199, 0.45);
-    background: rgba(0, 179, 166, 0.15);
-    color: var(--purple-light, #E8FFFB);
-    box-shadow: 0 0 10px rgba(0, 179, 166, 0.18);
+    background: rgba(255, 255, 255, 0.15);
+    color: var(--purple-light, #f4f4f5);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.18);
 }
 
 body.privacy-mode .privacy-btn:hover {
-    background: rgba(0, 179, 166, 0.28);
+    background: rgba(255, 255, 255, 0.28);
     border-color: rgba(52, 220, 199, 0.7);
     color: #ffffff;
 }
@@ -2128,39 +2128,39 @@ body.privacy-mode .breakdown-val {
 /* Regras de cores e destaques */
 /* 1. Roxinho: SalÃ¡rio base / Totais consolidados */
 .report-breakdown-card.highlight-total {
-    border-color: rgba(0, 179, 166, 0.35);
-    background: linear-gradient(145deg, rgba(0, 179, 166, 0.1) 0%, rgba(19, 29, 46, 0.98) 100%);
+    border-color: rgba(255, 255, 255, 0.35);
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.1) 0%, rgba(19, 29, 46, 0.98) 100%);
 }
 .report-breakdown-card.highlight-total::before {
-    background: linear-gradient(90deg, #007E7A, #34DCC7);
+    background: linear-gradient(90deg, #52525b, #ffffff);
 }
 .report-breakdown-card.highlight-total .breakdown-icon {
-    background: rgba(0, 179, 166, 0.18);
-    color: #E8FFFB;
-    box-shadow: 0 0 12px rgba(0, 179, 166, 0.2);
+    background: rgba(255, 255, 255, 0.18);
+    color: #f4f4f5;
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.2);
 }
 .report-breakdown-card.highlight-total:hover {
     border-color: rgba(52, 220, 199, 0.6);
-    box-shadow: 0 8px 24px rgba(0, 179, 166, 0.28);
+    box-shadow: 0 8px 24px rgba(255, 255, 255, 0.28);
     transform: translateY(-2px);
 }
 
 /* 2. Verde: Receitas extras e Contas jÃ¡ pagas */
 .report-breakdown-card.highlight-income {
-    border-color: rgba(0, 179, 166, 0.35);
-    background: linear-gradient(145deg, rgba(0, 179, 166, 0.1) 0%, rgba(19, 29, 46, 0.98) 100%);
+    border-color: rgba(255, 255, 255, 0.35);
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.1) 0%, rgba(19, 29, 46, 0.98) 100%);
 }
 .report-breakdown-card.highlight-income::before {
-    background: linear-gradient(90deg, #007E7A, #34d399);
+    background: linear-gradient(90deg, #52525b, #34d399);
 }
 .report-breakdown-card.highlight-income .breakdown-icon {
-    background: rgba(0, 179, 166, 0.18);
-    color: #E8FFFB;
-    box-shadow: 0 0 12px rgba(0, 179, 166, 0.2);
+    background: rgba(255, 255, 255, 0.18);
+    color: #f4f4f5;
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.2);
 }
 .report-breakdown-card.highlight-income:hover {
     border-color: rgba(52, 211, 153, 0.6);
-    box-shadow: 0 8px 24px rgba(0, 179, 166, 0.28);
+    box-shadow: 0 8px 24px rgba(255, 255, 255, 0.28);
     transform: translateY(-2px);
 }
 
@@ -2185,20 +2185,20 @@ body.privacy-mode .breakdown-val {
 
 /* 4. Amarelo / Alaranjado: Contas fixas a vencer */
 .report-breakdown-card.highlight-pending {
-    border-color: rgba(0, 179, 166, 0.35);
-    background: linear-gradient(145deg, rgba(0, 179, 166, 0.1) 0%, rgba(19, 29, 46, 0.98) 100%);
+    border-color: rgba(255, 255, 255, 0.35);
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.1) 0%, rgba(19, 29, 46, 0.98) 100%);
 }
 .report-breakdown-card.highlight-pending::before {
-    background: linear-gradient(90deg, #00B3A6, #34DCC7);
+    background: linear-gradient(90deg, #e4e4e7, #ffffff);
 }
 .report-breakdown-card.highlight-pending .breakdown-icon {
-    background: rgba(0, 179, 166, 0.18);
-    color: #E8FFFB;
-    box-shadow: 0 0 12px rgba(0, 179, 166, 0.2);
+    background: rgba(255, 255, 255, 0.18);
+    color: #f4f4f5;
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.2);
 }
 .report-breakdown-card.highlight-pending:hover {
     border-color: rgba(52, 220, 199, 0.6);
-    box-shadow: 0 8px 24px rgba(0, 179, 166, 0.28);
+    box-shadow: 0 8px 24px rgba(255, 255, 255, 0.28);
     transform: translateY(-2px);
 }
 
@@ -2254,7 +2254,7 @@ body.privacy-mode .breakdown-val {
     max-width: 100vw;
     box-sizing: border-box;
     z-index: 999999;
-    background: radial-gradient(circle at 15% 15%, rgba(0, 179, 166, 0.25) 0%, transparent 40%),
+    background: radial-gradient(circle at 15% 15%, rgba(255, 255, 255, 0.25) 0%, transparent 40%),
                 radial-gradient(circle at 85% 85%, rgba(69, 214, 160, 0.18) 0%, transparent 45%),
                 radial-gradient(circle at 50% 50%, rgba(97, 165, 255, 0.12) 0%, transparent 60%),
                 #070d1e;
@@ -2287,7 +2287,7 @@ body.privacy-mode .breakdown-val {
     background: linear-gradient(145deg, rgba(23, 35, 62, 0.94) 0%, rgba(14, 23, 44, 0.97) 100%);
     border: 1px solid rgba(52, 220, 199, 0.35);
     border-radius: 24px;
-    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75), 0 0 50px rgba(0, 179, 166, 0.2);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75), 0 0 50px rgba(255, 255, 255, 0.2);
     width: 100%;
     max-width: min(720px, 100%) !important;
     min-width: 0 !important;
@@ -2322,9 +2322,9 @@ body.privacy-mode .breakdown-val {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: rgba(0, 179, 166, 0.18);
+    background: rgba(255, 255, 255, 0.18);
     border: 1px solid rgba(52, 220, 199, 0.4);
-    color: #E8FFFB;
+    color: #f4f4f5;
     padding: 6px 14px;
     border-radius: 999px;
     font-size: 11px;
@@ -2401,15 +2401,15 @@ body.privacy-mode .breakdown-val {
 }
 
 .tutorial-nav-pill:hover {
-    background: rgba(0, 179, 166, 0.15);
+    background: rgba(255, 255, 255, 0.15);
     color: #ffffff;
 }
 
 .tutorial-nav-pill.active {
-    background: linear-gradient(135deg, rgba(0, 179, 166, 0.35), rgba(69, 214, 160, 0.25));
-    border-color: #00B3A6;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.35), rgba(69, 214, 160, 0.25));
+    border-color: #e4e4e7;
     color: #ffffff;
-    box-shadow: 0 4px 14px rgba(0, 179, 166, 0.25);
+    box-shadow: 0 4px 14px rgba(255, 255, 255, 0.25);
 }
 
 /* Slides */
@@ -2462,9 +2462,9 @@ body.privacy-mode .breakdown-val {
     align-items: center;
     justify-content: center;
     font-size: 24px;
-    background: rgba(0, 179, 166, 0.2);
+    background: rgba(255, 255, 255, 0.2);
     border: 1px solid rgba(52, 220, 199, 0.4);
-    box-shadow: 0 6px 18px rgba(0, 179, 166, 0.2);
+    box-shadow: 0 6px 18px rgba(255, 255, 255, 0.2);
     flex-shrink: 0;
 }
 
@@ -2525,7 +2525,7 @@ body.privacy-mode .breakdown-val {
 
 .tutorial-dot.active {
     width: 22px;
-    background: var(--purple-light, #00B3A6);
+    background: var(--purple-light, #e4e4e7);
     box-shadow: 0 0 10px rgba(52, 220, 199, 0.6);
 }
 
@@ -2558,7 +2558,7 @@ body.privacy-mode .breakdown-val {
 }
 
 .tutorial-btn-primary {
-    background: linear-gradient(135deg, #007E7A 0%, #5d3ce6 100%);
+    background: linear-gradient(135deg, #52525b 0%, #5d3ce6 100%);
     border: 1px solid rgba(255, 255, 255, 0.2);
     color: #ffffff;
     font-weight: 700;
@@ -2566,7 +2566,7 @@ body.privacy-mode .breakdown-val {
     padding: 10px 22px;
     border-radius: 10px;
     cursor: pointer;
-    box-shadow: 0 6px 18px rgba(0, 179, 166, 0.35);
+    box-shadow: 0 6px 18px rgba(255, 255, 255, 0.35);
     transition: all 0.2s;
     display: inline-flex;
     align-items: center;
@@ -2575,7 +2575,7 @@ body.privacy-mode .breakdown-val {
 
 .tutorial-btn-primary:hover {
     transform: translateY(-1px);
-    box-shadow: 0 8px 24px rgba(0, 179, 166, 0.5);
+    box-shadow: 0 8px 24px rgba(255, 255, 255, 0.5);
 }
 
 .tutorial-btn-start {
@@ -2732,7 +2732,7 @@ body.privacy-mode .breakdown-val {
 
 .period-tab-btn:hover {
     color: #ffffff;
-    background: rgba(0, 179, 166, 0.15);
+    background: rgba(255, 255, 255, 0.15);
     border-color: rgba(52, 220, 199, 0.3);
 }
 
@@ -2741,10 +2741,10 @@ body.privacy-mode .breakdown-val {
 }
 
 .period-tab-btn.active {
-    background: linear-gradient(135deg, rgba(0, 179, 166, 0.35) 0%, rgba(69, 214, 160, 0.25) 100%);
-    border-color: #00B3A6;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.35) 0%, rgba(69, 214, 160, 0.25) 100%);
+    border-color: #e4e4e7;
     color: #ffffff;
-    box-shadow: 0 4px 14px rgba(0, 179, 166, 0.25);
+    box-shadow: 0 4px 14px rgba(255, 255, 255, 0.25);
 }
 
 /* =========================================
@@ -2785,7 +2785,7 @@ body.privacy-mode .breakdown-val {
 
 /* BotÃ£o "+ Criar" no Estilo Google Calendar */
 .gcal-create-btn {
-    background: linear-gradient(135deg, #007E7A 0%, #5b3be6 100%);
+    background: linear-gradient(135deg, #52525b 0%, #5b3be6 100%);
     color: #ffffff;
     font-size: 14px;
     font-weight: 700;
@@ -2797,13 +2797,13 @@ body.privacy-mode .breakdown-val {
     align-items: center;
     gap: 8px;
     cursor: pointer;
-    box-shadow: 0 4px 14px rgba(0, 179, 166, 0.45);
+    box-shadow: 0 4px 14px rgba(255, 255, 255, 0.45);
     transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .gcal-create-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(0, 179, 166, 0.6);
+    box-shadow: 0 8px 24px rgba(255, 255, 255, 0.6);
 }
 
 .gcal-create-btn:active {
@@ -2896,9 +2896,9 @@ body.privacy-mode .breakdown-val {
 }
 
 .gcal-search-box:focus-within {
-    border-color: var(--purple, #007E7A);
+    border-color: var(--purple, #52525b);
     background: rgba(255, 255, 255, 0.08);
-    box-shadow: 0 0 0 3px rgba(0, 179, 166, 0.22);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.22);
 }
 
 .gcal-search-icon {
@@ -2962,9 +2962,9 @@ body.privacy-mode .breakdown-val {
 }
 
 .gcal-view-btn.active {
-    background: var(--purple, #007E7A);
+    background: var(--purple, #52525b);
     color: #ffffff;
-    box-shadow: 0 2px 8px rgba(0, 179, 166, 0.4);
+    box-shadow: 0 2px 8px rgba(255, 255, 255, 0.4);
 }
 
 /* Layout Geral: Sidebar Lateral + Canvas */
@@ -3085,16 +3085,16 @@ body.privacy-mode .breakdown-val {
 }
 
 .gcal-mini-day.today {
-    background: rgba(0, 179, 166, 0.25);
-    color: var(--purple-light, #00B3A6);
+    background: rgba(255, 255, 255, 0.25);
+    color: var(--purple-light, #e4e4e7);
     font-weight: 800;
 }
 
 .gcal-mini-day.selected {
-    background: var(--purple, #007E7A) !important;
+    background: var(--purple, #52525b) !important;
     color: #ffffff !important;
     font-weight: 800;
-    box-shadow: 0 2px 8px rgba(0, 179, 166, 0.45);
+    box-shadow: 0 2px 8px rgba(255, 255, 255, 0.45);
 }
 
 .gcal-mini-day.other-month {
@@ -3140,14 +3140,14 @@ body.privacy-mode .breakdown-val {
     flex-shrink: 0;
 }
 
-.gcal-check-custom.color-income { border-color: #007E7A; }
+.gcal-check-custom.color-income { border-color: #52525b; }
 .gcal-check-custom.color-expense { border-color: #ef4444; }
-.gcal-check-custom.color-pending { border-color: #00B3A6; }
+.gcal-check-custom.color-pending { border-color: #e4e4e7; }
 .gcal-check-custom.color-paid { border-color: #3b82f6; }
 
-.gcal-checkbox-label input:checked + .gcal-check-custom.color-income { background: #007E7A; }
+.gcal-checkbox-label input:checked + .gcal-check-custom.color-income { background: #52525b; }
 .gcal-checkbox-label input:checked + .gcal-check-custom.color-expense { background: #ef4444; }
-.gcal-checkbox-label input:checked + .gcal-check-custom.color-pending { background: #00B3A6; }
+.gcal-checkbox-label input:checked + .gcal-check-custom.color-pending { background: #e4e4e7; }
 .gcal-checkbox-label input:checked + .gcal-check-custom.color-paid { background: #3b82f6; }
 
 .gcal-checkbox-label input:checked + .gcal-check-custom::after {
@@ -3257,7 +3257,7 @@ body.privacy-mode .breakdown-val {
 
 .gcal-month-day:hover {
     background: rgba(255, 255, 255, 0.04);
-    border-color: rgba(0, 179, 166, 0.35);
+    border-color: rgba(255, 255, 255, 0.35);
 }
 
 .gcal-month-day.other-month {
@@ -3266,10 +3266,10 @@ body.privacy-mode .breakdown-val {
 }
 
 .gcal-month-day.selected {
-    border-color: var(--purple-light, #00B3A6);
-    outline: 2px solid var(--purple, #007E7A);
+    border-color: var(--purple-light, #e4e4e7);
+    outline: 2px solid var(--purple, #52525b);
     outline-offset: -1px;
-    background: rgba(0, 179, 166, 0.08);
+    background: rgba(255, 255, 255, 0.08);
 }
 
 .gcal-day-top {
@@ -3292,10 +3292,10 @@ body.privacy-mode .breakdown-val {
 }
 
 .gcal-month-day.today .gcal-day-num {
-    background: #007E7A;
+    background: #52525b;
     color: #ffffff;
     font-weight: 800;
-    box-shadow: 0 2px 8px rgba(0, 179, 166, 0.5);
+    box-shadow: 0 2px 8px rgba(255, 255, 255, 0.5);
 }
 
 .gcal-day-balance-badge {
@@ -3360,9 +3360,9 @@ body.privacy-mode .breakdown-val {
 }
 
 .gcal-chip.type-income {
-    background: rgba(0, 179, 166, 0.16);
-    color: #E8FFFB;
-    border-color: #007E7A;
+    background: rgba(255, 255, 255, 0.16);
+    color: #f4f4f5;
+    border-color: #52525b;
 }
 
 .gcal-chip.type-expense {
@@ -3372,9 +3372,9 @@ body.privacy-mode .breakdown-val {
 }
 
 .gcal-chip.type-pending {
-    background: rgba(0, 179, 166, 0.18);
-    color: #E8FFFB;
-    border-color: #00B3A6;
+    background: rgba(255, 255, 255, 0.18);
+    color: #f4f4f5;
+    border-color: #e4e4e7;
 }
 
 .gcal-chip.type-paid {
@@ -3386,8 +3386,8 @@ body.privacy-mode .breakdown-val {
 .gcal-chip-more {
     font-size: 9px;
     font-weight: 700;
-    color: var(--purple-light, #00B3A6);
-    background: rgba(0, 179, 166, 0.12);
+    color: var(--purple-light, #e4e4e7);
+    background: rgba(255, 255, 255, 0.12);
     border-radius: 4px;
     padding: 1px 6px;
     align-self: flex-start;
@@ -3396,7 +3396,7 @@ body.privacy-mode .breakdown-val {
 }
 
 .gcal-chip-more:hover {
-    background: rgba(0, 179, 166, 0.25);
+    background: rgba(255, 255, 255, 0.25);
     color: #ffffff;
 }
 
@@ -3421,8 +3421,8 @@ body.privacy-mode .breakdown-val {
 }
 
 .gcal-week-col.today {
-    border-color: rgba(0, 179, 166, 0.4);
-    background: rgba(0, 179, 166, 0.04);
+    border-color: rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.04);
 }
 
 .gcal-week-col-header {
@@ -3453,7 +3453,7 @@ body.privacy-mode .breakdown-val {
 }
 
 .gcal-week-col.today .gcal-week-col-num {
-    background: #007E7A;
+    background: #52525b;
     color: #ffffff;
 }
 
@@ -3495,9 +3495,9 @@ body.privacy-mode .breakdown-val {
 }
 
 .gcal-week-add-btn:hover {
-    border-color: var(--purple, #007E7A);
+    border-color: var(--purple, #52525b);
     color: #ffffff;
-    background: rgba(0, 179, 166, 0.1);
+    background: rgba(255, 255, 255, 0.1);
 }
 
 /* =========================================
@@ -3787,9 +3787,9 @@ body.privacy-mode .breakdown-val {
 }
 
 .gcal-type-tab.active {
-    background: var(--purple, #007E7A);
+    background: var(--purple, #52525b);
     color: #ffffff;
-    box-shadow: 0 2px 8px rgba(0, 179, 166, 0.4);
+    box-shadow: 0 2px 8px rgba(255, 255, 255, 0.4);
 }
 
 .gcal-quick-form .field {
@@ -3821,7 +3821,7 @@ body.privacy-mode .breakdown-val {
 
 .gcal-quick-form input:focus,
 .gcal-quick-form select:focus {
-    border-color: var(--purple, #007E7A);
+    border-color: var(--purple, #52525b);
 }
 
 .gcal-modal-actions {
@@ -3840,7 +3840,7 @@ body.privacy-mode .breakdown-val {
 .gcal-detail-topbar {
     height: 6px;
     margin: 0 -24px 14px;
-    background: var(--purple, #007E7A);
+    background: var(--purple, #52525b);
 }
 
 .gcal-detail-heading {
@@ -4049,7 +4049,7 @@ body.privacy-mode .breakdown-val {
 
 .day-summary-box.income strong { color: var(--green, #45d6a0); }
 .day-summary-box.expense strong { color: var(--red, #ff7485); }
-.day-summary-box.balance strong { color: var(--purple-light, #00B3A6); }
+.day-summary-box.balance strong { color: var(--purple-light, #e4e4e7); }
 
 /* Breakdown de categorias */
 .category-breakdown-card {
@@ -4108,8 +4108,8 @@ body.privacy-mode .breakdown-val {
     gap: 16px;
     padding: 14px 20px;
     margin: 18px 0 24px;
-    background: linear-gradient(135deg, rgba(0, 179, 166, 0.12), rgba(16, 24, 39, 0.6));
-    border: 1px solid rgba(0, 179, 166, 0.35);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(16, 24, 39, 0.6));
+    border: 1px solid rgba(255, 255, 255, 0.35);
     border-radius: var(--border-radius);
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
     animation: financePanelEnter 0.95s cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -4140,14 +4140,14 @@ body.privacy-mode .breakdown-val {
     white-space: nowrap;
     border-radius: 8px;
     text-decoration: none;
-    background: rgba(0, 179, 166, 0.2);
+    background: rgba(255, 255, 255, 0.2);
     color: #f7bd62;
-    border: 1px solid rgba(0, 179, 166, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.4);
     transition: all 0.2s ease;
 }
 
 .recurring-alert-btn:hover {
-    background: rgba(0, 179, 166, 0.35);
+    background: rgba(255, 255, 255, 0.35);
     transform: translateY(-1px);
 }
 
@@ -4261,9 +4261,9 @@ body.privacy-mode .breakdown-val {
     font-weight: 600;
     padding: 2px 8px;
     border-radius: 6px;
-    background: rgba(0, 179, 166, 0.15);
-    color: #34DCC7;
-    border: 1px solid rgba(0, 179, 166, 0.3);
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
 }
 
 .recurring-form.hidden {
@@ -4352,8 +4352,8 @@ body.privacy-mode .breakdown-val {
 
 .recurring-form-grid input[type="time"]:focus,
 .field-time-input:focus {
-    border-color: var(--purple, #007E7A) !important;
-    box-shadow: 0 0 0 3px rgba(0, 179, 166, 0.25) !important;
+    border-color: var(--purple, #52525b) !important;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25) !important;
 }
 
 .recurring-form-grid input[type="time"]::-webkit-calendar-picker-indicator,

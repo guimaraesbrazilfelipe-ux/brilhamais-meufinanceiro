@@ -26,9 +26,9 @@ const STORAGE_KEY = "brilhaCash.v1";
 const LEGACY_STORAGE_KEY = "meuFinanceiro.v1";
 
 const COLORS = [
-    "#00B3A6", "#45d6a0", "#61a5ff", "#ff7485",
-    "#f7bd62", "#46c7d9", "#ed86d1", "#a4c66b",
-    "#b4a0ff", "#e99b70", "#6ca4ec", "#9ca9bd"
+    "#ffffff", "#e4e4e7", "#d4d4d8", "#a1a1aa",
+    "#71717a", "#52525b", "#3f3f46", "#f4f4f5",
+    "#cbd5e1", "#94a3b8", "#64748b", "#475569"
 ];
 
 const EXPENSE_CATEGORIES = [
