@@ -135,11 +135,14 @@ body::before {
     transition: transform 0.24s var(--ease-pb), border-color 0.24s var(--ease-pb), box-shadow 0.24s var(--ease-pb);
 }
 
-.panel:hover,
 .summary-card:hover,
 .custom-goal-card:hover,
 .wallet-mini-card:hover {
     transform: translateY(-2px);
+    border-color: var(--pb-border-gold) !important;
+}
+
+.panel:hover {
     border-color: var(--pb-border-gold) !important;
 }
 
@@ -659,13 +662,68 @@ select option {
     overflow: visible !important;
 }
 
+.panel:focus-within,
+.panel:has([aria-expanded="true"]),
+.panel:has(.open),
+.panel:has(.is-open),
+.panel:has(.active),
+.planning-card:focus-within,
+.planning-card:has([aria-expanded="true"]),
+.planning-card:has(.open),
+.custom-goal-form:focus-within,
+.custom-goal-form:has(.open),
+.custom-goal-form:has([aria-expanded="true"]) {
+    position: relative !important;
+    z-index: 5000 !important;
+}
+
 .custom-datepicker:focus-within,
+.custom-datepicker.open,
+.custom-datepicker:has(.open),
+.custom-datepicker:has([aria-expanded="true"]),
 .split-picker:focus-within,
+.split-picker.open,
+.split-picker:has(.open),
+.split-picker:has([aria-expanded="true"]),
 .category-picker:focus-within,
+.category-picker.open,
+.category-picker:has(.open),
+.category-picker:has([aria-expanded="true"]),
 .filter-select:focus-within,
-.custom-timepicker:focus-within {
-    position: relative;
-    z-index: 3000 !important;
+.filter-select.open,
+.filter-select:has(.open),
+.filter-select:has([aria-expanded="true"]),
+.custom-timepicker:focus-within,
+.custom-timepicker.open,
+.custom-timepicker:has(.open),
+.custom-timepicker:has([aria-expanded="true"]) {
+    position: relative !important;
+    z-index: 6000 !important;
+}
+
+.datepicker-trigger {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    text-align: left !important;
+    min-height: 44px !important;
+}
+
+.datepicker-trigger-left {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    min-width: 0 !important;
+    flex: 1 !important;
+}
+
+.datepicker-text {
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    text-align: left !important;
+    flex: 1 !important;
 }
 
 .datepicker-dropdown,
