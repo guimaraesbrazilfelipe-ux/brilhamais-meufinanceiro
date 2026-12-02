@@ -18,19 +18,19 @@
     <meta property="og:image" content="icons/icon-512.png">
     <meta name="twitter:card" content="summary_large_image">
 
-    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon.png?v=72">
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon.png?v=73">
     <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=72">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=73">
     <link rel="manifest" href="manifest.json">
         <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style1.css?v=72">
+    <link rel="stylesheet" href="style1.css?v=73">
     <script src="sidebarInit.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js" integrity="sha384-2zrRDgDHSYB/GN3nFW3fsZXoxEhKIr3N2h63Tc6DEOB9JJdFIu8xMJT2Cph/gBil" crossorigin="anonymous"></script>
     <script src="js/shell.js" defer></script>
-    <script src="supabaseClient.js?v=72" defer></script>
-    <script src="authModal.js?v=72" defer></script>
+    <script src="supabaseClient.js?v=73" defer></script>
+    <script src="authModal.js?v=73" defer></script>
     <script src="activityLogger.js" defer></script>
     <script src="js/constants.js" defer></script>
     <script src="js/storage.js" defer></script>
@@ -54,9 +54,9 @@
         <main class="main-content" id="main-content" tabindex="-1">
             <div id="demoDataBanner" class="demo-data-banner" role="alert">
                 <div class="demo-banner-content">
-                    <span>🧪 <strong>Modo Demonstração:</strong> Você está visualizando dados de simulação/exemplo. Seus números reais ainda não foram inseridos.</span>
+                    <span><span class="pb-demo-dot" aria-hidden="true"></span> <strong>Dados de exemplo:</strong> Você está visualizando uma simulação.</span>
                     <div class="demo-banner-actions">
-                        <button type="button" class="btn-demo-clear" id="btnDemoClear">Começar com painel zerado</button>
+                        <button type="button" class="btn-demo-clear" id="btnDemoClear">Começar do zero</button>
                         <button type="button" class="btn-demo-dismiss" id="btnDemoDismiss" title="Ocultar aviso">✕</button>
                     </div>
                 </div>
@@ -184,8 +184,7 @@
             <input type="date" id="dashboardMonth" class="hidden" tabindex="-1" aria-hidden="true">
 
             <footer class="main-footer">
-                <p>BrilhaCash © <span id="currentYear"></span></p>
-                <p>Organize hoje. Conquiste amanhã. ✨</p>
+                <p>BrilhaCash © <span id="currentYear"></span> — Private Personal Finance</p>
                 <p class="footer-legal-links">
                     <a href="legal.html#privacidade">Privacidade</a> •
                     <a href="legal.html#termos">Termos de Uso</a> •

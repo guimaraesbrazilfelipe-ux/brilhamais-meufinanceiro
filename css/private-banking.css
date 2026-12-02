@@ -608,3 +608,35 @@ select option {
 .filter-select-chevron {
     color: var(--pb-gold-light) !important;
 }
+
+/* ==============================================================================
+   MEDALHAS DE CONQUISTAS POR MATERIAL (Bronze / Prata / Ouro / Obsidiana)
+   ============================================================================== */
+.achievement-card.unlocked.tier-common .achievement-icon-box,
+.ach-card.unlocked[data-tier="common"] .ach-icon {
+    background: linear-gradient(135deg, #cd7f32 0%, #8c5220 100%) !important;
+    color: #fff7ed !important;
+    border: 1px solid rgba(205, 127, 50, 0.5) !important;
+}
+
+.achievement-card.unlocked.tier-rare .achievement-icon-box,
+.ach-card.unlocked[data-tier="rare"] .ach-icon {
+    background: linear-gradient(135deg, #e4e4e7 0%, #71717a 100%) !important;
+    color: #09090b !important;
+    border: 1px solid rgba(228, 228, 231, 0.6) !important;
+}
+
+.achievement-card.unlocked.tier-epic .achievement-icon-box,
+.ach-card.unlocked[data-tier="epic"] .ach-icon {
+    background: var(--pb-gold-grad) !important;
+    color: #1A1204 !important;
+    border: 1px solid rgba(242, 217, 160, 0.7) !important;
+}
+
+.achievement-card.unlocked.tier-legendary .achievement-icon-box,
+.ach-card.unlocked[data-tier="legendary"] .ach-icon {
+    background: linear-gradient(135deg, #27272a 0%, #09090b 55%, #3f3f46 100%) !important;
+    color: #F2D9A0 !important;
+    border: 1px solid rgba(212, 175, 106, 0.65) !important;
+    box-shadow: 0 0 18px rgba(212, 175, 106, 0.25) !important;
+}
