@@ -349,7 +349,15 @@ function getMonthlySummary(month) {
 }
 
 function showToast(message) {
-    const toast = $("#toast");
+    let toast = $("#toast");
+    if (!toast && document.body) {
+        toast = document.createElement("div");
+        toast.id = "toast";
+        toast.className = "toast";
+        toast.setAttribute("role", "status");
+        toast.setAttribute("aria-live", "polite");
+        document.body.appendChild(toast);
+    }
     if (!toast) return;
 
     toast.textContent = message;

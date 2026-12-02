@@ -247,26 +247,15 @@ function initSupabase() {
                 if (session && session.user) {
                     currentUser = session.user;
                     saveDeviceSession(session.user, true);
-                } else if (event === "SIGNED_OUT") {
+                } else {
                     currentUser = null;
                     clearDeviceSession();
-                } else if (!session) {
-                    const devSess = getDeviceSession();
-                    if (devSess && devSess.userId) {
-                        currentUser = {
-                            id: devSess.userId,
-                            email: devSess.email,
-                            user_metadata: devSess.userMetadata || {}
-                        };
-                    } else {
-                        currentUser = null;
-                    }
                 }
 
                 window.dispatchEvent(new CustomEvent("mf:auth-change", {
                     detail: {
                         event,
-                        session: session || (currentUser ? { user: currentUser } : null),
+                        session: session || null,
                         user: currentUser
                     }
                 }));
@@ -342,9 +331,19 @@ async function authSignIn(email, password, rememberDevice = true) {
 async function authSignOut() {
     clearDeviceSession();
     currentUser = null;
+    try {
+        Object.keys(localStorage).forEach(k => {
+            if (k.startsWith("sb-") && k.endsWith("-auth-token")) {
+                localStorage.removeItem(k);
+            }
+        });
+    } catch (e) {}
     if (supabaseClient) {
         try {
-            await supabaseClient.auth.signOut();
+            await Promise.race([
+                supabaseClient.auth.signOut(),
+                new Promise(resolve => setTimeout(resolve, 1500))
+            ]);
         } catch (e) {
             console.warn("Aviso ao deslogar no Supabase:", e);
         }

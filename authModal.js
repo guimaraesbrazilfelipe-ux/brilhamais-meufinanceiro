@@ -630,7 +630,10 @@
             updateAuthUi({ user: { id: devSession.userId, email: devSession.email } }, { id: devSession.userId, email: devSession.email });
         }
         if (window.MFAuth) {
-            window.MFAuth.getSession().then(s => updateAuthUi(s, window.MFAuth.getUser()));
+            window.MFAuth.getSession().then(s => {
+                updateAuthUi(s, window.MFAuth.getUser());
+                if (!s) updateSyncDot("offline");
+            });
         }
     });
 
