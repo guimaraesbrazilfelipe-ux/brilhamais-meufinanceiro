@@ -13799,41 +13799,53 @@ textarea:focus {
     pointer-events: none;
 }
 
-/* 1. Saldo do Mês & Taxa de Economia -> DOURADO VIBRANTE E FORTE */
+/* 1. Saldo do Mês & Taxa de Economia -> ROXO VIBRANTE E FORTE + BORDA COMPLETA */
 .summary-card.card-total,
 .summary-card.card-purple,
 .summary-card:has(#monthBalance),
 .summary-card:has(#savingsRate),
 .summary-card:has(#historyPeriodBalance),
 .summary-card:has(#historySavingsRate) {
-    border-color: rgba(0, 179, 166, 0.28) !important;
+    border: 1.5px solid rgba(168, 85, 247, 0.72) !important;
+    box-shadow: inset 0 1px 0 rgba(216, 180, 254, 0.16), 0 0 18px rgba(168, 85, 247, 0.2), 0 12px 32px -16px rgba(0, 20, 20, 0.8) !important;
+}
+
+.summary-card.card-total::before,
+.summary-card.card-purple::before,
+.summary-card:has(#monthBalance)::before,
+.summary-card:has(#savingsRate)::before,
+.summary-card:has(#historyPeriodBalance)::before,
+.summary-card:has(#historySavingsRate)::before {
+    background: linear-gradient(90deg, transparent 0%, #a855f7 20%, #e9d5ff 50%, #a855f7 80%, transparent 100%) !important;
+    box-shadow: 0 0 14px rgba(168, 85, 247, 0.85) !important;
 }
 
 .summary-card.card-total .summary-icon,
 .summary-card.card-purple .summary-icon,
 .summary-card:has(#monthBalance) .summary-icon,
 .summary-card:has(#savingsRate) .summary-icon {
-    color: #34DCC7 !important;
-    background: rgba(0, 179, 166, 0.2) !important;
-    border: 1px solid rgba(52, 220, 199, 0.45) !important;
-    box-shadow: 0 0 12px rgba(0, 179, 166, 0.28);
+    color: #c084fc !important;
+    background: rgba(168, 85, 247, 0.22) !important;
+    border: 1px solid rgba(192, 132, 252, 0.55) !important;
+    box-shadow: 0 0 14px rgba(168, 85, 247, 0.35);
 }
 
 #monthBalance,
 #savingsRate,
 #historyPeriodBalance,
 #historySavingsRate {
-    color: #34DCC7 !important;
-    text-shadow: 0 0 18px rgba(0, 179, 166, 0.25);
+    color: #c084fc !important;
+    text-shadow: 0 0 18px rgba(168, 85, 247, 0.35);
 }
 
-/* 2. Receitas do Mês -> VERDE VIBRANTE E FORTE */
+/* 2. Receitas do Mês -> VERDE VIBRANTE E FORTE + BORDA COMPLETA */
 .summary-card.card-income,
 .summary-card.card-green,
 .summary-card.card-paid,
 .summary-card:has(#monthIncome),
 .summary-card:has(#historyPeriodIncome) {
-    border-color: rgba(16, 185, 129, 0.28) !important;
+    border: 1.5px solid rgba(16, 185, 129, 0.72) !important;
+    box-shadow: inset 0 1px 0 rgba(110, 231, 183, 0.16), 0 0 18px rgba(16, 185, 129, 0.2), 0 12px 32px -16px rgba(0, 20, 20, 0.8) !important;
 }
 
 .summary-card.card-income::before,
@@ -13842,29 +13854,30 @@ textarea:focus {
 .summary-card:has(#monthIncome)::before,
 .summary-card:has(#historyPeriodIncome)::before {
     background: linear-gradient(90deg, transparent 0%, #10b981 20%, #6ee7b7 50%, #10b981 80%, transparent 100%) !important;
-    box-shadow: 0 0 12px rgba(16, 185, 129, 0.75) !important;
+    box-shadow: 0 0 14px rgba(16, 185, 129, 0.85) !important;
 }
 
 .summary-card.card-income .summary-icon,
 .summary-card:has(#monthIncome) .summary-icon {
     color: #34d399 !important;
-    background: rgba(16, 185, 129, 0.2) !important;
-    border: 1px solid rgba(52, 211, 153, 0.45) !important;
-    box-shadow: 0 0 12px rgba(16, 185, 129, 0.28);
+    background: rgba(16, 185, 129, 0.22) !important;
+    border: 1px solid rgba(52, 211, 153, 0.55) !important;
+    box-shadow: 0 0 14px rgba(16, 185, 129, 0.35);
 }
 
 #monthIncome,
 #historyPeriodIncome {
     color: #34d399 !important;
-    text-shadow: 0 0 18px rgba(16, 185, 129, 0.25);
+    text-shadow: 0 0 18px rgba(16, 185, 129, 0.35);
 }
 
-/* 3. Despesas do Mês -> VERMELHO VIBRANTE E FORTE */
+/* 3. Despesas do Mês -> VERMELHO VIBRANTE E FORTE + BORDA COMPLETA */
 .summary-card.card-expense,
 .summary-card.card-red,
 .summary-card:has(#monthExpenses),
 .summary-card:has(#historyPeriodExpenses) {
-    border-color: rgba(239, 68, 68, 0.28) !important;
+    border: 1.5px solid rgba(239, 68, 68, 0.72) !important;
+    box-shadow: inset 0 1px 0 rgba(252, 165, 165, 0.16), 0 0 18px rgba(239, 68, 68, 0.2), 0 12px 32px -16px rgba(0, 20, 20, 0.8) !important;
 }
 
 .summary-card.card-expense::before,
@@ -13872,21 +13885,21 @@ textarea:focus {
 .summary-card:has(#monthExpenses)::before,
 .summary-card:has(#historyPeriodExpenses)::before {
     background: linear-gradient(90deg, transparent 0%, #ef4444 20%, #fca5a5 50%, #ef4444 80%, transparent 100%) !important;
-    box-shadow: 0 0 12px rgba(239, 68, 68, 0.75) !important;
+    box-shadow: 0 0 14px rgba(239, 68, 68, 0.85) !important;
 }
 
 .summary-card.card-expense .summary-icon,
 .summary-card:has(#monthExpenses) .summary-icon {
     color: #f87171 !important;
-    background: rgba(239, 68, 68, 0.2) !important;
-    border: 1px solid rgba(248, 113, 113, 0.45) !important;
-    box-shadow: 0 0 12px rgba(239, 68, 68, 0.28);
+    background: rgba(239, 68, 68, 0.22) !important;
+    border: 1px solid rgba(248, 113, 113, 0.55) !important;
+    box-shadow: 0 0 14px rgba(239, 68, 68, 0.35);
 }
 
 #monthExpenses,
 #historyPeriodExpenses {
     color: #f87171 !important;
-    text-shadow: 0 0 18px rgba(239, 68, 68, 0.25);
+    text-shadow: 0 0 18px rgba(239, 68, 68, 0.35);
 }
 
 
