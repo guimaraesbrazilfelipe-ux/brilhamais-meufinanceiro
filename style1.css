@@ -13811,7 +13811,13 @@ textarea:focus {
     border: 1px solid rgba(52, 220, 199, 0.18) !important;
     box-shadow: inset 0 1px 0 rgba(166, 244, 234, 0.12), 0 12px 32px -16px rgba(0, 20, 20, 0.8) !important;
     position: relative;
-    overflow: hidden;
+}
+
+.month-toolbar,
+.chart-analysis-toolbar,
+.analysis-date-bar,
+.panel {
+    overflow: visible !important;
 }
 
 .summary-card::before,
