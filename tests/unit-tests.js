@@ -72,6 +72,10 @@
         assertTrue(estimateLocalStorageBytes() >= 0, "Estimativa de bytes inválida");
         assertTrue(window.MFAuth && typeof window.MFAuth.deleteAccount === "function", "MFAuth.deleteAccount ausente");
         assertTrue(window.MFAuth && typeof window.MFAuth.deleteCustomGoal === "function", "MFAuth.deleteCustomGoal ausente");
+        assertTrue(typeof window.showConfirmDialog === "function", "window.showConfirmDialog ausente");
+        assertTrue(window.MFNotifications && typeof window.MFNotifications.getPreferences === "function", "MFNotifications ausente");
+        assertTrue(window.MFAchievements && typeof window.MFAchievements.check === "function", "MFAchievements ausente");
+        assertTrue(window.MFSecurity && typeof window.MFSecurity.isLockEnabled === "function", "MFSecurity ausente");
     });
 
     const failed = results.filter(r => !r.pass);

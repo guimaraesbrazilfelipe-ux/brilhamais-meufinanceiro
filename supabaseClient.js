@@ -533,8 +533,36 @@ async function pullCloudDataToLocal() {
                 return { txs: [], bills: [], goals: [] };
             })();
 
+        const parseTs = (iso) => {
+            const t = iso ? Date.parse(iso) : 0;
+            return Number.isFinite(t) ? t : 0;
+        };
+        const mergeByUpdatedAt = (localList, cloudList, tombstoneIds) => {
+            const tb = new Set(Array.isArray(tombstoneIds) ? tombstoneIds : []);
+            const localMap = new Map();
+            (Array.isArray(localList) ? localList : []).forEach(item => {
+                if (item && item.id && !tb.has(item.id)) localMap.set(item.id, item);
+            });
+            const merged = [];
+            const seen = new Set();
+            (Array.isArray(cloudList) ? cloudList : []).forEach(cloudItem => {
+                if (!cloudItem || !cloudItem.id || tb.has(cloudItem.id)) return;
+                seen.add(cloudItem.id);
+                const localItem = localMap.get(cloudItem.id);
+                if (localItem && parseTs(localItem.updatedAt) > parseTs(cloudItem.updatedAt)) {
+                    merged.push(localItem);
+                } else {
+                    merged.push(cloudItem);
+                }
+            });
+            localMap.forEach((localItem, id) => {
+                if (!seen.has(id)) merged.push(localItem);
+            });
+            return merged;
+        };
+
         if (window.data) {
-            if (settings) {
+            if (settings && parseTs(settings.updated_at) >= parseTs(window.data.settingsUpdatedAt)) {
                 window.data.salaryConfig = {
                     amount: Number(settings.salary_amount || 0),
                     grossAmount: Number(settings.gross_amount || 0),
@@ -549,6 +577,7 @@ async function pullCloudDataToLocal() {
                     language: settings.language || "auto",
                     currency: settings.currency || "auto"
                 };
+                window.data.settingsUpdatedAt = settings.updated_at || new Date().toISOString();
                 if (settings.notification_prefs && typeof settings.notification_prefs === "object" && Object.keys(settings.notification_prefs).length > 0) {
                     try {
                         localStorage.setItem("meuFinanceiro_notification_preferences", JSON.stringify(settings.notification_prefs));
@@ -562,18 +591,18 @@ async function pullCloudDataToLocal() {
             }
 
             if (Array.isArray(txs)) {
-                window.data.transactions = txs
-                    .filter(t => !tombstones.txs.includes(t.id))
-                    .map(t => ({
-                        id: t.id,
-                        type: t.type,
-                        description: t.description,
-                        amount: Number(t.amount),
-                        category: t.category,
-                        date: t.date,
-                        splitType: t.split_type || "individual",
-                        notes: t.notes || ""
-                    }));
+                const mappedTxs = txs.map(t => ({
+                    id: t.id,
+                    type: t.type,
+                    description: t.description,
+                    amount: Number(t.amount),
+                    category: t.category,
+                    date: t.date,
+                    splitType: t.split_type || "individual",
+                    notes: t.notes || "",
+                    updatedAt: t.updated_at || t.created_at || ""
+                }));
+                window.data.transactions = mergeByUpdatedAt(window.data.transactions, mappedTxs, tombstones.txs);
             }
 
             if (Array.isArray(bills)) {
@@ -593,25 +622,25 @@ async function pullCloudDataToLocal() {
                     });
                 }
 
-                window.data.recurringBills = bills
-                    .filter(b => !tombstones.bills.includes(b.id))
-                    .map(b => {
-                        const rec = billRecordsMap[b.id] || { monthlyAmounts: {}, paidMonths: [], paidDates: [] };
-                        return {
-                            id: b.id,
-                            name: b.name,
-                            amount: Number(b.amount),
-                            startDate: b.start_date,
-                            dueDay: Number(b.due_day),
-                            subscriptionTime: b.subscription_time ? b.subscription_time.slice(0, 5) : "09:00",
-                            frequency: b.frequency || "monthly",
-                            category: b.category,
-                            isVariable: Boolean(b.is_variable),
-                            monthlyAmounts: rec.monthlyAmounts,
-                            paidMonths: rec.paidMonths,
-                            paidDates: rec.paidDates
-                        };
-                    });
+                const mappedBills = bills.map(b => {
+                    const rec = billRecordsMap[b.id] || { monthlyAmounts: {}, paidMonths: [], paidDates: [] };
+                    return {
+                        id: b.id,
+                        name: b.name,
+                        amount: Number(b.amount),
+                        startDate: b.start_date,
+                        dueDay: Number(b.due_day),
+                        subscriptionTime: b.subscription_time ? b.subscription_time.slice(0, 5) : "09:00",
+                        frequency: b.frequency || "monthly",
+                        category: b.category,
+                        isVariable: Boolean(b.is_variable),
+                        monthlyAmounts: rec.monthlyAmounts,
+                        paidMonths: rec.paidMonths,
+                        paidDates: rec.paidDates,
+                        updatedAt: b.updated_at || b.created_at || ""
+                    };
+                });
+                window.data.recurringBills = mergeByUpdatedAt(window.data.recurringBills, mappedBills, tombstones.bills);
             }
 
             if (Array.isArray(plans)) {
@@ -626,27 +655,26 @@ async function pullCloudDataToLocal() {
             }
 
             if (Array.isArray(customGoals)) {
-                const goalTombstones = Array.isArray(tombstones.goals) ? tombstones.goals : [];
-                window.data.customGoals = customGoals
-                    .filter(g => !goalTombstones.includes(g.id))
-                    .map(g => ({
-                        id: g.id,
-                        title: g.title,
-                        icon: g.icon || "🎯",
-                        purpose: g.purpose || "other",
-                        targetAmount: Number(g.target_amount || 0),
-                        currentAmount: Number(g.current_amount || 0),
-                        targetDate: g.target_date || "",
-                        notifiedMilestones: (g.notified_milestones && typeof g.notified_milestones === "object")
-                            ? g.notified_milestones
-                            : { half: false, near: false, complete: false, deadline: false },
-                        createdAt: g.created_at || new Date().toISOString()
-                    }));
+                const mappedGoals = customGoals.map(g => ({
+                    id: g.id,
+                    title: g.title,
+                    icon: g.icon || "🎯",
+                    purpose: g.purpose || "other",
+                    targetAmount: Number(g.target_amount || 0),
+                    currentAmount: Number(g.current_amount || 0),
+                    targetDate: g.target_date || "",
+                    notifiedMilestones: (g.notified_milestones && typeof g.notified_milestones === "object")
+                        ? g.notified_milestones
+                        : { half: false, near: false, complete: false, deadline: false },
+                    createdAt: g.created_at || new Date().toISOString(),
+                    updatedAt: g.updated_at || g.created_at || ""
+                }));
+                window.data.customGoals = mergeByUpdatedAt(window.data.customGoals, mappedGoals, tombstones.goals);
             }
 
-            // Salva no cache local para navegação offline fluida
+            // Salva no cache local para navegação offline fluida (sem disparar novo sync)
             if (typeof window.saveData === "function") {
-                window.saveData();
+                window.saveData(true);
             }
         }
     } catch (err) {

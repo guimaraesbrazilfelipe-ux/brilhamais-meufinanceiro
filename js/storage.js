@@ -136,12 +136,7 @@ function loadData() {
         };
     } catch (error) {
         console.error("Não foi possível carregar os dados:", error);
-
-        alert(
-            "Não foi possível ler os dados salvos. " +
-            "Seus dados antigos não foram apagados automaticamente."
-        );
-
+        window.__mfLoadDataError = true;
         return defaultData();
     }
 }
@@ -176,8 +171,22 @@ function estimateLocalStorageBytes() {
     return total;
 }
 
-function saveData() {
+function saveData(fromCloudPull = false) {
     try {
+        if (!fromCloudPull && data && typeof data === "object") {
+            const nowIso = new Date().toISOString();
+            data.settingsUpdatedAt = nowIso;
+            data.plansUpdatedAt = nowIso;
+            if (Array.isArray(data.transactions)) {
+                data.transactions.forEach(t => { if (t && !t.updatedAt) t.updatedAt = nowIso; });
+            }
+            if (Array.isArray(data.recurringBills)) {
+                data.recurringBills.forEach(b => { if (b && !b.updatedAt) b.updatedAt = nowIso; });
+            }
+            if (Array.isArray(data.customGoals)) {
+                data.customGoals.forEach(g => { if (g && !g.updatedAt) g.updatedAt = nowIso; });
+            }
+        }
         localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
         if (!quotaWarnedThisSession && estimateLocalStorageBytes() > 3.8 * 1024 * 1024) {
             quotaWarnedThisSession = true;

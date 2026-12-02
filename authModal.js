@@ -511,13 +511,24 @@
                     return;
                 }
 
-                const firstConfirm = window.confirm(
-                    "ATENÇÃO: Isso excluirá permanentemente sua conta na nuvem e TODOS os seus dados sincronizados (lançamentos, metas e configurações). Seus dados locais neste navegador não serão apagados automaticamente. Deseja continuar?"
+                const askConfirm = (title, message, confirmLabel) => {
+                    if (typeof window.showConfirmDialog === "function") {
+                        return window.showConfirmDialog({ title, message, confirmLabel, cancelLabel: "Cancelar", danger: true });
+                    }
+                    return Promise.resolve(window.confirm(message));
+                };
+
+                const firstConfirm = await askConfirm(
+                    "Excluir conta da nuvem?",
+                    "ATENÇÃO: Isso excluirá permanentemente sua conta na nuvem e TODOS os seus dados sincronizados (lançamentos, metas e configurações). Seus dados locais neste navegador não serão apagados automaticamente.",
+                    "Continuar"
                 );
                 if (!firstConfirm) return;
 
-                const secondConfirm = window.confirm(
-                    "Confirmação final: esta ação é irreversível. Tem certeza absoluta que deseja excluir sua conta da nuvem?"
+                const secondConfirm = await askConfirm(
+                    "Confirmação final",
+                    "Esta ação é irreversível. Tem certeza absoluta que deseja excluir sua conta da nuvem?",
+                    "Excluir definitivamente"
                 );
                 if (!secondConfirm) return;
 
