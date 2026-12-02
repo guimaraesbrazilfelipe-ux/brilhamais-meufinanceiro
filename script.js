@@ -372,9 +372,16 @@ function createId() {
 function getTombstones() {
     try {
         const raw = localStorage.getItem("brilhaCash_tombstones");
-        if (raw) return JSON.parse(raw);
+        if (raw) {
+            const parsed = JSON.parse(raw);
+            return {
+                txs: Array.isArray(parsed?.txs) ? parsed.txs : [],
+                bills: Array.isArray(parsed?.bills) ? parsed.bills : [],
+                goals: Array.isArray(parsed?.goals) ? parsed.goals : []
+            };
+        }
     } catch (e) {}
-    return { txs: [], bills: [] };
+    return { txs: [], bills: [], goals: [] };
 }
 
 function addTombstone(type, id) {
@@ -385,6 +392,8 @@ function addTombstone(type, id) {
             tb.txs.push(id);
         } else if (type === "bill" && !tb.bills.includes(id)) {
             tb.bills.push(id);
+        } else if (type === "goal" && !tb.goals.includes(id)) {
+            tb.goals.push(id);
         }
         localStorage.setItem("brilhaCash_tombstones", JSON.stringify(tb));
     } catch (e) {}
@@ -397,6 +406,8 @@ function removeTombstone(type, id) {
             tb.txs = tb.txs.filter(i => i !== id);
         } else if (type === "bill") {
             tb.bills = tb.bills.filter(i => i !== id);
+        } else if (type === "goal") {
+            tb.goals = tb.goals.filter(i => i !== id);
         }
         localStorage.setItem("brilhaCash_tombstones", JSON.stringify(tb));
     } catch (e) {}
@@ -2673,8 +2684,12 @@ function setupCustomGoals() {
             });
             if (!confirmed) return;
 
+            addTombstone("goal", id);
             data.customGoals = (data.customGoals || []).filter(g => g.id !== id);
             saveData();
+            if (window.MFAuth && typeof window.MFAuth.deleteCustomGoal === "function") {
+                window.MFAuth.deleteCustomGoal(id);
+            }
             if (window.MFAchievements && typeof window.MFAchievements.check === "function") {
                 window.MFAchievements.check();
             }

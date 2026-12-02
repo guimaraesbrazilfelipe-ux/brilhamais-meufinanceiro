@@ -24,9 +24,18 @@ CREATE TABLE IF NOT EXISTS public.user_settings (
     thirteenth_amount NUMERIC(12,2) DEFAULT 0 CHECK (thirteenth_amount >= 0),
     privacy_mode BOOLEAN DEFAULT FALSE,
     tutorial_completed BOOLEAN DEFAULT FALSE,
+    language TEXT DEFAULT 'auto',
+    currency TEXT DEFAULT 'auto',
+    notification_prefs JSONB DEFAULT '{}'::jsonb,
+    dashboard_layout JSONB DEFAULT '{}'::jsonb,
     created_at TIMESTAMPTZ DEFAULT NOW(),
     updated_at TIMESTAMPTZ DEFAULT NOW()
 );
+
+ALTER TABLE public.user_settings ADD COLUMN IF NOT EXISTS language TEXT DEFAULT 'auto';
+ALTER TABLE public.user_settings ADD COLUMN IF NOT EXISTS currency TEXT DEFAULT 'auto';
+ALTER TABLE public.user_settings ADD COLUMN IF NOT EXISTS notification_prefs JSONB DEFAULT '{}'::jsonb;
+ALTER TABLE public.user_settings ADD COLUMN IF NOT EXISTS dashboard_layout JSONB DEFAULT '{}'::jsonb;
 
 -- ------------------------------------------------------------------------------
 -- 2. TABELA: transactions
@@ -40,10 +49,22 @@ CREATE TABLE IF NOT EXISTS public.transactions (
     amount NUMERIC(12,2) NOT NULL CHECK (amount > 0),
     category TEXT NOT NULL,
     date DATE NOT NULL,
+    split_type TEXT NOT NULL DEFAULT 'individual' CHECK (split_type IN ('individual', 'shared_50', 'partner')),
     notes TEXT,
     created_at TIMESTAMPTZ DEFAULT NOW(),
     updated_at TIMESTAMPTZ DEFAULT NOW()
 );
+
+ALTER TABLE public.transactions ADD COLUMN IF NOT EXISTS split_type TEXT NOT NULL DEFAULT 'individual';
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint WHERE conname = 'transactions_split_type_check'
+    ) THEN
+        ALTER TABLE public.transactions
+            ADD CONSTRAINT transactions_split_type_check CHECK (split_type IN ('individual', 'shared_50', 'partner'));
+    END IF;
+END $$;
 
 CREATE INDEX IF NOT EXISTS idx_transactions_user_date ON public.transactions(user_id, date DESC);
 
@@ -105,6 +126,26 @@ CREATE TABLE IF NOT EXISTS public.monthly_plans (
 CREATE INDEX IF NOT EXISTS idx_monthly_plans_user_month ON public.monthly_plans(user_id, month_year);
 
 -- ------------------------------------------------------------------------------
+-- 5b. TABELA: custom_goals
+-- Metas financeiras personalizadas do usuário (reserva, viagem, compras, etc.)
+-- ------------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS public.custom_goals (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+    title TEXT NOT NULL,
+    icon TEXT DEFAULT '🎯',
+    purpose TEXT,
+    target_amount NUMERIC(12,2) NOT NULL CHECK (target_amount > 0),
+    current_amount NUMERIC(12,2) NOT NULL DEFAULT 0 CHECK (current_amount >= 0),
+    target_date DATE,
+    notified_milestones JSONB DEFAULT '{"half":false,"near":false,"complete":false,"deadline":false}'::jsonb,
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_custom_goals_user ON public.custom_goals(user_id);
+
+-- ------------------------------------------------------------------------------
 -- 6. TABELA: activity_logs
 -- Trilha de auditoria e rastreabilidade de ações do usuário
 -- ------------------------------------------------------------------------------
@@ -128,6 +169,7 @@ ALTER TABLE public.transactions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.recurring_bills ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.recurring_bill_records ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.monthly_plans ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.custom_goals ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.activity_logs ENABLE ROW LEVEL SECURITY;
 
 -- ------------------------------------------------------------------------------
@@ -165,6 +207,12 @@ CREATE POLICY "recurring_bill_records_policy" ON public.recurring_bill_records
 
 DROP POLICY IF EXISTS "monthly_plans_policy" ON public.monthly_plans;
 CREATE POLICY "monthly_plans_policy" ON public.monthly_plans
+    FOR ALL
+    USING (auth.uid() = user_id)
+    WITH CHECK (auth.uid() = user_id);
+
+DROP POLICY IF EXISTS "custom_goals_policy" ON public.custom_goals;
+CREATE POLICY "custom_goals_policy" ON public.custom_goals
     FOR ALL
     USING (auth.uid() = user_id)
     WITH CHECK (auth.uid() = user_id);

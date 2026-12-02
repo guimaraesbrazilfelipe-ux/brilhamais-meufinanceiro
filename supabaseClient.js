@@ -510,14 +510,27 @@ async function pullCloudDataToLocal() {
             .from("monthly_plans")
             .select("*");
 
+        // 6. Metas Personalizadas
+        const { data: customGoals } = await supabaseClient
+            .from("custom_goals")
+            .select("*")
+            .order("created_at", { ascending: false });
+
         const tombstones = (window.MFTombstones && typeof window.MFTombstones.get === "function")
             ? window.MFTombstones.get()
             : (() => {
                 try {
                     const raw = localStorage.getItem("brilhaCash_tombstones");
-                    if (raw) return JSON.parse(raw);
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        return {
+                            txs: Array.isArray(parsed?.txs) ? parsed.txs : [],
+                            bills: Array.isArray(parsed?.bills) ? parsed.bills : [],
+                            goals: Array.isArray(parsed?.goals) ? parsed.goals : []
+                        };
+                    }
                 } catch (e) {}
-                return { txs: [], bills: [] };
+                return { txs: [], bills: [], goals: [] };
             })();
 
         if (window.data) {
@@ -532,6 +545,10 @@ async function pullCloudDataToLocal() {
                     has13th: Boolean(settings.has_13th),
                     thirteenthAmount: Number(settings.thirteenth_amount || 0)
                 };
+                window.data.preferences = {
+                    language: settings.language || "auto",
+                    currency: settings.currency || "auto"
+                };
             }
 
             if (Array.isArray(txs)) {
@@ -544,6 +561,7 @@ async function pullCloudDataToLocal() {
                         amount: Number(t.amount),
                         category: t.category,
                         date: t.date,
+                        splitType: t.split_type || "individual",
                         notes: t.notes || ""
                     }));
             }
@@ -597,6 +615,25 @@ async function pullCloudDataToLocal() {
                 });
             }
 
+            if (Array.isArray(customGoals)) {
+                const goalTombstones = Array.isArray(tombstones.goals) ? tombstones.goals : [];
+                window.data.customGoals = customGoals
+                    .filter(g => !goalTombstones.includes(g.id))
+                    .map(g => ({
+                        id: g.id,
+                        title: g.title,
+                        icon: g.icon || "🎯",
+                        purpose: g.purpose || "other",
+                        targetAmount: Number(g.target_amount || 0),
+                        currentAmount: Number(g.current_amount || 0),
+                        targetDate: g.target_date || "",
+                        notifiedMilestones: (g.notified_milestones && typeof g.notified_milestones === "object")
+                            ? g.notified_milestones
+                            : { half: false, near: false, complete: false, deadline: false },
+                        createdAt: g.created_at || new Date().toISOString()
+                    }));
+            }
+
             // Salva no cache local para navegação offline fluida
             if (typeof window.saveData === "function") {
                 window.saveData();
@@ -607,6 +644,24 @@ async function pullCloudDataToLocal() {
     }
 }
 
+const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+function ensureUuid(item) {
+    if (item && typeof item.id === "string" && UUID_REGEX.test(item.id)) {
+        return item.id;
+    }
+    const newId = (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function")
+        ? crypto.randomUUID()
+        : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
+            const r = (Math.random() * 16) | 0;
+            const v = c === "x" ? r : (r & 0x3) | 0x8;
+            return v.toString(16);
+        });
+    if (item && typeof item === "object") {
+        item.id = newId;
+    }
+    return newId;
+}
+
 // Envia dados locais para a nuvem
 async function pushAllLocalDataToCloud(userId, localData) {
     if (!supabaseClient || !userId || !localData) return;
@@ -614,6 +669,7 @@ async function pushAllLocalDataToCloud(userId, localData) {
     try {
         // 1. user_settings
         const sc = localData.salaryConfig || {};
+        const prefs = localData.preferences || {};
         await supabaseClient.from("user_settings").upsert({
             user_id: userId,
             salary_amount: Number(sc.amount || 0),
@@ -624,6 +680,8 @@ async function pushAllLocalDataToCloud(userId, localData) {
             auto_deposit: sc.autoDeposit !== false,
             has_13th: Boolean(sc.has13th),
             thirteenth_amount: Number(sc.thirteenthAmount || 0),
+            language: prefs.language || "auto",
+            currency: prefs.currency || "auto",
             updated_at: new Date().toISOString()
         });
 
@@ -633,62 +691,169 @@ async function pushAllLocalDataToCloud(userId, localData) {
             : (() => {
                 try {
                     const raw = localStorage.getItem("brilhaCash_tombstones");
-                    if (raw) return JSON.parse(raw);
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        return {
+                            txs: Array.isArray(parsed?.txs) ? parsed.txs : [],
+                            bills: Array.isArray(parsed?.bills) ? parsed.bills : [],
+                            goals: Array.isArray(parsed?.goals) ? parsed.goals : []
+                        };
+                    }
                 } catch (e) {}
-                return { txs: [], bills: [] };
+                return { txs: [], bills: [], goals: [] };
             })();
 
-        if (Array.isArray(tombstones.txs) && tombstones.txs.length > 0) {
-            await supabaseClient.from("transactions").delete().in("id", tombstones.txs);
-            tombstones.txs.forEach(id => {
-                if (window.MFTombstones) window.MFTombstones.remove("tx", id);
-            });
+        const validTxTombstones = (tombstones.txs || []).filter(id => UUID_REGEX.test(String(id)));
+        if (validTxTombstones.length > 0) {
+            await supabaseClient.from("transactions").delete().in("id", validTxTombstones);
         }
+        (tombstones.txs || []).forEach(id => {
+            if (window.MFTombstones) window.MFTombstones.remove("tx", id);
+        });
 
-        if (Array.isArray(tombstones.bills) && tombstones.bills.length > 0) {
-            await supabaseClient.from("recurring_bill_records").delete().in("recurring_bill_id", tombstones.bills);
-            await supabaseClient.from("recurring_bills").delete().in("id", tombstones.bills);
-            tombstones.bills.forEach(id => {
-                if (window.MFTombstones) window.MFTombstones.remove("bill", id);
-            });
+        const validBillTombstones = (tombstones.bills || []).filter(id => UUID_REGEX.test(String(id)));
+        if (validBillTombstones.length > 0) {
+            await supabaseClient.from("recurring_bill_records").delete().in("recurring_bill_id", validBillTombstones);
+            await supabaseClient.from("recurring_bills").delete().in("id", validBillTombstones);
         }
+        (tombstones.bills || []).forEach(id => {
+            if (window.MFTombstones) window.MFTombstones.remove("bill", id);
+        });
+
+        const validGoalTombstones = (tombstones.goals || []).filter(id => UUID_REGEX.test(String(id)));
+        if (validGoalTombstones.length > 0) {
+            await supabaseClient.from("custom_goals").delete().in("id", validGoalTombstones);
+        }
+        (tombstones.goals || []).forEach(id => {
+            if (window.MFTombstones) window.MFTombstones.remove("goal", id);
+        });
 
         // 3. transactions
         if (Array.isArray(localData.transactions) && localData.transactions.length > 0) {
-            const txRows = localData.transactions.map(t => ({
-                id: (t.id && t.id.length >= 32) ? t.id : undefined, // usa UUID se válido
-                user_id: userId,
-                type: t.type,
-                description: t.description,
-                amount: Number(t.amount),
-                category: t.category,
-                date: t.date,
-                notes: t.notes || null
-            }));
-            await supabaseClient.from("transactions").upsert(txRows);
+            const txRows = localData.transactions
+                .filter(t => Number(t.amount) > 0 && t.date)
+                .map(t => ({
+                    id: ensureUuid(t),
+                    user_id: userId,
+                    type: t.type,
+                    description: t.description,
+                    amount: Number(t.amount),
+                    category: t.category,
+                    date: t.date,
+                    split_type: t.splitType || "individual",
+                    notes: t.notes || null
+                }));
+            if (txRows.length > 0) {
+                await supabaseClient.from("transactions").upsert(txRows);
+            }
         } else if (Array.isArray(localData.transactions) && localData.transactions.length === 0) {
-            // Se o usuário apagou todos os lançamentos locais, limpa na nuvem
             await supabaseClient.from("transactions").delete().eq("user_id", userId);
         }
 
-        // 4. recurring_bills
+        // 4. recurring_bills + recurring_bill_records
         if (Array.isArray(localData.recurringBills) && localData.recurringBills.length > 0) {
-            const billRows = localData.recurringBills.map(b => ({
-                id: (b.id && b.id.length >= 32) ? b.id : undefined,
-                user_id: userId,
-                name: b.name,
-                amount: Number(b.amount),
-                start_date: b.startDate,
-                due_day: Number(b.dueDay || 1),
-                subscription_time: (b.subscriptionTime || "09:00") + ":00",
-                frequency: b.frequency || "monthly",
-                category: b.category,
-                is_variable: Boolean(b.isVariable)
-            }));
-            await supabaseClient.from("recurring_bills").upsert(billRows);
+            const billRows = [];
+            const recordRows = [];
+
+            localData.recurringBills.forEach(b => {
+                if (!(Number(b.amount) > 0) || !b.startDate) return;
+                const billId = ensureUuid(b);
+                billRows.push({
+                    id: billId,
+                    user_id: userId,
+                    name: b.name,
+                    amount: Number(b.amount),
+                    start_date: b.startDate,
+                    due_day: Number(b.dueDay || 1),
+                    subscription_time: (b.subscriptionTime || "09:00").slice(0, 5) + ":00",
+                    frequency: b.frequency || "monthly",
+                    category: b.category,
+                    is_variable: Boolean(b.isVariable)
+                });
+
+                const monthlyAmounts = (b.monthlyAmounts && typeof b.monthlyAmounts === "object") ? b.monthlyAmounts : {};
+                const paidMonths = Array.isArray(b.paidMonths) ? b.paidMonths : [];
+                const paidDates = Array.isArray(b.paidDates) ? b.paidDates : [];
+                const monthsSet = new Set([...Object.keys(monthlyAmounts), ...paidMonths]);
+
+                monthsSet.forEach(monthYear => {
+                    if (!/^\d{4}-\d{2}$/.test(monthYear)) return;
+                    const paidIdx = paidMonths.indexOf(monthYear);
+                    const isPaid = paidIdx !== -1;
+                    const paidDate = (isPaid && paidDates[paidIdx]) ? paidDates[paidIdx] : null;
+                    const rawAmt = monthlyAmounts[monthYear];
+                    const amt = (rawAmt !== undefined && rawAmt !== null && Number(rawAmt) > 0) ? Number(rawAmt) : null;
+
+                    recordRows.push({
+                        recurring_bill_id: billId,
+                        user_id: userId,
+                        month_year: monthYear,
+                        amount: amt,
+                        is_paid: isPaid,
+                        paid_date: paidDate
+                    });
+                });
+            });
+
+            if (billRows.length > 0) {
+                await supabaseClient.from("recurring_bills").upsert(billRows);
+            }
+            if (recordRows.length > 0) {
+                await supabaseClient.from("recurring_bill_records").upsert(recordRows, {
+                    onConflict: "recurring_bill_id,month_year"
+                });
+            }
         } else if (Array.isArray(localData.recurringBills) && localData.recurringBills.length === 0) {
             await supabaseClient.from("recurring_bill_records").delete().eq("user_id", userId);
             await supabaseClient.from("recurring_bills").delete().eq("user_id", userId);
+        }
+
+        // 5. monthly_plans (salaries, budgets, goals)
+        const salaries = (localData.salaries && typeof localData.salaries === "object") ? localData.salaries : {};
+        const budgets = (localData.budgets && typeof localData.budgets === "object") ? localData.budgets : {};
+        const goals = (localData.goals && typeof localData.goals === "object") ? localData.goals : {};
+        const planMonths = new Set([...Object.keys(salaries), ...Object.keys(budgets), ...Object.keys(goals)]);
+        const planRows = [];
+        planMonths.forEach(monthYear => {
+            if (!/^\d{4}-\d{2}$/.test(monthYear)) return;
+            planRows.push({
+                user_id: userId,
+                month_year: monthYear,
+                salary_override: salaries[monthYear] !== undefined ? Number(salaries[monthYear]) : null,
+                budget_limit: budgets[monthYear] !== undefined ? Number(budgets[monthYear]) : null,
+                savings_goal: goals[monthYear] !== undefined ? Number(goals[monthYear]) : null,
+                updated_at: new Date().toISOString()
+            });
+        });
+        if (planRows.length > 0) {
+            await supabaseClient.from("monthly_plans").upsert(planRows, {
+                onConflict: "user_id,month_year"
+            });
+        }
+
+        // 6. custom_goals
+        if (Array.isArray(localData.customGoals) && localData.customGoals.length > 0) {
+            const goalRows = localData.customGoals
+                .filter(g => g && g.title && Number(g.targetAmount) > 0)
+                .map(g => ({
+                    id: ensureUuid(g),
+                    user_id: userId,
+                    title: g.title,
+                    icon: g.icon || "🎯",
+                    purpose: g.purpose || "other",
+                    target_amount: Number(g.targetAmount),
+                    current_amount: Math.max(0, Number(g.currentAmount || 0)),
+                    target_date: g.targetDate || null,
+                    notified_milestones: (g.notifiedMilestones && typeof g.notifiedMilestones === "object")
+                        ? g.notifiedMilestones
+                        : { half: false, near: false, complete: false, deadline: false },
+                    updated_at: new Date().toISOString()
+                }));
+            if (goalRows.length > 0) {
+                await supabaseClient.from("custom_goals").upsert(goalRows);
+            }
+        } else if (Array.isArray(localData.customGoals) && localData.customGoals.length === 0) {
+            await supabaseClient.from("custom_goals").delete().eq("user_id", userId);
         }
     } catch (e) {
         console.error("Erro ao enviar dados locais para nuvem:", e);
@@ -721,6 +886,20 @@ async function deleteCloudRecurringBill(billId) {
     }
 }
 
+async function deleteCloudCustomGoal(goalId) {
+    if (!supabaseClient || !currentUser || !goalId) return;
+    try {
+        if (UUID_REGEX.test(String(goalId))) {
+            await supabaseClient.from("custom_goals").delete().eq("id", goalId);
+        }
+        if (window.MFTombstones && typeof window.MFTombstones.remove === "function") {
+            window.MFTombstones.remove("goal", goalId);
+        }
+    } catch (err) {
+        console.warn("Aviso ao excluir meta personalizada no Supabase:", err);
+    }
+}
+
 async function clearAllCloudData() {
     if (!supabaseClient || !currentUser) return;
     const userId = currentUser.id;
@@ -729,6 +908,7 @@ async function clearAllCloudData() {
         await supabaseClient.from("recurring_bills").delete().eq("user_id", userId);
         await supabaseClient.from("transactions").delete().eq("user_id", userId);
         await supabaseClient.from("monthly_plans").delete().eq("user_id", userId);
+        await supabaseClient.from("custom_goals").delete().eq("user_id", userId);
         await supabaseClient.from("user_settings").delete().eq("user_id", userId);
         try {
             localStorage.removeItem("brilhaCash_tombstones");
@@ -795,5 +975,6 @@ window.MFAuth = {
     pullData: pullCloudDataToLocal,
     deleteTransaction: deleteCloudTransaction,
     deleteRecurringBill: deleteCloudRecurringBill,
+    deleteCustomGoal: deleteCloudCustomGoal,
     clearAllCloudData: clearAllCloudData
 };
