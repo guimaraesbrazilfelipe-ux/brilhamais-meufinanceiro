@@ -259,7 +259,7 @@
         });
 
         // Cloudflare Turnstile (Anti-Bot)
-        const TURNSTILE_SITE_KEY = "0x4AAAAAAGdIfwAaUNmdEAHn";
+        const TURNSTILE_SITE_KEY = "0x4AAAAAAGdlfwAaUNmdEAHn";
         let turnstileSignInId = null;
         let turnstileSignUpId = null;
         let turnstileTokens = { signin: "", signup: "" };
@@ -287,6 +287,7 @@
         }
 
         function ensureTurnstileLoaded() {
+            if (window.location.protocol === "file:") return;
             if (window.turnstile) {
                 renderTurnstileWidgets();
                 return;

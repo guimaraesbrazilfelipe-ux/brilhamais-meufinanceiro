@@ -97,7 +97,11 @@ try {
 
     # Unit tests on index.html
     $null = Send-CDP ($msgId++) "Page.navigate" @{ url = "file:///$cwd/index.html" }
-    Start-Sleep -Milliseconds 700
+    for ($w = 0; $w -lt 20; $w++) {
+        Start-Sleep -Milliseconds 250
+        $chk = Send-CDP ($msgId++) "Runtime.evaluate" @{ expression = "document.readyState === 'complete' && typeof suggestCategoryFromText === 'function'"; returnByValue = $true }
+        if ($chk.result.result.value -eq $true) { break }
+    }
     Write-Host "[INFO] Running unit tests..."; $unitJs = [System.IO.File]::ReadAllText((Resolve-Path 'tests/unit-tests.js').Path)
     $unitRes = Send-CDP ($msgId++) "Runtime.evaluate" @{ expression = $unitJs; returnByValue = $true }
     $unitJson = $unitRes.result.result.value | ConvertFrom-Json
