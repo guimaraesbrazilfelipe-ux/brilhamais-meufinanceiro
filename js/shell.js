@@ -75,7 +75,9 @@
     mount.innerHTML = `
         <div class="sidebar-header">
             <a href="index.html" class="brand">
-                <span class="brand-icon">₿</span>
+                <span class="brand-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></svg>
+                </span>
                 <span class="brand-text">Brilha<span class="brand-accent">Cash</span></span>
             </a>
             <button type="button" class="sidebar-toggle-btn header-toggle-btn" id="headerSidebarToggleBtn" aria-label="Minimizar menu lateral" title="Minimizar menu lateral (Ctrl+B)">
@@ -114,8 +116,8 @@
     if (!document.getElementById("mobileBottomNav")) {
         const bottomItems = [
             { href: "index.html", label: "Início", icon: NAV_ITEMS[0].icon },
-            { href: "lancamentos.html", label: "Lançar", icon: NAV_ITEMS[1].icon },
             { href: "contas-fixas.html", label: "Contas", icon: NAV_ITEMS[2].icon },
+            { href: "lancamentos.html", label: "Novo lançamento", isFab: true, icon: '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>' },
             { href: "agenda.html", label: "Agenda", icon: NAV_ITEMS[3].icon },
             { href: "planejamento.html", label: "Planos", icon: NAV_ITEMS[6].icon }
         ];
@@ -125,7 +127,8 @@
         bNav.setAttribute("aria-label", "Navegação rápida mobile");
         bNav.innerHTML = bottomItems.map((it) => {
             const activeCls = normalized === it.href ? " active" : "";
-            return `<a href="${it.href}" class="mobile-bottom-link${activeCls}"><span class="mobile-bottom-icon" aria-hidden="true">${it.icon}</span><span class="mobile-bottom-label">${it.label}</span></a>`;
+            const fabCls = it.isFab ? " is-fab" : "";
+            return `<a href="${it.href}" class="mobile-bottom-link${activeCls}${fabCls}" aria-label="${it.label}"><span class="mobile-bottom-icon" aria-hidden="true">${it.icon}</span><span class="mobile-bottom-label">${it.label}</span></a>`;
         }).join("");
         document.body.appendChild(bNav);
     }
