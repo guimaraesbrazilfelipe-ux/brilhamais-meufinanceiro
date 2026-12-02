@@ -8,6 +8,9 @@
     const typeFilter = $("#typeFilter");
     const type = typeFilter ? typeFilter.value : "todos";
 
+    const walletFilter = $("#walletFilter");
+    const walletVal = walletFilter ? walletFilter.value : "todas";
+
     // Se estiver na Visão Geral (dashboard), limita automaticamente aos lançamentos mais recentes
     const isDashboard = !$("#searchTransactions");
 
@@ -25,7 +28,10 @@
             const matchesType =
                 type === "todos" || transaction.type === type;
 
-            return matchesSearch && matchesType;
+            const matchesWallet =
+                walletVal === "todas" || (transaction.wallet || "conta") === walletVal;
+
+            return matchesSearch && matchesType && matchesWallet;
         })
         .sort((a, b) => {
             return b.date.localeCompare(a.date) ||
@@ -47,6 +53,10 @@
         list.innerHTML = visible.map((transaction) => {
             const isIncome = transaction.type === "receita";
             const icon = CATEGORY_ICONS[transaction.category] || "📦";
+            const wInfo = (typeof getWalletInfo === "function") ? getWalletInfo(transaction.wallet || "conta") : { icon: "🏦", label: "Conta" };
+            const seriesBtn = transaction.installmentGroupId
+                ? `<button type="button" class="btn-action delete btn-delete-series-pill" data-action="delete-series" data-group="${escapeHTML(transaction.installmentGroupId)}" title="Excluir toda a série parcelada" aria-label="Excluir série parcelada">🗑️ Série</button>`
+                : "";
 
             return `
                 <div class="transaction-item">
@@ -57,7 +67,8 @@
 
                         <p>
                             ${escapeHTML(transaction.category)} ·
-                            ${formatDate(transaction.date)}
+                            ${formatDate(transaction.date)} ·
+                            <span>${wInfo.icon} ${escapeHTML(wInfo.label)}</span>
                         </p>
                     </div>
 
@@ -88,6 +99,7 @@
                                 aria-label="Excluir lançamento">
                                 🗑
                             </button>
+                            ${seriesBtn}
                         </div>
                     </div>
                 </div>
@@ -219,6 +231,10 @@ function renderCategoryBudgets(monthStr) {
         const isWarn = !isOver && pct >= 80;
         const fillClass = isOver ? "danger" : (isWarn ? "warn" : "ok");
         const icon = (typeof CATEGORY_ICONS !== "undefined" && CATEGORY_ICONS[cat]) ? CATEGORY_ICONS[cat] : "📦";
+
+        if (pct >= 80 && m === currentMonth() && window.MFNotifications && typeof window.MFNotifications.onBudgetAlert === "function") {
+            window.MFNotifications.onBudgetAlert(`Categoria: ${cat}`, pct);
+        }
 
         return `
             <div class="cat-budget-item">
@@ -403,7 +419,9 @@ function renderCustomGoals() {
             } else if (diffDays === 0) {
                 daysText = "⏳ Vence hoje!";
             } else {
-                daysText = `⏳ Faltam ${diffDays} dia(s)`;
+                const monthsLeft = Math.max(1, Math.ceil(diffDays / 30));
+                const perMonth = remaining / monthsLeft;
+                daysText = `⏳ Faltam ${diffDays} dia(s) · Guardar ~${money(perMonth)}/mês`;
             }
         }
 

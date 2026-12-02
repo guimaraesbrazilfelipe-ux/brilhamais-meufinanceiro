@@ -38,11 +38,13 @@
         assertTrue(!escaped.includes("<") && !escaped.includes(">"), "Não pode conter < ou >");
     });
 
-    test("sumTransactions soma receitas e despesas isoladamente", () => {
+    test("sumTransactions soma receitas e despesas e ignora transferências", () => {
         const txs = [
-            { type: "receita", amount: 1500 },
-            { type: "despesa", amount: 200 },
-            { type: "despesa", amount: 50.5 }
+            { type: "receita", amount: 1500, category: "Salário" },
+            { type: "receita", amount: 500, category: "Transferência entre carteiras" },
+            { type: "despesa", amount: 200, category: "Alimentação" },
+            { type: "despesa", amount: 500, category: "Transferência entre carteiras" },
+            { type: "despesa", amount: 50.5, category: "Outros" }
         ];
         assertEqual(sumTransactions(txs, "receita"), 1500);
         assertEqual(sumTransactions(txs, "despesa"), 250.5);

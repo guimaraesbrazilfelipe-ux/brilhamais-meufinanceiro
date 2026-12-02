@@ -238,6 +238,37 @@ async function deleteTransaction(id) {
     showToast("Lançamento excluído.");
 }
 
+async function deleteTransactionSeries(groupId) {
+    if (!groupId) return;
+    const targets = data.transactions.filter((t) => t.installmentGroupId === groupId);
+    if (!targets.length) return;
+
+    const confirmed = await showConfirmDialog({
+        title: "Excluir toda a série parcelada?",
+        message: `Deseja excluir todas as ${targets.length} parcelas desta compra?`,
+        confirmLabel: `Excluir ${targets.length} parcelas`
+    });
+    if (!confirmed) return;
+
+    const previous = data.transactions;
+    const targetIds = new Set(targets.map((t) => t.id));
+    data.transactions = previous.filter((t) => !targetIds.has(t.id));
+    targets.forEach((t) => addTombstone("tx", t.id));
+
+    if (!saveData()) {
+        data.transactions = previous;
+        targets.forEach((t) => removeTombstone("tx", t.id));
+        return;
+    }
+
+    if (window.MFAuth && typeof window.MFAuth.deleteTransaction === "function") {
+        targets.forEach((t) => window.MFAuth.deleteTransaction(t.id));
+    }
+
+    renderAll();
+    showToast(`Série com ${targets.length} parcelas excluída.`);
+}
+
 function handleTransactionSubmit(event) {
     event.preventDefault();
 
@@ -1521,6 +1552,67 @@ function init() {
         typeFilter.addEventListener("change", renderTransactions);
     }
 
+    const walletFilter = $("#walletFilter");
+    if (walletFilter) {
+        walletFilter.addEventListener("change", renderTransactions);
+    }
+
+    const walletTransferForm = $("#walletTransferForm");
+    if (walletTransferForm) {
+        walletTransferForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const fromWallet = $("#transferFromWallet")?.value || "conta";
+            const toWallet = $("#transferToWallet")?.value || "reserva";
+            const amount = Number($("#transferAmount")?.value || 0);
+
+            if (fromWallet === toWallet) {
+                showToast("Escolha carteiras diferentes para transferir.");
+                return;
+            }
+            if (!Number.isFinite(amount) || amount <= 0 || amount > 100000000) {
+                showToast("Informe um valor válido para transferência.");
+                return;
+            }
+
+            const fromInfo = typeof getWalletInfo === "function" ? getWalletInfo(fromWallet) : { label: fromWallet };
+            const toInfo = typeof getWalletInfo === "function" ? getWalletInfo(toWallet) : { label: toWallet };
+            const date = todayISO();
+            const nowIso = new Date().toISOString();
+
+            data.transactions.push(
+                {
+                    id: createId(),
+                    type: "despesa",
+                    description: `Transferência para ${toInfo.label}`,
+                    amount,
+                    category: "Transferência entre carteiras",
+                    date,
+                    notes: `${fromInfo.label} → ${toInfo.label}`,
+                    splitType: "individual",
+                    wallet: fromWallet,
+                    updatedAt: nowIso
+                },
+                {
+                    id: createId(),
+                    type: "receita",
+                    description: `Transferência de ${fromInfo.label}`,
+                    amount,
+                    category: "Transferência entre carteiras",
+                    date,
+                    notes: `${fromInfo.label} → ${toInfo.label}`,
+                    splitType: "individual",
+                    wallet: toWallet,
+                    updatedAt: nowIso
+                }
+            );
+
+            if (!saveData()) return;
+            if ($("#transferAmount")) $("#transferAmount").value = "";
+            renderAll();
+            showToast(`Transferência de ${money(amount)} concluída!`);
+        });
+    }
+
     // Filtro customizado
     const filterControl = $("#typeFilterControl");
     const filterButton = $("#typeFilterButton");
@@ -1639,6 +1731,10 @@ function init() {
 
             if (action === "delete") {
                 deleteTransaction(id);
+            }
+
+            if (action === "delete-series") {
+                deleteTransactionSeries(button.dataset.group);
             }
         });
     }

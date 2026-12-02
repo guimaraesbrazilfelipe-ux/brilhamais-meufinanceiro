@@ -18,11 +18,11 @@
     <meta property="og:image" content="icons/icon-512.png">
     <meta name="twitter:card" content="summary_large_image">
 
-    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon.png?v=62">
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon.png?v=63">
     <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=62">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=63">
     <link rel="manifest" href="manifest.json">
-    <link rel="stylesheet" href="style1.css?v=62">
+    <link rel="stylesheet" href="style1.css?v=63">
     <script src="sidebarInit.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js" integrity="sha384-2zrRDgDHSYB/GN3nFW3fsZXoxEhKIr3N2h63Tc6DEOB9JJdFIu8xMJT2Cph/gBil" crossorigin="anonymous"></script>
     <script src="js/shell.js" defer></script>
@@ -514,6 +514,41 @@
                 </form>
             </section>
 
+            <!-- Transferência rápida entre carteiras -->
+            <section class="panel wallet-transfer-panel" id="walletTransferPanel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>🔄 Transferir entre carteiras</h2>
+                        <p>Mova valores entre Conta, Cartão, Dinheiro/Pix ou Reserva sem distorcer seus gastos ou receitas.</p>
+                    </div>
+                </div>
+                <form id="walletTransferForm" class="inline-form">
+                    <div class="field">
+                        <label for="transferFromWallet">De</label>
+                        <select id="transferFromWallet" required>
+                            <option value="conta" selected>🏦 Conta Corrente</option>
+                            <option value="dinheiro">💵 Dinheiro / Pix</option>
+                            <option value="reserva">💎 Reserva / Invest.</option>
+                            <option value="cartao">💳 Cartão de Crédito</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="transferToWallet">Para</label>
+                        <select id="transferToWallet" required>
+                            <option value="reserva" selected>💎 Reserva / Invest.</option>
+                            <option value="conta">🏦 Conta Corrente</option>
+                            <option value="dinheiro">💵 Dinheiro / Pix</option>
+                            <option value="cartao">💳 Cartão de Crédito</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="transferAmount">Valor (R$)</label>
+                        <input type="number" id="transferAmount" min="0.01" max="100000000" step="0.01" placeholder="Ex.: 200,00" required>
+                    </div>
+                    <button type="submit" class="button button-secondary">Transferir</button>
+                </form>
+            </section>
+
             <!-- Lista de Lançamentos Recentes -->
             <article class="panel">
                 <div class="panel-heading">
@@ -570,6 +605,13 @@
                             </button>
                         </div>
                     </div>
+                    <select id="walletFilter" class="wallet-filter-select" aria-label="Filtrar por carteira">
+                        <option value="todas" selected>🏦 Todas as carteiras</option>
+                        <option value="conta">🏦 Conta Corrente</option>
+                        <option value="cartao">💳 Cartão de Crédito</option>
+                        <option value="dinheiro">💵 Dinheiro / Pix</option>
+                        <option value="reserva">💎 Reserva / Invest.</option>
+                    </select>
                 </div>
 
                 <div id="transactionList" class="transaction-list"></div>

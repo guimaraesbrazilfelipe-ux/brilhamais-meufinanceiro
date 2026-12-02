@@ -281,7 +281,7 @@ function getPeriodSummary(periodType = "month", value = null) {
 
 function sumTransactions(transactions, type) {
     return transactions
-        .filter((transaction) => transaction.type === type)
+        .filter((transaction) => transaction.type === type && transaction.category !== "Transferência entre carteiras")
         .reduce((total, transaction) => total + transaction.amount, 0);
 }
 
@@ -296,7 +296,7 @@ function getMonthlySummary(month) {
         .reduce((sum, t) => sum + t.amount, 0);
 
     const otherExtraIncome = transactions
-        .filter((t) => t.type === "receita" && t.category !== "Salário")
+        .filter((t) => t.type === "receita" && t.category !== "Salário" && t.category !== "Transferência entre carteiras")
         .reduce((sum, t) => sum + t.amount, 0);
 
     const effectiveSalary = salaryFromTransactions > 0 ? salaryFromTransactions : salaryConfig;
