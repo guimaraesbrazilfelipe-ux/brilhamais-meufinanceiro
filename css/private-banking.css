@@ -118,12 +118,16 @@ body::before {
 
 /* Superfícies & Cards (Vidro escuro + hairline + inset highlight) */
 .panel,
+.planning-card,
 .summary-card,
 .custom-goal-card,
 .wallet-mini-card,
 .cat-budget-item,
 .context-insight-card,
-.pb-hero-card {
+.pb-hero-card,
+.user-profile-dropdown,
+.auth-modal-card,
+.confirm-dialog-card {
     background: linear-gradient(165deg, rgba(20, 20, 27, 0.94) 0%, rgba(14, 14, 19, 0.98) 100%) !important;
     border: 1px solid var(--pb-border) !important;
     border-radius: 20px !important;

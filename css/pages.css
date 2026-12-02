@@ -1845,7 +1845,7 @@
     font-size: 14px !important;
     box-sizing: border-box !important;
     width: 100% !important;
-    background: #141f33 !important;
+    background: #14141B !important;
     border: 1px solid rgba(255, 255, 255, 0.1) !important;
     color: #f8fafc !important;
     transition: all 0.2s ease !important;
@@ -1940,7 +1940,7 @@
 .salary-calc-card {
     position: relative;
     z-index: 10;
-    background: linear-gradient(145deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.95) 100%);
+    background: linear-gradient(145deg, rgba(26, 26, 35, 0.7) 0%, rgba(14, 14, 19, 0.95) 100%);
     border: 1px solid rgba(255, 255, 255, 0.25);
     border-radius: 14px;
     padding: 18px 20px;
@@ -2899,7 +2899,7 @@
     gap: 6px;
     margin-bottom: 22px;
     padding: 5px;
-    background: rgba(15, 23, 42, 0.6);
+    background: rgba(14, 14, 19, 0.6);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 12px;
     overflow-x: auto;
@@ -3014,7 +3014,7 @@
    QUADRO DE PROJEÃ‡ÃƒO FINANCEIRA (REALIZADO VS PROJETADO)
    ============================================================ */
 .projection-summary-panel {
-    background: linear-gradient(180deg, rgba(24, 35, 56, 0.95), rgba(16, 24, 39, 0.98)) !important;
+    background: linear-gradient(180deg, rgba(24, 35, 56, 0.95), rgba(14, 14, 19, 0.98)) !important;
     border: 1px solid rgba(255, 255, 255, 0.28) !important;
     box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
     margin-bottom: 24px;
@@ -3381,7 +3381,7 @@
     top: calc(100% + 8px);
     right: 0;
     width: 230px;
-    background: #141f33;
+    background: #14141B;
     border: 1px solid var(--border);
     border-radius: 12px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.05);
@@ -5514,7 +5514,7 @@
 
 /* 1. TermÃ´metro DiÃ¡rio de Gastos */
 .thermometer-card-inner {
-    background: linear-gradient(135deg, rgba(20, 31, 51, 0.95), rgba(16, 24, 39, 0.95));
+    background: linear-gradient(135deg, rgba(20, 20, 27, 0.95), rgba(14, 14, 19, 0.95));
     border: 1px solid rgba(255, 255, 255, 0.28);
     border-radius: 16px;
     padding: 18px 22px;
@@ -5612,7 +5612,7 @@
 
 /* 2. Radar de Saldo Futuro */
 .radar-card-inner {
-    background: linear-gradient(135deg, rgba(20, 31, 51, 0.95), rgba(16, 24, 39, 0.95));
+    background: linear-gradient(135deg, rgba(20, 20, 27, 0.95), rgba(14, 14, 19, 0.95));
     border: 1px solid rgba(255, 255, 255, 0.28);
     border-radius: 18px;
     padding: 22px 24px;
@@ -5725,7 +5725,7 @@
 
 /* 3. Acerto de Contas & FinanÃ§as Compartilhadas */
 .split-card-inner {
-    background: linear-gradient(135deg, rgba(20, 31, 51, 0.95), rgba(16, 24, 39, 0.95));
+    background: linear-gradient(135deg, rgba(20, 20, 27, 0.95), rgba(14, 14, 19, 0.95));
     border: 1px solid rgba(255, 255, 255, 0.28);
     border-radius: 18px;
     padding: 22px 24px;
@@ -5854,7 +5854,7 @@
 }
 
 .app-lock-card {
-    background: #141f33;
+    background: #14141B;
     border: 1px solid rgba(255, 255, 255, 0.45);
     border-radius: 24px;
     padding: 32px 28px;
@@ -6800,7 +6800,7 @@
 }
 
 .goal-icon-chip {
-    background: rgba(15, 23, 42, 0.7);
+    background: rgba(14, 14, 19, 0.7);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 10px;
     padding: 7px 12px;

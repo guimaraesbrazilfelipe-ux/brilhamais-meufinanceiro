@@ -343,7 +343,7 @@
         bottom: auto !important;
         right: auto !important;
         width: min(340px, 92vw) !important;
-        background: #141f33 !important;
+        background: #14141B !important;
         border: 1px solid rgba(255, 255, 255, 0.45) !important;
         border-radius: 20px !important;
         padding: 18px 16px !important;
@@ -2484,7 +2484,7 @@ body.privacy-mode .breakdown-val {
 }
 
 .slide-tip-box {
-    background: rgba(15, 23, 42, 0.7);
+    background: rgba(14, 14, 19, 0.7);
     border-left: 3px solid var(--green, #45d6a0);
     border-radius: 0 12px 12px 0;
     padding: 12px 16px;
@@ -4108,7 +4108,7 @@ body.privacy-mode .breakdown-val {
     gap: 16px;
     padding: 14px 20px;
     margin: 18px 0 24px;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(16, 24, 39, 0.6));
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(14, 14, 19, 0.6));
     border: 1px solid rgba(255, 255, 255, 0.35);
     border-radius: var(--border-radius);
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
@@ -4116,7 +4116,7 @@ body.privacy-mode .breakdown-val {
 }
 
 .recurring-alert-banner.all-paid {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(16, 24, 39, 0.6));
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(14, 14, 19, 0.6));
     border-color: rgba(69, 214, 160, 0.35);
 }
 
