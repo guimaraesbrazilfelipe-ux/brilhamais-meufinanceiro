@@ -1686,7 +1686,7 @@
 /* BotÃµes de Pagar e Desmarcar com Altura e Alinhamento Padronizados */
 .recurring-row-item .btn-pay-recurring {
     height: 26px !important;
-    background: rgba(69, 214, 160, 0.18) !important;
+    background: rgba(255, 255, 255, 0.08) !important;
     color: #45d6a0 !important;
     border: 1px solid rgba(69, 214, 160, 0.4) !important;
     padding: 0 10px !important;
@@ -1703,9 +1703,9 @@
 }
 
 .recurring-row-item .btn-pay-recurring:hover {
-    background: rgba(69, 214, 160, 0.32) !important;
+    background: rgba(255, 255, 255, 0.08) !important;
     transform: translateY(-1px);
-    box-shadow: 0 2px 8px rgba(69, 214, 160, 0.25);
+    box-shadow: 0 2px 8px rgba(255, 255, 255, 0.08);
 }
 
 .recurring-row-item .btn-pay-recurring:active {
@@ -7420,7 +7420,7 @@ input[type="search"],
 select,
 textarea {
     background: linear-gradient(145deg, rgba(63, 63, 70, 0.55) 0%, rgba(0, 36, 37, 0.92) 100%) !important;
-    background-color: #002b2b !important;
+    background-color: #0E0E13 !important;
     border: 1px solid rgba(52, 220, 199, 0.3) !important;
     color: #f4f4f5 !important;
     transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
@@ -7605,7 +7605,7 @@ textarea:focus {
 .summary-card.card-income .summary-icon,
 .summary-card:has(#monthIncome) .summary-icon {
     color: #34d399 !important;
-    background: rgba(16, 185, 129, 0.22) !important;
+    background: rgba(212, 175, 106, 0.14) !important;
     border: 1px solid rgba(52, 211, 153, 0.55) !important;
     box-shadow: 0 0 14px rgba(16, 185, 129, 0.35);
 }
@@ -7681,7 +7681,7 @@ textarea:focus {
 .flow-kpi-item.paid .flow-kpi-icon,
 .flow-kpi-item.income .flow-kpi-icon {
     color: #34d399 !important;
-    background: rgba(16, 185, 129, 0.22) !important;
+    background: rgba(212, 175, 106, 0.14) !important;
     border: 1px solid rgba(52, 211, 153, 0.55) !important;
     box-shadow: 0 0 14px rgba(16, 185, 129, 0.35);
 }
@@ -7765,7 +7765,7 @@ textarea:focus {
 }
 
 .recurring-kpi-card.card-paid .recurring-kpi-icon {
-    background: rgba(16, 185, 129, 0.22) !important;
+    background: rgba(212, 175, 106, 0.14) !important;
     border: 1px solid rgba(52, 211, 153, 0.55) !important;
     box-shadow: 0 0 14px rgba(16, 185, 129, 0.35);
 }
@@ -7846,7 +7846,7 @@ textarea:focus {
 }
 
 .report-breakdown-card.highlight-income .breakdown-icon {
-    background: rgba(16, 185, 129, 0.22) !important;
+    background: rgba(212, 175, 106, 0.14) !important;
     border: 1px solid rgba(52, 211, 153, 0.55) !important;
     box-shadow: 0 0 14px rgba(16, 185, 129, 0.35);
 }
@@ -7961,7 +7961,7 @@ textarea:focus {
     min-width: 220px !important;
     width: max-content !important;
     z-index: 1200 !important;
-    background: #002626 !important;
+    background: #0E0E13 !important;
 }
 
 .filter-select-options .split-option-desc,

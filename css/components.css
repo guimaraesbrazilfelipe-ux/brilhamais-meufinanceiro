@@ -2255,7 +2255,7 @@ body.privacy-mode .breakdown-val {
     box-sizing: border-box;
     z-index: 999999;
     background: radial-gradient(circle at 15% 15%, rgba(255, 255, 255, 0.25) 0%, transparent 40%),
-                radial-gradient(circle at 85% 85%, rgba(69, 214, 160, 0.18) 0%, transparent 45%),
+                radial-gradient(circle at 85% 85%, rgba(255, 255, 255, 0.08) 0%, transparent 45%),
                 radial-gradient(circle at 50% 50%, rgba(97, 165, 255, 0.12) 0%, transparent 60%),
                 #070d1e;
     display: flex;
@@ -2406,7 +2406,7 @@ body.privacy-mode .breakdown-val {
 }
 
 .tutorial-nav-pill.active {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.35), rgba(69, 214, 160, 0.25));
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.08));
     border-color: #e4e4e7;
     color: #ffffff;
     box-shadow: 0 4px 14px rgba(255, 255, 255, 0.25);
@@ -2608,7 +2608,7 @@ body.privacy-mode .breakdown-val {
     font-size: 11px;
     font-weight: 500;
     color: #45d6a0;
-    background: rgba(69, 214, 160, 0.08);
+    background: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(69, 214, 160, 0.22);
     padding: 4px 10px;
     border-radius: 20px;
@@ -2741,7 +2741,7 @@ body.privacy-mode .breakdown-val {
 }
 
 .period-tab-btn.active {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.35) 0%, rgba(69, 214, 160, 0.25) 100%);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0.08) 100%);
     border-color: #e4e4e7;
     color: #ffffff;
     box-shadow: 0 4px 14px rgba(255, 255, 255, 0.25);
@@ -4116,7 +4116,7 @@ body.privacy-mode .breakdown-val {
 }
 
 .recurring-alert-banner.all-paid {
-    background: linear-gradient(135deg, rgba(69, 214, 160, 0.12), rgba(16, 24, 39, 0.6));
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(16, 24, 39, 0.6));
     border-color: rgba(69, 214, 160, 0.35);
 }
 
@@ -4152,7 +4152,7 @@ body.privacy-mode .breakdown-val {
 }
 
 .recurring-alert-banner.all-paid .recurring-alert-btn {
-    background: rgba(69, 214, 160, 0.2);
+    background: rgba(255, 255, 255, 0.08);
     color: var(--green);
     border-color: rgba(69, 214, 160, 0.4);
 }

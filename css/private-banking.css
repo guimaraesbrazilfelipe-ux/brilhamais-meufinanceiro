@@ -1,4 +1,4 @@
-/* ==============================================================================
+﻿/* ==============================================================================
    BRILHACASH — DESIGN SYSTEM "PRIVATE BANKING NOITE" (v70)
    ============================================================================== */
 
@@ -49,8 +49,7 @@
 body {
     background-color: var(--pb-bg) !important;
     background-image:
-        radial-gradient(ellipse 75% 45% at 50% 0%, rgba(212, 175, 106, 0.06) 0%, transparent 70%),
-        radial-gradient(circle at 92% 94%, rgba(52, 211, 153, 0.045) 0%, transparent 45%) !important;
+        radial-gradient(ellipse 75% 45% at 50% 0%, rgba(212, 175, 106, 0.06) 0%, transparent 70%) !important;
     color: var(--pb-text) !important;
     font-family: var(--font-sans) !important;
     font-size: 14.5px;
