@@ -9,10 +9,10 @@
     <meta name="apple-mobile-web-app-title" content="BrilhaCash">
     <title>Modo Offline | BrilhaCash</title>
     <link rel="manifest" href="manifest.json">
-    <link rel="stylesheet" href="style1.css?v=57">
-    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon.png?v=57">
+    <link rel="stylesheet" href="style1.css?v=58">
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon.png?v=58">
     <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=57">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=58">
     <style>
         body {
             display: flex;
@@ -188,15 +188,6 @@
         </div>
     </div>
 
-    <script>
-        document.getElementById("btnRetryConnection").addEventListener("click", () => {
-            window.location.reload();
-        });
-
-        // Se a internet voltar, recarrega a página automaticamente
-        window.addEventListener("online", () => {
-            window.location.reload();
-        });
-    </script>
+    <script src="offline.js" defer></script>
 </body>
 </html>

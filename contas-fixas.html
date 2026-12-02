@@ -11,18 +11,12 @@
     <meta name="description" content="Gerenciamento de contas fixas, despesas recorrentes e assinaturas mensais.">
     <title>Contas Fixas e Assinaturas | BrilhaCash</title>
 
-    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon.png?v=57">
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon.png?v=58">
     <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=57">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=58">
     <link rel="manifest" href="manifest.json">
-    <link rel="stylesheet" href="style1.css?v=57">
-    <script>
-        try {
-            if (localStorage.getItem("brilhaCash_sidebarCollapsed") === "true" || localStorage.getItem("meuFinanceiro_sidebarCollapsed") === "true") {
-                document.documentElement.classList.add("sidebar-collapsed");
-            }
-        } catch (e) {}
-    </script>
+    <link rel="stylesheet" href="style1.css?v=58">
+    <script src="sidebarInit.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js" integrity="sha384-2zrRDgDHSYB/GN3nFW3fsZXoxEhKIr3N2h63Tc6DEOB9JJdFIu8xMJT2Cph/gBil" crossorigin="anonymous"></script>
     <script src="supabaseClient.js" defer></script>
     <script src="authModal.js" defer></script>
@@ -45,7 +39,7 @@
                         <span class="line line-3"></span>
                     </span>
                 </button>
-                <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu(event)" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="mobileMenuDrawer">
+                <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="mobileMenuDrawer">
                     <span class="hamburger-icon" aria-hidden="true">
                         <span></span>
                         <span></span>
@@ -746,7 +740,7 @@
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
     <!-- Mobile Menu Drawer & Backdrop -->
-    <div class="mobile-menu-backdrop" id="mobileMenuBackdrop" onclick="closeMobileMenu(event)" aria-hidden="true"></div>
+    <div class="mobile-menu-backdrop" id="mobileMenuBackdrop" aria-hidden="true"></div>
 
     <div class="mobile-menu-drawer" id="mobileMenuDrawer" role="dialog" aria-modal="true" aria-label="Menu de navegação">
         <div class="mobile-drawer-header">
@@ -754,7 +748,7 @@
                 <span class="brand-icon">₿</span>
                 <span>Brilha<span class="brand-accent">Cash</span></span>
             </div>
-            <button type="button" class="mobile-drawer-close" id="mobileMenuCloseBtn" onclick="closeMobileMenu(event)" aria-label="Fechar menu">✕</button>
+            <button type="button" class="mobile-drawer-close" id="mobileMenuCloseBtn" aria-label="Fechar menu">✕</button>
         </div>
 
         <p class="menu-label">MENU PRINCIPAL</p>

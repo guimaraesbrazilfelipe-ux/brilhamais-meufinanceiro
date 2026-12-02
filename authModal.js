@@ -156,6 +156,9 @@
                     <button type="button" class="user-dropdown-item text-danger" id="btnLogout">
                         <span>🚪 Sair da conta</span>
                     </button>
+                    <button type="button" class="user-dropdown-item text-danger" id="btnDeleteCloudAccount">
+                        <span>🗑️ Excluir conta da nuvem</span>
+                    </button>
                 </div>
             </div>
         `;
@@ -493,6 +496,46 @@
                     if (typeof window.showToast === "function") {
                         window.showToast("Dados sincronizados com a nuvem!");
                     }
+                }
+            });
+        }
+
+        const btnDeleteCloudAccount = document.getElementById("btnDeleteCloudAccount");
+        if (btnDeleteCloudAccount) {
+            btnDeleteCloudAccount.addEventListener("click", async () => {
+                dropdown.classList.add("hidden");
+                if (!window.MFAuth || typeof window.MFAuth.deleteAccount !== "function") {
+                    if (typeof window.showToast === "function") {
+                        window.showToast("Serviço de conta indisponível no momento.", "error");
+                    }
+                    return;
+                }
+
+                const firstConfirm = window.confirm(
+                    "ATENÇÃO: Isso excluirá permanentemente sua conta na nuvem e TODOS os seus dados sincronizados (lançamentos, metas e configurações). Seus dados locais neste navegador não serão apagados automaticamente. Deseja continuar?"
+                );
+                if (!firstConfirm) return;
+
+                const secondConfirm = window.confirm(
+                    "Confirmação final: esta ação é irreversível. Tem certeza absoluta que deseja excluir sua conta da nuvem?"
+                );
+                if (!secondConfirm) return;
+
+                btnDeleteCloudAccount.disabled = true;
+                try {
+                    await window.MFAuth.deleteAccount();
+                    if (typeof window.showToast === "function") {
+                        window.showToast("Conta da nuvem excluída com sucesso.");
+                    }
+                } catch (err) {
+                    if (typeof window.showToast === "function") {
+                        window.showToast(
+                            (err && err.message) ? err.message : "Erro ao excluir conta da nuvem.",
+                            "error"
+                        );
+                    }
+                } finally {
+                    btnDeleteCloudAccount.disabled = false;
                 }
             });
         }

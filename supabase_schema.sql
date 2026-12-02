@@ -181,3 +181,24 @@ CREATE POLICY "activity_logs_select" ON public.activity_logs
 CREATE POLICY "activity_logs_insert" ON public.activity_logs
     FOR INSERT
     WITH CHECK (auth.uid() = user_id);
+
+-- ------------------------------------------------------------------------------
+-- 9. AUTOEXCLUSÃO DEFINITIVA DE CONTA (LGPD Art. 18, VI)
+-- Permite que o próprio usuário autenticado exclua sua conta (CASCADE apaga dados)
+-- ------------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION public.delete_own_account()
+RETURNS VOID
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+BEGIN
+    IF auth.uid() IS NULL THEN
+        RAISE EXCEPTION 'Not authenticated';
+    END IF;
+    DELETE FROM auth.users WHERE id = auth.uid();
+END;
+$$;
+
+REVOKE ALL ON FUNCTION public.delete_own_account() FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.delete_own_account() TO authenticated;

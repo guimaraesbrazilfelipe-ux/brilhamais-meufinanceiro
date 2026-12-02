@@ -360,6 +360,18 @@ async function authSignOut() {
     }
 }
 
+async function authDeleteAccount() {
+    if (!supabaseClient) initSupabase();
+    if (!supabaseClient) throw new Error("Serviço de nuvem indisponível.");
+    const { data: sessionData } = await supabaseClient.auth.getSession();
+    if (!sessionData || !sessionData.session) {
+        throw new Error("Faça login novamente antes de excluir sua conta.");
+    }
+    const { error } = await supabaseClient.rpc("delete_own_account");
+    if (error) throw error;
+    await authSignOut();
+}
+
 async function authResetPassword(email) {
     if (!supabaseClient) throw new Error("Supabase não está configurado.");
     const { data, error } = await supabaseClient.auth.resetPasswordForEmail(email.trim(), {
@@ -775,6 +787,7 @@ window.MFAuth = {
     signIn: authSignIn,
     signInWithOAuth: authSignInWithOAuth,
     signOut: authSignOut,
+    deleteAccount: authDeleteAccount,
     resetPassword: authResetPassword,
     getSession: getCurrentSession,
     getUser: () => currentUser,

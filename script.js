@@ -522,10 +522,27 @@ let monthlyChart = null;
 let categoryChart = null;
 let showAllTransactions = false;
 let toastTimeout;
+let quotaWarnedThisSession = false;
+
+function estimateLocalStorageBytes() {
+    let total = 0;
+    try {
+        for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i) || "";
+            const v = localStorage.getItem(k) || "";
+            total += (k.length + v.length) * 2;
+        }
+    } catch (e) {}
+    return total;
+}
 
 function saveData() {
     try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        if (!quotaWarnedThisSession && estimateLocalStorageBytes() > 3.8 * 1024 * 1024) {
+            quotaWarnedThisSession = true;
+            showToast("Armazenamento local acima de 75%. Recomendamos exportar um backup JSON em Configurações.");
+        }
         if (window.MFAuth && typeof window.MFAuth.scheduleSync === "function") {
             window.MFAuth.scheduleSync();
         }
@@ -533,8 +550,11 @@ function saveData() {
     } catch (error) {
         console.error("Erro ao salvar:", error);
 
+        const isQuota = error && (error.name === "QuotaExceededError" || error.code === 22);
         showToast(
-            "Não foi possível salvar. Exporte seus dados e verifique o espaço disponível."
+            isQuota
+                ? "Limite de espaço do navegador atingido! Exporte um backup JSON e limpe registros antigos."
+                : "Não foi possível salvar. Exporte seus dados e verifique o espaço disponível."
         );
 
         return false;
