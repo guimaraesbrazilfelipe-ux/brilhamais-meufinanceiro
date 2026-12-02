@@ -425,7 +425,7 @@ a {
     padding: 17px;
     border: 1px solid #44403c;
     border-radius: 14px;
-    background: linear-gradient(145deg, #1c1917, #1a2438);
+    background: linear-gradient(145deg, #1c1917, #131316);
 }
 
 .tip-icon {
@@ -621,7 +621,7 @@ a {
         left: calc(100% + 12px);
         top: 50%;
         transform: translateY(-50%);
-        background: #182338;
+        background: #131316;
         color: #ffffff;
         font-size: 12px;
         font-weight: 600;
@@ -642,7 +642,7 @@ a {
         left: calc(100% + 12px);
         top: 50%;
         transform: translateY(-50%);
-        background: #182338;
+        background: #131316;
         color: #ffffff;
         font-size: 12px;
         font-weight: 600;
@@ -664,7 +664,7 @@ a {
         transform: translateY(-50%);
         border-width: 5px 6px 5px 0;
         border-style: solid;
-        border-color: transparent #182338 transparent transparent;
+        border-color: transparent #131316 transparent transparent;
         z-index: 1001;
         pointer-events: none;
     }
@@ -1726,7 +1726,7 @@ textarea:focus {
     right: 0;
     bottom: calc(100% + 8px);
     z-index: 10000;
-    background: #131d2e;
+    background: #131316;
     border: 1px solid rgba(245, 158, 11, 0.45);
     border-radius: 16px;
     padding: 8px;
@@ -1953,7 +1953,7 @@ textarea:focus {
     justify-content: space-between;
     gap: 12px;
     padding: 10px 14px;
-    background: #182438;
+    background: #131316;
     border: 1px solid var(--border);
     border-radius: 10px;
     color: var(--text);
@@ -2008,7 +2008,7 @@ textarea:focus {
     top: calc(100% + 8px);
     left: 0;
     width: 320px;
-    background: #131d2e;
+    background: #131316;
     border: 1px solid #2d3e5b;
     border-radius: 16px;
     padding: 16px;
@@ -2422,7 +2422,7 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
     justify-content: space-between;
     gap: 12px;
     padding: 8px 14px;
-    background: #182438;
+    background: #131316;
     border: 1px solid var(--border);
     border-radius: 10px;
     color: var(--text);
@@ -2477,7 +2477,7 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
     top: calc(100% + 8px);
     left: 0;
     width: 320px;
-    background: #131d2e;
+    background: #131316;
     border: 1px solid #2d3e5b;
     border-radius: 16px;
     padding: 16px;
@@ -2633,7 +2633,7 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
         left: 50%;
         bottom: auto;
         width: min(340px, 92vw);
-        background: #131d2e;
+        background: #131316;
         border: 1px solid #2e4162;
         border-radius: 20px;
         padding: 18px 16px;
@@ -2752,7 +2752,7 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
         padding: 12px 16px !important;
         border-right: none !important;
         border-bottom: 1px solid var(--border) !important;
-        background: #111b2b !important;
+        background: #0c0c0f !important;
         z-index: 1000 !important;
         display: flex !important;
         flex-direction: column !important;
@@ -2773,7 +2773,7 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
         display: inline-flex !important;
         align-items: center;
         gap: 8px;
-        background: #1e2c43;
+        background: #1b1b20;
         border: 1px solid var(--border);
         color: var(--text);
         padding: 8px 14px;
@@ -2865,7 +2865,7 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
         width: min(320px, 86vw) !important;
         height: 100vh !important;
         height: 100dvh !important;
-        background: #111b2b !important;
+        background: #0c0c0f !important;
         border-left: 1px solid var(--border) !important;
         z-index: 99999 !important;
         padding: 20px 18px 24px !important;
@@ -3977,7 +3977,7 @@ body.privacy-mode .breakdown-val {
 }
 
 .report-breakdown-card {
-    background: #131d2e;
+    background: #131316;
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: var(--radius, 14px);
     padding: 16px 18px;
@@ -4691,7 +4691,7 @@ body.privacy-mode .breakdown-val {
     gap: 14px;
     padding: 14px 20px;
     margin-bottom: 20px;
-    background: var(--panel, #131d2e);
+    background: var(--panel, #131316);
     border: 1px solid var(--border, #24344d);
     border-radius: 16px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
@@ -4914,7 +4914,7 @@ body.privacy-mode .breakdown-val {
     display: flex;
     flex-direction: column;
     gap: 18px;
-    background: var(--panel, #131d2e);
+    background: var(--panel, #131316);
     border: 1px solid var(--border, #24344d);
     border-radius: 18px;
     padding: 18px;
@@ -5124,7 +5124,7 @@ body.privacy-mode .breakdown-val {
 
 /* Canvas Principal */
 .gcal-main-canvas {
-    background: var(--panel, #131d2e);
+    background: var(--panel, #131316);
     border: 1px solid var(--border, #24344d);
     border-radius: 18px;
     padding: 18px;
@@ -5611,7 +5611,7 @@ body.privacy-mode .breakdown-val {
 }
 
 .gcal-modal-card {
-    background: #131d2e;
+    background: #131316;
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 18px;
     width: 100%;
@@ -5812,7 +5812,7 @@ body.privacy-mode .breakdown-val {
 /* Popover Flutuante "+X mais" */
 .gcal-more-popover {
     position: fixed;
-    background: #131d2e;
+    background: #131316;
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 12px;
     box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6);
@@ -6255,7 +6255,7 @@ body.privacy-mode .breakdown-val {
     display: flex !important;
     align-items: center !important;
     width: 100% !important;
-    background: #182438 !important;
+    background: #131316 !important;
     border: 1px solid var(--border) !important;
     color: var(--text) !important;
 }
@@ -6270,7 +6270,7 @@ body.privacy-mode .breakdown-val {
     font-size: 13px !important;
     box-sizing: border-box !important;
     width: 100% !important;
-    background: #182438 !important;
+    background: #131316 !important;
     border: 1px solid var(--border) !important;
     color: var(--text) !important;
     font-family: inherit !important;
@@ -6331,7 +6331,7 @@ body.privacy-mode .breakdown-val {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: #182438;
+    background: #131316;
     border: 1px solid var(--border);
     color: var(--text);
     font-family: inherit;
@@ -6429,7 +6429,7 @@ body.privacy-mode .breakdown-val {
     width: 320px;
     max-width: calc(100vw - 32px);
     z-index: 10001;
-    background: linear-gradient(180deg, #182338 0%, #101827 100%);
+    background: linear-gradient(180deg, #131316 0%, #09090b 100%);
     border: 1px solid rgba(245, 158, 11, 0.35);
     border-radius: 16px;
     padding: 16px;
@@ -7292,7 +7292,7 @@ body.privacy-mode .breakdown-val {
 
 .recurring-checkbox-native:checked + .recurring-checkbox-custom::after {
     content: "âœ“";
-    color: #111827;
+    color: #0c0c0f;
     font-size: 13px;
     font-weight: 900;
 }
@@ -7772,7 +7772,7 @@ body.privacy-mode .breakdown-val {
     justify-content: space-between !important;
     align-items: center !important;
     gap: 16px !important;
-    background: var(--panel, #131d2e);
+    background: var(--panel, #131316);
     border: 1px solid var(--border, #24344d);
     border-radius: var(--radius, 14px);
     padding: 12px 18px !important;
@@ -8125,7 +8125,7 @@ body.privacy-mode .breakdown-val {
 
     #settingsForm .custom-datepicker.open .datepicker-dropdown {
         z-index: 20006;
-        background: #131d2e;
+        background: #131316;
         border: 1px solid rgba(245, 158, 11, 0.4);
         box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(245, 158, 11, 0.25);
         opacity: 1;
@@ -9274,7 +9274,7 @@ body.privacy-mode .breakdown-val {
 
 .btn-demo-clear {
     background: #f59e0b;
-    color: #0f172a;
+    color: #0c0c0f;
     font-weight: 700;
     font-size: 12px;
     padding: 6px 14px;
@@ -9766,7 +9766,7 @@ body.privacy-mode .breakdown-val {
 }
 
 .auth-modal-card {
-    background: #111a2c;
+    background: #131316;
     border: 1px solid rgba(251, 191, 36, 0.3);
     border-radius: 18px;
     width: 100%;
@@ -10794,7 +10794,7 @@ body.privacy-mode .breakdown-val {
 .pref-switch {
     width: 44px;
     height: 24px;
-    background: #1e293b;
+    background: #1b1b20;
     border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 99px;
     position: relative;
@@ -10874,7 +10874,7 @@ body.privacy-mode .breakdown-val {
     position: absolute;
     inset: 0;
     cursor: pointer;
-    background-color: #1e293b;
+    background-color: #1b1b20;
     border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: 999px;
     transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
@@ -11369,7 +11369,7 @@ body.privacy-mode .breakdown-val {
 }
 
 .ach-filter-btn {
-    background: #101827;
+    background: #09090b;
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 12px;
     padding: 9px 16px;
@@ -13143,7 +13143,7 @@ body.privacy-mode .breakdown-val {
 }
 
 .custom-goal-card {
-    background: #0f172a;
+    background: #0c0c0f;
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 16px;
     padding: 18px;
@@ -13159,7 +13159,7 @@ body.privacy-mode .breakdown-val {
 
 .custom-goal-card.goal-completed {
     border-color: rgba(245, 158, 11, 0.6);
-    background: linear-gradient(145deg, rgba(245, 158, 11, 0.08), #0f172a);
+    background: linear-gradient(145deg, rgba(245, 158, 11, 0.08), #0c0c0f);
 }
 
 .custom-goal-card-top {
@@ -13749,6 +13749,142 @@ textarea:focus {
     background: rgba(19, 19, 22, 0.96);
     border: 1px solid rgba(245, 158, 11, 0.28);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 18px 42px rgba(0, 0, 0, 0.72);
+}
+
+/* ============================================================
+   PADRÃO UNIFICADO DE CARDS: CARVÃO + LINHA DOURADA BRILHANTE
+   + CORES VIBRANTES SEMÂNTICAS (SALDO/TAXA DOURADO, RECEITA VERDE, DESPESA VERMELHO)
+   ============================================================ */
+.summary-card,
+.panel,
+.overview-mini-widget,
+.analysis-date-bar,
+.month-toolbar,
+.chart-analysis-toolbar,
+.context-insight-card,
+.settings-info-card,
+#dailyBudgetThermometerCard > *,
+#futureRadarCard > *,
+.thermometer-card,
+.radar-card,
+.daily-budget-card,
+.future-radar-card {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.024) 0%, rgba(255, 255, 255, 0.004) 100%), #131316 !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 12px 32px -16px rgba(0, 0, 0, 0.75) !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.summary-card::before,
+.panel::before,
+.overview-mini-widget::before,
+.chart-analysis-toolbar::before,
+.context-insight-card::before,
+#dailyBudgetThermometerCard > *::before,
+#futureRadarCard > *::before,
+.thermometer-card::before,
+.radar-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px !important;
+    opacity: 1 !important;
+    background: linear-gradient(90deg, transparent 0%, #f59e0b 20%, #fde68a 50%, #f59e0b 80%, transparent 100%) !important;
+    box-shadow: 0 0 12px rgba(245, 158, 11, 0.75);
+    pointer-events: none;
+}
+
+/* 1. Saldo do Mês & Taxa de Economia -> DOURADO VIBRANTE E FORTE */
+.summary-card.card-total,
+.summary-card.card-purple,
+.summary-card:has(#monthBalance),
+.summary-card:has(#savingsRate),
+.summary-card:has(#historyPeriodBalance),
+.summary-card:has(#historySavingsRate) {
+    border-color: rgba(245, 158, 11, 0.28) !important;
+}
+
+.summary-card.card-total .summary-icon,
+.summary-card.card-purple .summary-icon,
+.summary-card:has(#monthBalance) .summary-icon,
+.summary-card:has(#savingsRate) .summary-icon {
+    color: #fbbf24 !important;
+    background: rgba(245, 158, 11, 0.2) !important;
+    border: 1px solid rgba(251, 191, 36, 0.45) !important;
+    box-shadow: 0 0 12px rgba(245, 158, 11, 0.28);
+}
+
+#monthBalance,
+#savingsRate,
+#historyPeriodBalance,
+#historySavingsRate {
+    color: #fbbf24 !important;
+    text-shadow: 0 0 18px rgba(245, 158, 11, 0.25);
+}
+
+/* 2. Receitas do Mês -> VERDE VIBRANTE E FORTE */
+.summary-card.card-income,
+.summary-card.card-green,
+.summary-card.card-paid,
+.summary-card:has(#monthIncome),
+.summary-card:has(#historyPeriodIncome) {
+    border-color: rgba(16, 185, 129, 0.28) !important;
+}
+
+.summary-card.card-income::before,
+.summary-card.card-green::before,
+.summary-card.card-paid::before,
+.summary-card:has(#monthIncome)::before,
+.summary-card:has(#historyPeriodIncome)::before {
+    background: linear-gradient(90deg, transparent 0%, #10b981 20%, #6ee7b7 50%, #10b981 80%, transparent 100%) !important;
+    box-shadow: 0 0 12px rgba(16, 185, 129, 0.75) !important;
+}
+
+.summary-card.card-income .summary-icon,
+.summary-card:has(#monthIncome) .summary-icon {
+    color: #34d399 !important;
+    background: rgba(16, 185, 129, 0.2) !important;
+    border: 1px solid rgba(52, 211, 153, 0.45) !important;
+    box-shadow: 0 0 12px rgba(16, 185, 129, 0.28);
+}
+
+#monthIncome,
+#historyPeriodIncome {
+    color: #34d399 !important;
+    text-shadow: 0 0 18px rgba(16, 185, 129, 0.25);
+}
+
+/* 3. Despesas do Mês -> VERMELHO VIBRANTE E FORTE */
+.summary-card.card-expense,
+.summary-card.card-red,
+.summary-card:has(#monthExpenses),
+.summary-card:has(#historyPeriodExpenses) {
+    border-color: rgba(239, 68, 68, 0.28) !important;
+}
+
+.summary-card.card-expense::before,
+.summary-card.card-red::before,
+.summary-card:has(#monthExpenses)::before,
+.summary-card:has(#historyPeriodExpenses)::before {
+    background: linear-gradient(90deg, transparent 0%, #ef4444 20%, #fca5a5 50%, #ef4444 80%, transparent 100%) !important;
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.75) !important;
+}
+
+.summary-card.card-expense .summary-icon,
+.summary-card:has(#monthExpenses) .summary-icon {
+    color: #f87171 !important;
+    background: rgba(239, 68, 68, 0.2) !important;
+    border: 1px solid rgba(248, 113, 113, 0.45) !important;
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.28);
+}
+
+#monthExpenses,
+#historyPeriodExpenses {
+    color: #f87171 !important;
+    text-shadow: 0 0 18px rgba(239, 68, 68, 0.25);
 }
 
 
