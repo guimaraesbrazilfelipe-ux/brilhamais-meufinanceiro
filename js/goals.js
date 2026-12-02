@@ -38,7 +38,7 @@
                 b.id.localeCompare(a.id);
         });
 
-    const maxItems = isDashboard ? 4 : (showAllTransactions ? filtered.length : 6);
+    const maxItems = isDashboard ? 4 : Math.min(filtered.length, txVisibleLimit);
     const visible = filtered.slice(0, maxItems);
 
     if (!visible.length) {
@@ -114,11 +114,15 @@
 
     const showAllBtn = $("#showAllBtn");
     if (showAllBtn) {
-        showAllBtn.textContent = showAllTransactions
-            ? "Mostrar menos"
-            : "Ver todos";
-
-        showAllBtn.classList.toggle("hidden", filtered.length <= 6);
+        if (filtered.length <= 6) {
+            showAllBtn.classList.add("hidden");
+        } else {
+            showAllBtn.classList.remove("hidden");
+            const remaining = filtered.length - visible.length;
+            showAllBtn.textContent = remaining > 0
+                ? `Carregar mais (+${Math.min(50, remaining)} de ${remaining})`
+                : "Mostrar menos";
+        }
     }
 }
 

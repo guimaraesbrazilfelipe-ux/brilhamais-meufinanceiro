@@ -1768,7 +1768,13 @@ function init() {
     const showAllBtn = $("#showAllBtn");
     if (showAllBtn) {
         showAllBtn.addEventListener("click", () => {
-            showAllTransactions = !showAllTransactions;
+            const total = Array.isArray(data.transactions) ? data.transactions.length : 0;
+            if (txVisibleLimit < total) {
+                txVisibleLimit += 50;
+            } else {
+                txVisibleLimit = 6;
+            }
+            showAllTransactions = txVisibleLimit > 6;
             renderTransactions();
         });
     }

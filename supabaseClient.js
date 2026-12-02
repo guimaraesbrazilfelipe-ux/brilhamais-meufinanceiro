@@ -486,6 +486,36 @@ function handleUserSignedOut() {
     }
 }
 
+async function fetchAllRows(table, orderCol = null, ascending = false) {
+    const PAGE_SIZE = 1000;
+    let all = [];
+    let from = 0;
+    while (true) {
+        let q = supabaseClient.from(table).select("*").range(from, from + PAGE_SIZE - 1);
+        if (orderCol) {
+            q = q.order(orderCol, { ascending });
+        }
+        const { data, error } = await q;
+        if (error) throw error;
+        if (!Array.isArray(data) || data.length === 0) break;
+        all = all.concat(data);
+        if (data.length < PAGE_SIZE) break;
+        from += PAGE_SIZE;
+    }
+    return all;
+}
+
+async function upsertInChunks(table, rows, options = undefined, chunkSize = 200) {
+    if (!Array.isArray(rows) || rows.length === 0) return;
+    for (let i = 0; i < rows.length; i += chunkSize) {
+        const chunk = rows.slice(i, i + chunkSize);
+        const { error } = options
+            ? await supabaseClient.from(table).upsert(chunk, options)
+            : await supabaseClient.from(table).upsert(chunk);
+        if (error) throw error;
+    }
+}
+
 // Puxa dados da nuvem para o aplicativo local
 async function pullCloudDataToLocal() {
     if (!supabaseClient) initSupabase();
@@ -502,32 +532,20 @@ async function pullCloudDataToLocal() {
             .select("*")
             .single();
 
-        // 2. Transações
-        const { data: txs } = await supabaseClient
-            .from("transactions")
-            .select("*")
-            .order("date", { ascending: false });
+        // 2. Transações (paginadas para suportar > 1.000 registros)
+        const txs = await fetchAllRows("transactions", "date", false);
 
         // 3. Contas Fixas
-        const { data: bills } = await supabaseClient
-            .from("recurring_bills")
-            .select("*");
+        const bills = await fetchAllRows("recurring_bills");
 
-        // 4. Histórico Mensal de Contas Fixas
-        const { data: records } = await supabaseClient
-            .from("recurring_bill_records")
-            .select("*");
+        // 4. Histórico Mensal de Contas Fixas (paginado)
+        const records = await fetchAllRows("recurring_bill_records");
 
         // 5. Planos Mensais
-        const { data: plans } = await supabaseClient
-            .from("monthly_plans")
-            .select("*");
+        const plans = await fetchAllRows("monthly_plans");
 
         // 6. Metas Personalizadas
-        const { data: customGoals } = await supabaseClient
-            .from("custom_goals")
-            .select("*")
-            .order("created_at", { ascending: false });
+        const customGoals = await fetchAllRows("custom_goals", "created_at", false);
 
         const tombstones = (window.MFTombstones && typeof window.MFTombstones.get === "function")
             ? window.MFTombstones.get()
@@ -823,7 +841,7 @@ async function pushAllLocalDataToCloud(userId, localData) {
                     notes: t.notes || null
                 }));
             if (txRows.length > 0) {
-                await supabaseClient.from("transactions").upsert(txRows);
+                await upsertInChunks("transactions", txRows);
             }
         } else if (Array.isArray(localData.transactions) && localData.transactions.length === 0) {
             await supabaseClient.from("transactions").delete().eq("user_id", userId);
@@ -875,10 +893,10 @@ async function pushAllLocalDataToCloud(userId, localData) {
             });
 
             if (billRows.length > 0) {
-                await supabaseClient.from("recurring_bills").upsert(billRows);
+                await upsertInChunks("recurring_bills", billRows);
             }
             if (recordRows.length > 0) {
-                await supabaseClient.from("recurring_bill_records").upsert(recordRows, {
+                await upsertInChunks("recurring_bill_records", recordRows, {
                     onConflict: "recurring_bill_id,month_year"
                 });
             }
@@ -907,7 +925,7 @@ async function pushAllLocalDataToCloud(userId, localData) {
             });
         });
         if (planRows.length > 0) {
-            await supabaseClient.from("monthly_plans").upsert(planRows, {
+            await upsertInChunks("monthly_plans", planRows, {
                 onConflict: "user_id,month_year"
             });
         }
@@ -931,7 +949,7 @@ async function pushAllLocalDataToCloud(userId, localData) {
                     updated_at: new Date().toISOString()
                 }));
             if (goalRows.length > 0) {
-                await supabaseClient.from("custom_goals").upsert(goalRows);
+                await upsertInChunks("custom_goals", goalRows);
             }
         } else if (Array.isArray(localData.customGoals) && localData.customGoals.length === 0) {
             await supabaseClient.from("custom_goals").delete().eq("user_id", userId);

@@ -158,6 +158,7 @@ window.saveData = saveData;
 let monthlyChart = null;
 let categoryChart = null;
 let showAllTransactions = false;
+let txVisibleLimit = 6;
 let toastTimeout;
 let quotaWarnedThisSession = false;
 

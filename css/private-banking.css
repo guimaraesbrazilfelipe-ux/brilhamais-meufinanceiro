@@ -640,3 +640,42 @@ select option {
     border: 1px solid rgba(212, 175, 106, 0.65) !important;
     box-shadow: 0 0 18px rgba(212, 175, 106, 0.25) !important;
 }
+
+/* ==============================================================================
+   OTIMIZAÇÃO DE PERFORMANCE & RESPONSIVIDADE (MOBILE / LAPTOP / DESKTOP)
+   ============================================================================== */
+.panel,
+.transaction-item,
+.custom-goal-card,
+.wallet-mini-card,
+.cat-budget-item {
+    contain: layout style;
+}
+
+@media (min-width: 769px) and (max-width: 1200px) {
+    /* Laptop / Tablet Landscape (1024px - 1200px) */
+    .main-content {
+        padding: 26px 24px 24px !important;
+    }
+
+    .pb-bento-charts {
+        grid-template-columns: 1fr !important;
+    }
+
+    .pb-col-7, .pb-col-5 {
+        grid-column: span 1 !important;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Desativa blur pesado em gavetas/listas no mobile para scroll 60fps */
+    .split-drawer,
+    .category-drawer,
+    .filter-select-options,
+    .datepicker-dropdown,
+    .timepicker-dropdown {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: #121218 !important;
+    }
+}

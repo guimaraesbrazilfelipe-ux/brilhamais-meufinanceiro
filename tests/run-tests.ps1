@@ -114,8 +114,8 @@ try {
     # E2E across all 11 pages
     $totalErrs = 0
     $overflowFails = 0
-    foreach ($vp in @(@{name='Desktop';w=1366;h=800}, @{name='Mobile';w=390;h=844})) {
-        $null = Send-CDP ($msgId++) "Emulation.setDeviceMetricsOverride" @{ width=$vp.w; height=$vp.h; deviceScaleFactor=1; mobile=($vp.name -eq 'Mobile') }
+    foreach ($vp in @(@{name='Desktop-1440';w=1440;h=900}, @{name='Laptop-1024';w=1024;h=768}, @{name='Mobile-390';w=390;h=844}, @{name='Mobile-360';w=360;h=800})) {
+        $null = Send-CDP ($msgId++) "Emulation.setDeviceMetricsOverride" @{ width=$vp.w; height=$vp.h; deviceScaleFactor=1; mobile=($vp.name -like 'Mobile*') }
         foreach ($p in $pages) {
             $events.Clear()
             $null = Send-CDP ($msgId++) "Page.navigate" @{ url = "file:///$cwd/$p" }
