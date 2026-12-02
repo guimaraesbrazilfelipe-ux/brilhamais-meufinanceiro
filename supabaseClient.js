@@ -549,6 +549,16 @@ async function pullCloudDataToLocal() {
                     language: settings.language || "auto",
                     currency: settings.currency || "auto"
                 };
+                if (settings.notification_prefs && typeof settings.notification_prefs === "object" && Object.keys(settings.notification_prefs).length > 0) {
+                    try {
+                        localStorage.setItem("meuFinanceiro_notification_preferences", JSON.stringify(settings.notification_prefs));
+                    } catch (e) {}
+                }
+                if (settings.dashboard_layout && typeof settings.dashboard_layout === "object" && Object.keys(settings.dashboard_layout).length > 0) {
+                    try {
+                        localStorage.setItem("brilhaCash_dashboardLayout", JSON.stringify(settings.dashboard_layout));
+                    } catch (e) {}
+                }
             }
 
             if (Array.isArray(txs)) {
@@ -670,6 +680,16 @@ async function pushAllLocalDataToCloud(userId, localData) {
         // 1. user_settings
         const sc = localData.salaryConfig || {};
         const prefs = localData.preferences || {};
+        let notifPrefs = {};
+        let dashLayout = {};
+        try {
+            const np = localStorage.getItem("meuFinanceiro_notification_preferences");
+            if (np) notifPrefs = JSON.parse(np);
+        } catch (e) {}
+        try {
+            const dl = localStorage.getItem("brilhaCash_dashboardLayout");
+            if (dl) dashLayout = JSON.parse(dl);
+        } catch (e) {}
         await supabaseClient.from("user_settings").upsert({
             user_id: userId,
             salary_amount: Number(sc.amount || 0),
@@ -682,6 +702,8 @@ async function pushAllLocalDataToCloud(userId, localData) {
             thirteenth_amount: Number(sc.thirteenthAmount || 0),
             language: prefs.language || "auto",
             currency: prefs.currency || "auto",
+            notification_prefs: notifPrefs,
+            dashboard_layout: dashLayout,
             updated_at: new Date().toISOString()
         });
 

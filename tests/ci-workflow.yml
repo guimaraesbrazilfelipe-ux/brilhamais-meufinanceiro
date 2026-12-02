@@ -1,0 +1,64 @@
+name: BrilhaCash CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validate JSON, JS syntax, CSP compliance, and SW assets
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+
+            // 1. Validate JSON
+            JSON.parse(fs.readFileSync("vercel.json", "utf8"));
+            JSON.parse(fs.readFileSync("manifest.json", "utf8"));
+            console.log("[OK] JSON valid");
+
+            // 2. Validate JS syntax across root and js/
+            const { execFileSync } = require("child_process");
+            const jsFiles = [
+              ...fs.readdirSync(".").filter(f => f.endsWith(".js")),
+              ...fs.readdirSync("js").filter(f => f.endsWith(".js")).map(f => path.join("js", f))
+            ];
+            for (const f of jsFiles) {
+              execFileSync(process.execPath, ["--check", f]);
+            }
+            console.log(`[OK] Syntax check passed for ${jsFiles.length} JS files`);
+
+            // 3. CSP check across HTMLs
+            const htmlFiles = fs.readdirSync(".").filter(f => f.endsWith(".html"));
+            for (const h of htmlFiles) {
+              const content = fs.readFileSync(h, "utf8");
+              if (/<script(?![^>]*\bsrc=)[^>]*>/i.test(content)) throw new Error(`Inline <script> in ${h}`);
+              if (/<style\b/i.test(content)) throw new Error(`Inline <style> in ${h}`);
+              if (/\son[a-z]+\s*=/i.test(content)) throw new Error(`Inline handler in ${h}`);
+            }
+            console.log(`[OK] CSP HTML clean across ${htmlFiles.length} pages`);
+
+            // 4. SW PRECACHE_ASSETS check
+            const sw = fs.readFileSync("sw.js", "utf8");
+            const m = sw.match(/PRECACHE_ASSETS\s*=\s*\[([\s\S]*?)\]/);
+            if (!m) throw new Error("PRECACHE_ASSETS missing in sw.js");
+            const assets = [...m[1].matchAll(/"([^"]+)"/g)].map(x => x[1]);
+            for (const a of assets) {
+              if (a === "./") continue;
+              const clean = a.replace(/^\.\//, "").replace(/\?.*$/, "");
+              if (!fs.existsSync(clean)) throw new Error(`Missing SW asset: ${a}`);
+            }
+            console.log(`[OK] ${assets.length} SW precache assets verified`);
+          '
