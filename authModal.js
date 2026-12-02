@@ -357,11 +357,9 @@
             } catch (err) {
                 console.warn("Falha no cadastro:", err && err.message);
                 const raw = String((err && err.message) || "");
-                const msg = raw.includes("already registered") || raw.includes("User already")
-                    ? "Este e-mail já está cadastrado. Tente entrar na sua conta."
-                    : (raw.includes("rate limit") || raw.includes("Too many")
-                        ? "Muitas tentativas. Aguarde alguns instantes e tente novamente."
-                        : "Não foi possível criar a conta. Verifique os dados e tente novamente.");
+                const msg = raw.includes("rate limit") || raw.includes("Too many")
+                    ? "Muitas tentativas. Aguarde alguns instantes e tente novamente."
+                    : "Não foi possível concluir o cadastro. Verifique os dados ou tente entrar na sua conta.";
                 showAlert(msg);
             } finally {
                 btn.disabled = false;
