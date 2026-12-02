@@ -13806,8 +13806,8 @@ textarea:focus {
 .summary-card:has(#savingsRate),
 .summary-card:has(#historyPeriodBalance),
 .summary-card:has(#historySavingsRate) {
-    border: 1.5px solid rgba(168, 85, 247, 0.72) !important;
-    box-shadow: inset 0 1px 0 rgba(216, 180, 254, 0.16), 0 0 18px rgba(168, 85, 247, 0.2), 0 12px 32px -16px rgba(0, 20, 20, 0.8) !important;
+    border: 2.5px solid rgba(168, 85, 247, 0.8) !important;
+    box-shadow: inset 0 1px 0 rgba(216, 180, 254, 0.2), 0 0 20px rgba(168, 85, 247, 0.24), 0 12px 32px -16px rgba(0, 20, 20, 0.8) !important;
 }
 
 .summary-card.card-total::before,
@@ -13816,8 +13816,9 @@ textarea:focus {
 .summary-card:has(#savingsRate)::before,
 .summary-card:has(#historyPeriodBalance)::before,
 .summary-card:has(#historySavingsRate)::before {
+    height: 3.5px !important;
     background: linear-gradient(90deg, transparent 0%, #a855f7 20%, #e9d5ff 50%, #a855f7 80%, transparent 100%) !important;
-    box-shadow: 0 0 14px rgba(168, 85, 247, 0.85) !important;
+    box-shadow: 0 0 16px rgba(168, 85, 247, 0.9) !important;
 }
 
 .summary-card.card-total .summary-icon,
@@ -13844,8 +13845,8 @@ textarea:focus {
 .summary-card.card-paid,
 .summary-card:has(#monthIncome),
 .summary-card:has(#historyPeriodIncome) {
-    border: 1.5px solid rgba(16, 185, 129, 0.72) !important;
-    box-shadow: inset 0 1px 0 rgba(110, 231, 183, 0.16), 0 0 18px rgba(16, 185, 129, 0.2), 0 12px 32px -16px rgba(0, 20, 20, 0.8) !important;
+    border: 2.5px solid rgba(16, 185, 129, 0.8) !important;
+    box-shadow: inset 0 1px 0 rgba(110, 231, 183, 0.2), 0 0 20px rgba(16, 185, 129, 0.24), 0 12px 32px -16px rgba(0, 20, 20, 0.8) !important;
 }
 
 .summary-card.card-income::before,
@@ -13853,8 +13854,9 @@ textarea:focus {
 .summary-card.card-paid::before,
 .summary-card:has(#monthIncome)::before,
 .summary-card:has(#historyPeriodIncome)::before {
+    height: 3.5px !important;
     background: linear-gradient(90deg, transparent 0%, #10b981 20%, #6ee7b7 50%, #10b981 80%, transparent 100%) !important;
-    box-shadow: 0 0 14px rgba(16, 185, 129, 0.85) !important;
+    box-shadow: 0 0 16px rgba(16, 185, 129, 0.9) !important;
 }
 
 .summary-card.card-income .summary-icon,
@@ -13876,16 +13878,17 @@ textarea:focus {
 .summary-card.card-red,
 .summary-card:has(#monthExpenses),
 .summary-card:has(#historyPeriodExpenses) {
-    border: 1.5px solid rgba(239, 68, 68, 0.72) !important;
-    box-shadow: inset 0 1px 0 rgba(252, 165, 165, 0.16), 0 0 18px rgba(239, 68, 68, 0.2), 0 12px 32px -16px rgba(0, 20, 20, 0.8) !important;
+    border: 2.5px solid rgba(239, 68, 68, 0.8) !important;
+    box-shadow: inset 0 1px 0 rgba(252, 165, 165, 0.2), 0 0 20px rgba(239, 68, 68, 0.24), 0 12px 32px -16px rgba(0, 20, 20, 0.8) !important;
 }
 
 .summary-card.card-expense::before,
 .summary-card.card-red::before,
 .summary-card:has(#monthExpenses)::before,
 .summary-card:has(#historyPeriodExpenses)::before {
+    height: 3.5px !important;
     background: linear-gradient(90deg, transparent 0%, #ef4444 20%, #fca5a5 50%, #ef4444 80%, transparent 100%) !important;
-    box-shadow: 0 0 14px rgba(239, 68, 68, 0.85) !important;
+    box-shadow: 0 0 16px rgba(239, 68, 68, 0.9) !important;
 }
 
 .summary-card.card-expense .summary-icon,
