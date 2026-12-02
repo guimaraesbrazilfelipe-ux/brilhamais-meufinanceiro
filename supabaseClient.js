@@ -244,6 +244,36 @@ function initSupabase() {
 
             // Escuta mudanças de autenticação
             supabaseClient.auth.onAuthStateChange(async (event, session) => {
+                if (event === "SIGNED_IN" && session && session.user) {
+                    let oauthIntent = null;
+                    try {
+                        oauthIntent = sessionStorage.getItem("mf_oauth_intent");
+                        if (oauthIntent) sessionStorage.removeItem("mf_oauth_intent");
+                    } catch (e) {}
+
+                    if (oauthIntent === "signin") {
+                        const createdMs = Date.parse(session.user.created_at || "");
+                        const lastSignInMs = Date.parse(session.user.last_sign_in_at || "");
+                        const isBrandNewAccount = Number.isFinite(createdMs)
+                            && (Date.now() - createdMs) < 120000
+                            && (!Number.isFinite(lastSignInMs) || Math.abs(lastSignInMs - createdMs) < 15000);
+
+                        if (isBrandNewAccount) {
+                            const blockedEmail = session.user.email || "";
+                            try {
+                                await supabaseClient.rpc("delete_own_account");
+                            } catch (delErr) {
+                                console.warn("Não foi possível remover conta OAuth recém-criada:", delErr);
+                            }
+                            await authSignOut();
+                            window.dispatchEvent(new CustomEvent("mf:auth-requires-signup", {
+                                detail: { email: blockedEmail }
+                            }));
+                            return;
+                        }
+                    }
+                }
+
                 if (session && session.user) {
                     currentUser = session.user;
                     saveDeviceSession(session.user, true);
@@ -389,12 +419,15 @@ async function authResetPassword(email) {
     return data;
 }
 
-async function authSignInWithOAuth(provider) {
+async function authSignInWithOAuth(provider, mode = "signin") {
     if (!supabaseClient) initSupabase();
     if (!supabaseClient) throw new Error("SDK do Supabase não carregado.");
     if (provider !== "google") {
         throw new Error("Provedor de autenticação inválido.");
     }
+    try {
+        sessionStorage.setItem("mf_oauth_intent", mode === "signup" ? "signup" : "signin");
+    } catch (e) {}
     const redirectTo = window.location.origin && window.location.origin !== "null"
         ? window.location.origin + window.location.pathname
         : undefined;
@@ -402,7 +435,10 @@ async function authSignInWithOAuth(provider) {
         provider,
         options: redirectTo ? { redirectTo } : undefined
     });
-    if (error) throw error;
+    if (error) {
+        try { sessionStorage.removeItem("mf_oauth_intent"); } catch (e) {}
+        throw error;
+    }
     return data;
 }
 

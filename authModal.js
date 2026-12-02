@@ -355,7 +355,7 @@
                 console.warn("Falha de login:", err && err.message);
                 const raw = String((err && err.message) || "");
                 const msg = raw.includes("Invalid login credentials")
-                    ? "E-mail ou senha incorretos."
+                    ? "Conta não encontrada ou senha incorreta. Para entrar, é preciso ter uma conta criada — verifique seus dados ou acesse 'Criar conta'."
                     : (raw.includes("Email not confirmed")
                         ? "E-mail não confirmado. Verifique sua caixa de entrada."
                         : (raw.includes("captcha")
@@ -472,7 +472,7 @@
                     btnEl.disabled = true;
                     btnEl.innerHTML = `<span class="auth-spinner"></span> Conectando...`;
                 }
-                await window.MFAuth.signInWithOAuth(provider);
+                await window.MFAuth.signInWithOAuth(provider, isSignUpActive ? "signup" : "signin");
             } catch (err) {
                 console.warn("Falha OAuth:", err && err.message);
                 const raw = String((err && err.message) || "").toLowerCase();
@@ -702,6 +702,28 @@
 
     window.addEventListener("mf:sync-status", (e) => {
         updateSyncDot(e.detail.status);
+    });
+
+    window.addEventListener("mf:auth-requires-signup", (e) => {
+        updateAuthUi(null, null);
+        updateSyncDot("offline");
+        const modal = document.getElementById("authModal");
+        const signupTab = document.querySelector('.auth-tab[data-auth-tab="signup"]');
+        if (signupTab) signupTab.click();
+        const emailInput = document.getElementById("authSignUpEmail");
+        if (emailInput && e.detail && e.detail.email) {
+            emailInput.value = e.detail.email;
+        }
+        const alertBox = document.getElementById("authAlertBox");
+        if (alertBox) {
+            alertBox.textContent = "Nenhuma conta encontrada para este Google. Para entrar, crie uma conta primeiro.";
+            alertBox.className = "auth-alert alert-error";
+            alertBox.classList.remove("hidden");
+        }
+        if (modal) {
+            modal.classList.remove("hidden");
+            modal.setAttribute("aria-hidden", "false");
+        }
     });
 
     // Injeção ao carregar o DOM
