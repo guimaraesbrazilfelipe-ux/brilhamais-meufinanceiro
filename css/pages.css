@@ -1474,7 +1474,7 @@
     align-items: center !important;
     gap: 16px !important;
     background: var(--panel, #131316);
-    border: 1px solid var(--border, #24344d);
+    border: 1px solid var(--border, #24242d);
     border-radius: var(--radius, 14px);
     padding: 12px 18px !important;
     margin: 22px 0 20px !important;
@@ -2652,7 +2652,7 @@
 }
 
 .wizard-card {
-    background: #111a28;
+    background: #111118;
     border: 1px solid rgba(255, 255, 255, 0.35);
     border-radius: 20px;
     width: 100%;
@@ -4937,7 +4937,7 @@
 .ach-xp-track {
     width: 100%;
     height: 14px;
-    background: #090e18;
+    background: #09090b;
     border: 1px solid rgba(255, 255, 255, 0.3);
     border-radius: 99px;
     overflow: hidden;
@@ -5026,7 +5026,7 @@
 }
 
 .ach-level-btn {
-    background: #0d1422;
+    background: #0e0e13;
     border: 1px solid rgba(255, 255, 255, 0.09);
     border-radius: 12px;
     padding: 9px 15px;
@@ -5086,7 +5086,7 @@
 }
 
 .ach-filter-btn:hover {
-    background: #172338;
+    background: #171720;
     color: #f1f5f9;
     border-color: rgba(255, 255, 255, 0.35);
     transform: translateY(-1px);
@@ -5173,7 +5173,7 @@
 }
 
 .achievement-card {
-    background: #101928;
+    background: #101016;
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 18px;
     padding: 18px;
@@ -5218,7 +5218,7 @@
 .achievement-card.unlocked.tier-legendary {
     border-color: rgba(255, 255, 255, 0.65);
     box-shadow: 0 10px 32px rgba(255, 255, 255, 0.28);
-    background: linear-gradient(145deg, #162038 0%, #121528 100%);
+    background: linear-gradient(145deg, #16161e 0%, #121219 100%);
 }
 
 .ach-card-top {
@@ -5240,7 +5240,7 @@
     width: 48px;
     height: 48px;
     border-radius: 14px;
-    background: #090e18;
+    background: #09090b;
     border: 1px solid rgba(255, 255, 255, 0.12);
     display: flex;
     align-items: center;
@@ -5278,7 +5278,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 2px solid #090e18;
+    border: 2px solid #09090b;
 }
 
 .ach-lock-badge {
@@ -5434,7 +5434,7 @@
     width: 44px;
     height: 44px;
     border-radius: 12px;
-    background: #090e18;
+    background: #09090b;
     border: 1px solid rgba(255, 255, 255, 0.15);
     display: flex;
     align-items: center;
@@ -6152,7 +6152,7 @@
 }
 
 .split-radio-option:hover {
-    background: #242442;
+    background: #22222b;
     border-color: rgba(255, 255, 255, 0.4);
     transform: translateX(2px);
 }
@@ -7186,7 +7186,7 @@
 
 .auth-oauth-google {
     background: #ffffff;
-    color: #1f2937;
+    color: #1f1f27;
     border: 1px solid rgba(255, 255, 255, 0.25);
 }
 
