@@ -1,4 +1,4 @@
-﻿function resetTransactionForm() {
+function resetTransactionForm() {
     const form = $("#transactionForm");
     if (!form) return;
 
@@ -3099,7 +3099,7 @@ function setupAchievementsPage() {
 
         const levelGroups = [
             { tier: "common", title: "Nível 1 — Fácil (Iniciante)", badge: "🟢 Bronze", desc: "Primeiros passos rápidos para organizar suas finanças." },
-            { tier: "rare", title: "Nível 2 — Médio (Intermediário)", badge: "🔵 Prata", desc: "Hábitos consistentes, economia e automação inteligente." },
+            { tier: "rare", title: "Nível 2 — Médio (Intermediário)", badge: "⚪ Prata", desc: "Hábitos consistentes, economia e automação inteligente." },
             { tier: "epic", title: "Nível 3 — Difícil (Avançado)", badge: "🟣 Ouro", desc: "Metas exigentes, alta taxa de poupança e disciplina contínua." },
             { tier: "legendary", title: "Nível 4 — Lendário (Mestre)", badge: "🟡 Diamante", desc: "Conquistas raras de longo prazo e independência financeira." }
         ];

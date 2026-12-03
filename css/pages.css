@@ -2294,8 +2294,8 @@
 }
 
 .context-insight-card.state-neutral {
-    border-left: 4px solid #60a5fa;
-    background: linear-gradient(135deg, rgba(96, 165, 250, 0.06), var(--surface));
+    border-left: 4px solid #d4d4d8;
+    background: linear-gradient(135deg, rgba(212, 212, 216, 0.06), var(--surface));
 }
 
 .insight-body {
@@ -3966,7 +3966,7 @@
 
 .activity-icon-col.icon-planning {
     background: rgba(212, 175, 106, 0.15);
-    color: #93c5fd;
+    color: #e4e4e7;
     border: 1px solid rgba(212, 175, 106, 0.3);
 }
 
@@ -4038,7 +4038,7 @@
 
 .activity-badge.badge-planning {
     background: rgba(212, 175, 106, 0.12);
-    color: #60a5fa;
+    color: #d4d4d8;
     border: 1px solid rgba(212, 175, 106, 0.25);
 }
 
@@ -5305,7 +5305,7 @@
 
 .ach-tier-badge.tier-rare {
     background: rgba(212, 175, 106, 0.16);
-    color: #7dd3fc;
+    color: #e4e4e7;
     border: 1px solid rgba(212, 175, 106, 0.35);
 }
 
@@ -7379,9 +7379,9 @@ h1, h2, h3, .brand {
 }
 
 .summary-icon.blue {
-    color: #60a5fa;
-    background: rgba(96, 165, 250, 0.13);
-    border: 1px solid rgba(96, 165, 250, 0.22);
+    color: #d4d4d8;
+    background: rgba(212, 212, 216, 0.13);
+    border: 1px solid rgba(212, 212, 216, 0.22);
 }
 
 /* Botões refinados (Dourado Âmbar com texto carvão AAA) */

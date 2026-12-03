@@ -81,7 +81,7 @@
     left: 0;
     width: 320px;
     background: #131316;
-    border: 1px solid #2d3e5b;
+    border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 16px;
     padding: 16px;
     box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.04);
@@ -550,7 +550,7 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
     left: 0;
     width: 320px;
     background: #131316;
-    border: 1px solid #2d3e5b;
+    border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 16px;
     padding: 16px;
     box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.04);
@@ -3143,12 +3143,12 @@ body.privacy-mode .breakdown-val {
 .gcal-check-custom.color-income { border-color: #52525b; }
 .gcal-check-custom.color-expense { border-color: #ef4444; }
 .gcal-check-custom.color-pending { border-color: #e4e4e7; }
-.gcal-check-custom.color-paid { border-color: #3b82f6; }
+.gcal-check-custom.color-paid { border-color: #a1a1aa; }
 
 .gcal-checkbox-label input:checked + .gcal-check-custom.color-income { background: #52525b; }
 .gcal-checkbox-label input:checked + .gcal-check-custom.color-expense { background: #ef4444; }
 .gcal-checkbox-label input:checked + .gcal-check-custom.color-pending { background: #e4e4e7; }
-.gcal-checkbox-label input:checked + .gcal-check-custom.color-paid { background: #3b82f6; }
+.gcal-checkbox-label input:checked + .gcal-check-custom.color-paid { background: #a1a1aa; }
 
 .gcal-checkbox-label input:checked + .gcal-check-custom::after {
     content: "âœ“";
@@ -3379,8 +3379,8 @@ body.privacy-mode .breakdown-val {
 
 .gcal-chip.type-paid {
     background: rgba(212, 175, 106, 0.16);
-    color: #bfdbfe;
-    border-color: #3b82f6;
+    color: #e4e4e7;
+    border-color: #a1a1aa;
 }
 
 .gcal-chip-more {
