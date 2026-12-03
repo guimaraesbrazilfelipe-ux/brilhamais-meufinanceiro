@@ -1,4 +1,4 @@
-﻿/* ============================================================
+/* ============================================================
    ESTADO MINIMIZADO / ENCOLHIDO DA BARRA LATERAL (DESKTOP)
    Layout ancorado: o padding lateral (--sb-pad) Ã© o mesmo nos dois estados,
    entÃ£o os Ã­cones ficam SEMPRE no mesmo eixo vertical, sem "pulos" na animaÃ§Ã£o.
@@ -1415,7 +1415,7 @@ textarea:focus {
 .filter-select-option.selected .split-option-check,
 .custom-radio-circle.checked {
     border-color: #f4f4f5 !important;
-    box-shadow: 0 0 10px rgba(56, 189, 248, 0.45) !important;
+    box-shadow: 0 0 10px rgba(212, 175, 106, 0.45) !important;
 }
 
 .split-option.selected .split-option-check::after,

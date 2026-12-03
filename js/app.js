@@ -3182,34 +3182,7 @@ function setupAchievementsPage() {
             document.querySelectorAll(".ach-level-btn").forEach(b => b.classList.remove("active"));
             btn.classList.add("active");
             currentLevelFilter = btn.dataset.achLevel || "all";
-            // Rolagem horizontal invisível suave (mouse wheel + drag) nas barras de categoria e nível
-    document.querySelectorAll(".ach-categories-bar, .ach-levels-bar").forEach(bar => {
-        bar.addEventListener("wheel", (e) => {
-            if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-                e.preventDefault();
-                bar.scrollLeft += e.deltaY;
-            }
-        }, { passive: false });
-
-        let isDown = false;
-        let startX = 0;
-        let scrollStart = 0;
-        bar.addEventListener("mousedown", (e) => {
-            isDown = true;
-            startX = e.pageX - bar.offsetLeft;
-            scrollStart = bar.scrollLeft;
-        });
-        bar.addEventListener("mouseleave", () => { isDown = false; });
-        bar.addEventListener("mouseup", () => { isDown = false; });
-        bar.addEventListener("mousemove", (e) => {
-            if (!isDown) return;
-            e.preventDefault();
-            const x = e.pageX - bar.offsetLeft;
-            bar.scrollLeft = scrollStart - (x - startX) * 1.4;
-        });
-    });
-
-    render();
+            render();
         });
     });
 
@@ -3219,34 +3192,7 @@ function setupAchievementsPage() {
             document.querySelectorAll(".ach-filter-btn").forEach(b => b.classList.remove("active"));
             btn.classList.add("active");
             currentFilter = btn.dataset.achFilter || "all";
-            // Rolagem horizontal invisível suave (mouse wheel + drag) nas barras de categoria e nível
-    document.querySelectorAll(".ach-categories-bar, .ach-levels-bar").forEach(bar => {
-        bar.addEventListener("wheel", (e) => {
-            if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-                e.preventDefault();
-                bar.scrollLeft += e.deltaY;
-            }
-        }, { passive: false });
-
-        let isDown = false;
-        let startX = 0;
-        let scrollStart = 0;
-        bar.addEventListener("mousedown", (e) => {
-            isDown = true;
-            startX = e.pageX - bar.offsetLeft;
-            scrollStart = bar.scrollLeft;
-        });
-        bar.addEventListener("mouseleave", () => { isDown = false; });
-        bar.addEventListener("mouseup", () => { isDown = false; });
-        bar.addEventListener("mousemove", (e) => {
-            if (!isDown) return;
-            e.preventDefault();
-            const x = e.pageX - bar.offsetLeft;
-            bar.scrollLeft = scrollStart - (x - startX) * 1.4;
-        });
-    });
-
-    render();
+            render();
         });
     });
 

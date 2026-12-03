@@ -3965,9 +3965,9 @@
 }
 
 .activity-icon-col.icon-planning {
-    background: rgba(59, 130, 246, 0.15);
+    background: rgba(212, 175, 106, 0.15);
     color: #93c5fd;
-    border: 1px solid rgba(59, 130, 246, 0.3);
+    border: 1px solid rgba(212, 175, 106, 0.3);
 }
 
 .activity-icon-col.icon-auth {
@@ -4037,9 +4037,9 @@
 }
 
 .activity-badge.badge-planning {
-    background: rgba(59, 130, 246, 0.12);
+    background: rgba(212, 175, 106, 0.12);
     color: #60a5fa;
-    border: 1px solid rgba(59, 130, 246, 0.25);
+    border: 1px solid rgba(212, 175, 106, 0.25);
 }
 
 .activity-badge.badge-auth {
@@ -4382,9 +4382,9 @@
 }
 
 .status-pill.status-pwa-ios {
-    background: rgba(56, 189, 248, 0.12);
+    background: rgba(212, 175, 106, 0.12);
     color: #f4f4f5;
-    border-color: rgba(56, 189, 248, 0.3);
+    border-color: rgba(212, 175, 106, 0.3);
 }
 
 .btn-disabled {
@@ -4811,7 +4811,7 @@
    SISTEMA DE CONQUISTAS GAMIFICADO (MINECRAFT STYLE)
    ============================================================ */
 .ach-hero-card {
-    background: linear-gradient(135deg, #131c2e 0%, #0d1524 100%);
+    background: linear-gradient(165deg, rgba(20, 20, 27, 0.96) 0%, rgba(12, 12, 17, 0.99) 100%);
     border: 1px solid rgba(255, 255, 255, 0.35);
     border-radius: 20px;
     padding: 22px 24px;
@@ -4851,7 +4851,7 @@
     width: 58px;
     height: 58px;
     border-radius: 16px;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.25), rgba(56, 189, 248, 0.15));
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.25), rgba(212, 175, 106, 0.15));
     border: 2px solid #52525b;
     box-shadow: 0 0 20px rgba(255, 255, 255, 0.45), inset 0 0 12px rgba(255, 255, 255, 0.25);
     display: flex;
@@ -5152,7 +5152,7 @@
 }
 
 .ach-level-pill.tier-common { background: rgba(255, 255, 255, 0.14); color: #34d399; border: 1px solid rgba(255, 255, 255, 0.3); }
-.ach-level-pill.tier-rare { background: rgba(56, 189, 248, 0.14); color: #f4f4f5; border: 1px solid rgba(56, 189, 248, 0.3); }
+.ach-level-pill.tier-rare { background: rgba(212, 175, 106, 0.14); color: #f4f4f5; border: 1px solid rgba(212, 175, 106, 0.3); }
 .ach-level-pill.tier-epic { background: rgba(255, 255, 255, 0.16); color: #f4f4f5; border: 1px solid rgba(255, 255, 255, 0.35); }
 .ach-level-pill.tier-legendary { background: rgba(250, 204, 21, 0.15); color: #facc15; border: 1px solid rgba(250, 204, 21, 0.35); }
 
@@ -5206,8 +5206,8 @@
 }
 
 .achievement-card.unlocked.tier-rare {
-    border-color: rgba(56, 189, 248, 0.5);
-    box-shadow: 0 8px 26px rgba(56, 189, 248, 0.18);
+    border-color: rgba(212, 175, 106, 0.5);
+    box-shadow: 0 8px 26px rgba(212, 175, 106, 0.18);
 }
 
 .achievement-card.unlocked.tier-epic {
@@ -5261,7 +5261,7 @@
 
 .achievement-card.unlocked.tier-rare .ach-icon-frame {
     border-color: #f4f4f5;
-    box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
+    box-shadow: 0 0 14px rgba(212, 175, 106, 0.35);
 }
 
 .ach-check-badge {
@@ -5304,9 +5304,9 @@
 }
 
 .ach-tier-badge.tier-rare {
-    background: rgba(56, 189, 248, 0.16);
+    background: rgba(212, 175, 106, 0.16);
     color: #7dd3fc;
-    border: 1px solid rgba(56, 189, 248, 0.35);
+    border: 1px solid rgba(212, 175, 106, 0.35);
 }
 
 .ach-tier-badge.tier-epic {
@@ -5364,8 +5364,8 @@
     font-size: 12px;
     font-weight: 800;
     color: #f4f4f5;
-    background: rgba(56, 189, 248, 0.12);
-    border: 1px solid rgba(56, 189, 248, 0.3);
+    background: rgba(212, 175, 106, 0.12);
+    border: 1px solid rgba(212, 175, 106, 0.3);
     padding: 3px 8px;
     border-radius: 6px;
 }
@@ -5421,8 +5421,8 @@
 }
 
 .mf-advancement-banner.tier-rare {
-    border-color: rgba(56, 189, 248, 0.8);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 25px rgba(56, 189, 248, 0.35);
+    border-color: rgba(212, 175, 106, 0.8);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 25px rgba(212, 175, 106, 0.35);
 }
 
 .mf-advancement-banner.fade-out {

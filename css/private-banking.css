@@ -1070,3 +1070,28 @@ body.pb-paywall-locked {
     top: calc(100% + 8px) !important;
     bottom: auto !important;
 }
+
+
+/* ==============================================================================
+   CONQUISTAS & MARCOS (PRIVATE BANKING — ZERO AZUL)
+   ============================================================================== */
+.ach-hero-card {
+    background: linear-gradient(165deg, rgba(20, 20, 27, 0.96) 0%, rgba(12, 12, 17, 0.99) 100%) !important;
+    border: 1px solid var(--pb-border) !important;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 24px 48px -12px rgba(0, 0, 0, 0.65) !important;
+}
+
+.ach-hero-card::before {
+    background: radial-gradient(circle, rgba(212, 175, 106, 0.08) 0%, transparent 70%) !important;
+}
+
+.ach-level-box {
+    background: linear-gradient(145deg, rgba(28, 28, 36, 0.95) 0%, rgba(14, 14, 19, 0.98) 100%) !important;
+    border: 1px solid rgba(212, 175, 106, 0.35) !important;
+    box-shadow: 0 0 20px rgba(212, 175, 106, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+
+.ach-stat-pill {
+    background: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
