@@ -18,20 +18,20 @@
     <meta property="og:image" content="icons/icon-512.png">
     <meta name="twitter:card" content="summary_large_image">
 
-    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon.png?v=79">
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon.png?v=80">
     <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=79">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=80">
     <link rel="manifest" href="manifest.json">
         <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style1.css?v=79">
+    <link rel="stylesheet" href="style1.css?v=80">
     <script src="sidebarInit.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js" integrity="sha384-2zrRDgDHSYB/GN3nFW3fsZXoxEhKIr3N2h63Tc6DEOB9JJdFIu8xMJT2Cph/gBil" crossorigin="anonymous"></script>
     <script src="js/shell.js" defer></script>
-    <script src="supabaseClient.js?v=79" defer></script>
-    <script src="authModal.js?v=79" defer></script>
-    <script src="js/commercial-config.js?v=79" defer></script>
+    <script src="supabaseClient.js?v=80" defer></script>
+    <script src="authModal.js?v=80" defer></script>
+    <script src="js/commercial-config.js?v=80" defer></script>
     <script src="activityLogger.js" defer></script>
     <script src="js/constants.js" defer></script>
     <script src="js/storage.js" defer></script>
@@ -193,25 +193,36 @@
                     </div>
                 </div>
 
-                <form id="categoryBudgetForm" class="inline-form">
-                    <div class="field">
-                        <label for="catBudgetSelect">Categoria</label>
-                        <select id="catBudgetSelect" required>
-                            <option value="Alimentação">🛒 Alimentação</option>
-                            <option value="Moradia">🏠 Moradia</option>
-                            <option value="Contas da casa">💡 Contas da casa</option>
-                            <option value="Transporte">🚗 Transporte</option>
-                            <option value="Saúde">💊 Saúde</option>
-                            <option value="Comunicação">📱 Comunicação</option>
-                            <option value="Dívidas & Empréstimos">💳 Dívidas & Empréstimos</option>
-                            <option value="Educação">📚 Educação</option>
-                            <option value="Lazer">🎮 Lazer</option>
-                            <option value="Compras">🛍️ Compras</option>
-                            <option value="Cuidados Pessoais">✂️ Cuidados Pessoais</option>
-                            <option value="Assinaturas">📲 Assinaturas</option>
-                            <option value="Investimentos">📈 Investimentos</option>
-                            <option value="Outros">📦 Outros</option>
-                        </select>
+                <form id="categoryBudgetForm" class="inline-form" novalidate>
+                    <div class="field cat-budget-field">
+                        <label for="catBudgetSearchInput">Categoria</label>
+                        <input type="text" id="catBudgetSearchInput" class="cat-budget-search-input" placeholder="Digite ou busque uma categoria..." maxlength="60" autocomplete="off" value="Alimentação">
+                        <div class="category-picker" id="catBudgetCategoryPicker">
+                            <input type="hidden" id="catBudgetSelect" value="Alimentação">
+                            <button type="button" class="category-picker-button" id="catBudgetPickerButton" aria-haspopup="listbox" aria-expanded="false" aria-controls="catBudgetCategoryDrawer">
+                                <span class="category-picker-left">
+                                    <span class="category-picker-icon" id="catBudgetPickerIcon" aria-hidden="true">🛒</span>
+                                    <span class="category-picker-label" id="catBudgetPickerLabel">Alimentação</span>
+                                </span>
+                                <span class="category-chevron" aria-hidden="true">⌄</span>
+                            </button>
+                            <div class="category-drawer" id="catBudgetCategoryDrawer" role="listbox" aria-label="Categorias do orçamento">
+                                <button type="button" class="category-option selected" role="option" aria-selected="true" data-value="Alimentação" data-icon="🛒"><span class="category-option-icon" aria-hidden="true">🛒</span><span class="category-option-label">Alimentação</span><span class="split-option-check" aria-hidden="true">✓</span></button>
+                                <button type="button" class="category-option" role="option" aria-selected="false" data-value="Moradia" data-icon="🏠"><span class="category-option-icon" aria-hidden="true">🏠</span><span class="category-option-label">Moradia</span><span class="split-option-check" aria-hidden="true">✓</span></button>
+                                <button type="button" class="category-option" role="option" aria-selected="false" data-value="Contas da casa" data-icon="💡"><span class="category-option-icon" aria-hidden="true">💡</span><span class="category-option-label">Contas da casa</span><span class="split-option-check" aria-hidden="true">✓</span></button>
+                                <button type="button" class="category-option" role="option" aria-selected="false" data-value="Transporte" data-icon="🚗"><span class="category-option-icon" aria-hidden="true">🚗</span><span class="category-option-label">Transporte</span><span class="split-option-check" aria-hidden="true">✓</span></button>
+                                <button type="button" class="category-option" role="option" aria-selected="false" data-value="Saúde" data-icon="💊"><span class="category-option-icon" aria-hidden="true">💊</span><span class="category-option-label">Saúde</span><span class="split-option-check" aria-hidden="true">✓</span></button>
+                                <button type="button" class="category-option" role="option" aria-selected="false" data-value="Comunicação" data-icon="📱"><span class="category-option-icon" aria-hidden="true">📱</span><span class="category-option-label">Comunicação</span><span class="split-option-check" aria-hidden="true">✓</span></button>
+                                <button type="button" class="category-option" role="option" aria-selected="false" data-value="Dívidas &amp; Empréstimos" data-icon="💳"><span class="category-option-icon" aria-hidden="true">💳</span><span class="category-option-label">Dívidas &amp; Empréstimos</span><span class="split-option-check" aria-hidden="true">✓</span></button>
+                                <button type="button" class="category-option" role="option" aria-selected="false" data-value="Educação" data-icon="📚"><span class="category-option-icon" aria-hidden="true">📚</span><span class="category-option-label">Educação</span><span class="split-option-check" aria-hidden="true">✓</span></button>
+                                <button type="button" class="category-option" role="option" aria-selected="false" data-value="Lazer" data-icon="🎮"><span class="category-option-icon" aria-hidden="true">🎮</span><span class="category-option-label">Lazer</span><span class="split-option-check" aria-hidden="true">✓</span></button>
+                                <button type="button" class="category-option" role="option" aria-selected="false" data-value="Compras" data-icon="🛍️"><span class="category-option-icon" aria-hidden="true">🛍️</span><span class="category-option-label">Compras</span><span class="split-option-check" aria-hidden="true">✓</span></button>
+                                <button type="button" class="category-option" role="option" aria-selected="false" data-value="Cuidados Pessoais" data-icon="✂️"><span class="category-option-icon" aria-hidden="true">✂️</span><span class="category-option-label">Cuidados Pessoais</span><span class="split-option-check" aria-hidden="true">✓</span></button>
+                                <button type="button" class="category-option" role="option" aria-selected="false" data-value="Assinaturas" data-icon="📲"><span class="category-option-icon" aria-hidden="true">📲</span><span class="category-option-label">Assinaturas</span><span class="split-option-check" aria-hidden="true">✓</span></button>
+                                <button type="button" class="category-option" role="option" aria-selected="false" data-value="Investimentos" data-icon="📈"><span class="category-option-icon" aria-hidden="true">📈</span><span class="category-option-label">Investimentos</span><span class="split-option-check" aria-hidden="true">✓</span></button>
+                                <button type="button" class="category-option" role="option" aria-selected="false" data-value="Outros" data-icon="📦"><span class="category-option-icon" aria-hidden="true">📦</span><span class="category-option-label">Outros</span><span class="split-option-check" aria-hidden="true">✓</span></button>
+                            </div>
+                        </div>
                     </div>
                     <div class="field">
                         <label for="catBudgetAmount">Limite mensal (R$)</label>
