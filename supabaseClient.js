@@ -1092,6 +1092,37 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 
+async function authCheckSubscription() {
+    if (!supabaseClient) initSupabase();
+    if (!supabaseClient) return { active: false, status: "unavailable" };
+    let user = currentUser;
+    if (!user) {
+        const session = await getCurrentSession();
+        user = session && session.user ? session.user : null;
+    }
+    if (!user || !user.email) return { active: false, status: "unauthenticated" };
+
+    try {
+        const { data, error } = await supabaseClient
+            .from("subscriptions")
+            .select("status, expires_at, plan_name")
+            .eq("email", String(user.email).trim().toLowerCase())
+            .maybeSingle();
+
+        if (error || !data) return { active: false, status: "none" };
+        if (data.status !== "active") return { active: false, status: data.status };
+        if (data.expires_at) {
+            const exp = Date.parse(data.expires_at);
+            if (Number.isFinite(exp) && exp <= Date.now()) {
+                return { active: false, status: "expired", expiresAt: data.expires_at };
+            }
+        }
+        return { active: true, status: "active", planName: data.plan_name || "BrilhaCash Premium", expiresAt: data.expires_at || null };
+    } catch (err) {
+        return { active: false, status: "error" };
+    }
+}
+
 // Exporta para escopo global
 window.MFAuth = {
     getConfig: () => ({ ...supabaseConfig }),
@@ -1104,6 +1135,7 @@ window.MFAuth = {
     signOut: authSignOut,
     deleteAccount: authDeleteAccount,
     resetPassword: authResetPassword,
+    checkSubscription: authCheckSubscription,
     getSession: getCurrentSession,
     getUser: () => currentUser,
     scheduleSync: scheduleCloudSync,

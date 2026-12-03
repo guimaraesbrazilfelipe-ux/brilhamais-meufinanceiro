@@ -2,7 +2,7 @@
 $root = if ($PSScriptRoot) { Split-Path -Parent $PSScriptRoot } else { (Get-Location).Path }
 Set-Location $root
 
-$pages = @('index.html','lancamentos.html','contas-fixas.html','agenda.html','relatorios.html','historico.html','planejamento.html','conquistas.html','configuracoes.html','legal.html','offline.html')
+$pages = @('index.html','lancamentos.html','contas-fixas.html','agenda.html','relatorios.html','historico.html','planejamento.html','conquistas.html','configuracoes.html','legal.html','offline.html','vendas.html')
 
 # 1. JSON validation
 $null = Get-Content 'vercel.json' -Raw | ConvertFrom-Json

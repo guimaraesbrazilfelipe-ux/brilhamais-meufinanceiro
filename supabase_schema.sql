@@ -284,3 +284,31 @@ BEGIN
             CHECK (char_length(action) <= 80 AND char_length(category) <= 40 AND (description IS NULL OR char_length(description) <= 400) AND octet_length(details::text) <= 8192);
     END IF;
 END $$;
+
+-- ------------------------------------------------------------------------------
+-- 11. TABELA: subscriptions (Controle de Licenças / Kiwify)
+-- Somente leitura para o próprio usuário autenticado; escrita apenas via Webhook (service_role)
+-- ------------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS public.subscriptions (
+    email TEXT PRIMARY KEY,
+    user_id UUID REFERENCES auth.users(id) ON DELETE SET NULL,
+    status TEXT NOT NULL DEFAULT 'inactive' CHECK (status IN ('active', 'inactive', 'refunded', 'canceled')),
+    plan_name TEXT NOT NULL DEFAULT 'BrilhaCash Premium',
+    kiwify_order_id TEXT,
+    kiwify_subscription_id TEXT,
+    expires_at TIMESTAMPTZ,
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_subscriptions_user_status ON public.subscriptions(user_id, status);
+
+ALTER TABLE public.subscriptions ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "subscriptions_select_own" ON public.subscriptions;
+CREATE POLICY "subscriptions_select_own" ON public.subscriptions
+    FOR SELECT
+    USING (
+        auth.uid() = user_id
+        OR lower(email) = lower(coalesce(auth.jwt() ->> 'email', ''))
+    );

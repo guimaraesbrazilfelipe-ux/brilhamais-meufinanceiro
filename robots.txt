@@ -1,2 +1,5 @@
 User-agent: *
 Allow: /
+
+# Substitua pelo seu domínio oficial em produção
+Sitemap: https://brilhacash.com.br/sitemap.xml
