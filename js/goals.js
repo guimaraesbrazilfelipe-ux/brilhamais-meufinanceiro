@@ -260,12 +260,31 @@ function renderCategoryBudgets(monthStr) {
 function setupCategoryBudgets() {
     const form = $("#categoryBudgetForm");
     const listEl = $("#categoryBudgetsList");
+    const searchInput = $("#catBudgetSearchInput");
     const hiddenSelect = $("#catBudgetSelect");
     const picker = $("#catBudgetCategoryPicker");
     const pickerBtn = $("#catBudgetPickerButton");
     const pickerIcon = $("#catBudgetPickerIcon");
     const pickerLabel = $("#catBudgetPickerLabel");
     const drawer = $("#catBudgetCategoryDrawer");
+
+    function normalizeSearch(s) {
+        return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+    }
+
+    function filterDrawerOptions(query) {
+        if (!drawer) return 0;
+        const q = normalizeSearch(query);
+        const opts = drawer.querySelectorAll(".category-option");
+        let visibleCount = 0;
+        opts.forEach((opt) => {
+            const val = normalizeSearch(opt.dataset.value || opt.textContent);
+            const match = !q || val.includes(q);
+            opt.style.display = match ? "" : "none";
+            if (match) visibleCount++;
+        });
+        return visibleCount;
+    }
 
     function openBudgetDrawer() {
         if (!picker || !pickerBtn) return;
@@ -285,6 +304,7 @@ function setupCategoryBudgets() {
             if (picker.classList.contains("open")) {
                 closeBudgetDrawer();
             } else {
+                filterDrawerOptions("");
                 openBudgetDrawer();
             }
         });
@@ -301,13 +321,15 @@ function setupCategoryBudgets() {
             opt.classList.add("selected");
             opt.setAttribute("aria-selected", "true");
             if (hiddenSelect) hiddenSelect.value = val;
+            if (searchInput) searchInput.value = val;
             if (pickerIcon) pickerIcon.textContent = icon;
             if (pickerLabel) pickerLabel.textContent = val;
+            filterDrawerOptions("");
             closeBudgetDrawer();
         });
 
         document.addEventListener("click", (e) => {
-            if (!picker.contains(e.target)) {
+            if (!picker.contains(e.target) && e.target !== searchInput) {
                 closeBudgetDrawer();
             }
         });
@@ -319,10 +341,34 @@ function setupCategoryBudgets() {
         });
     }
 
+    if (searchInput) {
+        searchInput.addEventListener("focus", () => {
+            filterDrawerOptions("");
+            openBudgetDrawer();
+        });
+
+        searchInput.addEventListener("input", () => {
+            const typed = searchInput.value.trim();
+            if (hiddenSelect) hiddenSelect.value = typed;
+            if (pickerLabel) pickerLabel.textContent = typed || "Escolha uma categoria";
+            if (pickerIcon && typed) {
+                const matched = drawer && Array.from(drawer.querySelectorAll(".category-option"))
+                    .find((o) => normalizeSearch(o.dataset.value) === normalizeSearch(typed));
+                pickerIcon.textContent = matched ? (matched.dataset.icon || "📦") : "🏷️";
+            }
+            const visible = filterDrawerOptions(typed);
+            if (visible > 0) {
+                openBudgetDrawer();
+            } else {
+                closeBudgetDrawer();
+            }
+        });
+    }
+
     if (form) {
         form.addEventListener("submit", (e) => {
             e.preventDefault();
-            const cat = (hiddenSelect?.value || "").trim().slice(0, 60);
+            const cat = (hiddenSelect?.value || searchInput?.value || "").trim().slice(0, 60);
             const amt = Number($("#catBudgetAmount")?.value || 0);
             if (!cat || !Number.isFinite(amt) || amt <= 0) {
                 showToast("Informe uma categoria e um limite válido.");
