@@ -1196,9 +1196,9 @@ textarea:focus {
 .split-picker.open .split-picker-button,
 .category-picker.open .category-picker-button,
 .filter-select.open .filter-select-button {
-    border-color: rgba(255, 255, 255, 0.6);
-    background: #17243a;
-    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.22);
+    border-color: rgba(212, 175, 106, 0.45);
+    background: #14141B;
+    box-shadow: 0 0 0 3px rgba(212, 175, 106, 0.12);
 }
 
 .split-picker-button-left {

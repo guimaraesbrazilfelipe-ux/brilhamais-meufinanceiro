@@ -931,7 +931,10 @@ body.pb-paywall-locked {
 
 .split-picker.open .split-drawer,
 .category-picker.open .category-drawer,
-.filter-select.open .filter-select-options {
+.filter-select.open .filter-select-options,
+#gcalQuickModal .category-picker.open .category-drawer,
+#recurringForm .category-picker.open .category-drawer,
+#recurringCategoryPicker.open .category-drawer {
     opacity: 1 !important;
     visibility: visible !important;
     pointer-events: auto !important;
@@ -939,6 +942,12 @@ body.pb-paywall-locked {
     z-index: 25000 !important;
     background: linear-gradient(175deg, #14141B 0%, #0A0A0F 100%) !important;
     border: 1px solid rgba(212, 175, 106, 0.25) !important;
+}
+
+.split-drawer *,
+.category-drawer *,
+.filter-select-options * {
+    pointer-events: auto !important;
 }
 
 .split-option,
