@@ -2196,9 +2196,6 @@ function init() {
 
                         newWorker.addEventListener("statechange", () => {
                             if (newWorker.state === "installed" && navigator.serviceWorker.controller) {
-                                if (typeof showToast === "function") {
-                                    showToast("Nova versão do aplicativo disponível! Atualizando...");
-                                }
                                 newWorker.postMessage({ type: "SKIP_WAITING" });
                             }
                         });
@@ -2207,14 +2204,6 @@ function init() {
                 .catch((err) => {
                     console.warn("Service Worker não registrado:", err);
                 });
-
-            // Recarrega automaticamente quando o novo service worker assume o controle
-            let refreshing = false;
-            navigator.serviceWorker.addEventListener("controllerchange", () => {
-                if (refreshing) return;
-                refreshing = true;
-                window.location.reload();
-            });
         });
     }
 
