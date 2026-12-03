@@ -9,7 +9,7 @@
  * ==============================================================================
  */
 
-const CACHE_NAME = "brilhacash-v80";
+const CACHE_NAME = "brilhacash-v81";
 
 const PRECACHE_ASSETS = [
     "./",
@@ -25,18 +25,18 @@ const PRECACHE_ASSETS = [
     "legal.html",
     "offline.html",
     "vendas.html",
-    "css/vendas.css?v=80",
-    "js/vendas.js?v=80",
-    "js/commercial-config.js?v=80",
+    "css/vendas.css?v=81",
+    "js/vendas.js?v=81",
+    "js/commercial-config.js?v=81",
     "style1.css",
-    "style1.css?v=80",
-    "css/tokens.css?v=80",
-    "css/layout.css?v=80",
-    "css/components.css?v=80",
-    "css/pages.css?v=80",
-    "css/mobile.css?v=80",
-    "css/private-banking.css?v=80",
-    "css/offline.css?v=80",
+    "style1.css?v=81",
+    "css/tokens.css?v=81",
+    "css/layout.css?v=81",
+    "css/components.css?v=81",
+    "css/pages.css?v=81",
+    "css/mobile.css?v=81",
+    "css/private-banking.css?v=81",
+    "css/offline.css?v=81",
     "sidebarInit.js",
     "offline.js",
     "js/shell.js",
@@ -62,9 +62,9 @@ const PRECACHE_ASSETS = [
     "icons/icon-maskable-192.png",
     "icons/icon-maskable-512.png",
     "icons/apple-touch-icon.png",
-    "icons/apple-touch-icon.png?v=80",
+    "icons/apple-touch-icon.png?v=81",
     "icons/favicon.png",
-    "icons/favicon.png?v=80"
+    "icons/favicon.png?v=81"
 ];
 
 // 1. Instalação: Cacheia os arquivos locais do aplicativo (Shell)
